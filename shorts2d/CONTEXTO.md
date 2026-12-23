@@ -10,7 +10,7 @@
 1. ANTES de roteiro: mandar 10 histórias REAIS com resumo rápido, em ordem de aposta. Ele escolhe. Depois: roteiro em tabela (tempo, tela, legenda), com o que é real e o que é dramatização, fontes e título. Só produzir depois da aprovação.
 2. Não repetir as histórias da lista abaixo. Checar os fatos em busca antes de escrever; se um detalhe real contradiz a legenda, trocar a legenda.
 3. MÃO DE BOLINHA, SEM DEDOS. Mesmo assim os personagens seguram, puxam e ajeitam objetos.
-4. Vídeos SEM ÁUDIO por enquanto (sem trilha, efeitos ou voz): ele está em fase de testes. Nunca gerar voz no ElevenLabs sem mostrar o custo e receber o ok (última consulta: 729 créditos, renovação por volta de 05/01/2027; voz do canal: Davi).
+4. ÁUDIO LIBERADO (23/12/2026): narração (Davi, `hlq7K86mwNAjLpvQ9uMz`, `eleven_v4`) e música no ElevenLabs. NUNCA gastar sem permissão: antes de cada geração, dizer quantos créditos vai gastar (`estimate_only`), o saldo, e perguntar se pode. Narração fluida, envolvente e alegre, que prenda até o fim.
 5. Sem nome próprio de personagem (na legenda: "ele", "o ladrão", "a vítima"). Obras e lugares famosos podem.
 6. Legenda sempre, palavra a palavra, com a palavra-chave em dourado, na faixa y 1240-1440.
 7. Entrega: MP4 1080x1920, 30 fps, ~50 s (1500 quadros), até ~35 MB + Título com emoji + Descrição com "Comenta aí! 👇" + ~10 hashtags.
@@ -20,7 +20,10 @@
 ## Já feitos
 Ilha viva (tartaruga); duelo no velho oeste; trilho e moeda; Torre Eiffel (v1 48 s e v2 50 s, com trilha; "ficou perfeito"); Mona Lisa 1911 (mudo); homem do avião 1971 (mudo). Reação aos dois últimos: "Vídeos incríveis".
 ## Já oferecidos e não produzidos (só retomar se ele pedir)
+Oferecidas em 23/12/2026: navio roubado pelo escravizado (1862); falso Vermeer; diamantes de Antuérpia; garoto que pousou em Moscou (1987); homem que se enviou pelo correio; cadeira com balões; país que não existia; maratona de 1904; homem das duas bombas.
 Batida de trens de 1896; melaço de Boston; lago que sumiu; fuga de Alcatraz; garota que caiu de 3 mil m (1971); soldado que lutou 29 anos; mulher dos três navios; urso soldado; guerra dos emus; 133 dias no mar; galo sem cabeça.
+## Em andamento
+Túnel do Banco Central de Fortaleza (escolhido em 23/12/2026; roteiro aguardando aprovação). Depois: ideia dele de um vídeo de Fórmula 1.
 ## Recusado
 Exército de palha (China, 756).
 
