@@ -1,0 +1,37 @@
+# Filme "O homem que vendeu a Torre Eiffel" – guia de direção (30 fps, 1080x1920, 1440 quadros = 48 s, SEM narração)
+Pasta: /root/canal/web3 . Motor: Canvas 2D. Leia INTEIRO `web/cine.js` (kit) antes de começar. NÃO edite cine.js, torre.js nem arquivos de outros agentes; se faltar algo, crie dentro do seu arquivo.
+Seu arquivo: `web/torre_<letra>.js`, com `import * as C from "./cine.js"` e `export const shots = [{ a, b, draw(g, f, F, n) }, ...]` (a,b = quadros globais [a,b); f = quadro local; F = global; n = duração). Tudo é função pura do quadro: sem estado, sem Math.random/Date (use C.hs).
+Ver: `cd /root/canal/web3 && PORT_OFF=<seu número> bash sh.sh torre "0,40,80" <nome_unico> 4` gera /tmp/claude-0/s/159426806033/scratchpad/<nome_unico>.jpg; abra com Read. ~0,05 s/quadro. Erros aparecem como [err]/[page] (o 404 de cenas ainda inexistentes é normal). Máquina de 4 núcleos dividida: um processo por vez, não renderize o filme todo.
+
+## Direção
+- Diretor de animação 2D. Profissional, limpo, elegante. Movimento SUAVE e contido: `ss`, `keys`, `mix`, `settle`; nada de saltos, tremedeira, piscadas de tela ou caretas exageradas. Atuação sutil: antecipação leve, olhos chegam antes da cabeça, cabeça antes do corpo, mão por último; respiração e piscar já vêm no `actor`. Sempre existe algo vivo se movendo.
+- Personagem: cabeça branca redonda, contorno preto grosso (está pronto em `actor` + `CAST`). Mesmo figurino em todas as cenas. Expressões mudam aos poucos (`keys(f, [[0,EX.calm],[20,EX.sly]])`). Mãos tocam de verdade os objetos; pés no chão; nada flutuando nem cortado sem querer; props atrás/na frente na ordem certa.
+- 2.5D: monte cada cena com vários `plane(g, cam, d, fn)` (fundo 6-10, meio 2-3, personagem 1, primeiro plano .4-.6 com `dof`) e mova `cam.x/z` devagar. A câmera NUNCA fica totalmente parada (`breathe` + um movimento com intenção). Fundos passam das bordas (desenhe de -600 a 1700 em x, de -500 a 2500 em y).
+- Luz conta a história: `lit` com mul/rim, `glow`, `beam`. Paleta `PAL`/`SKIES`: índigo, rosa, pêssego, dourado, vermelho só como destaque (gravata, faixa, placa).
+- Composição 9:16: ação principal entre y 380 e 1200. FAIXA DA LEGENDA livre de rostos e de objetos importantes: y 1240-1440 (a legenda é posta depois, NÃO a desenhe). Rostos grandes (s 1.7-3) quando a emoção importa. Evite planos vazios: primeiro plano, meio e fundo sempre preenchidos, sem poluir.
+- Texto dentro da arte só em português correto, sem nomes próprios de pessoas, grande e legível, sem sair do papel.
+- Cortes: o primeiro quadro de cada plano já deve ser bonito e legível; nada de começar vazio.
+- Limpo e sem sangue; nada sexual; ninguém real retratado.
+
+## Decupagem (quadros globais) e legenda de cada trecho
+**A** `torre_a.js` PORT_OFF 10
+- A1 0-96: GANCHO. Torre no entardecer com a placa VENDE-SE pendurada (balança de leve). Câmera começa perto da placa e recua girando a torre (yaw) até mostrar o golpista de costas, pequeno, em primeiro plano, admirando. Legenda: "Este homem vendeu a Torre Eiffel."
+- A2 96-168: plano médio dele (s ~2.2): vira devagar para nós (f, look), meio sorriso, ajeita o chapéu. Torre desfocada atrás. Legenda: "E ela nem era dele."
+- A3 168-300: café de Paris, manhã de 1925; ele lê o jornal, que cobre o rosto; a câmera avança; o jornal desce devagar e revelam-se os olhos, que vão para o lado (a torre na janela) e a ideia nasce (sobrancelha sobe, sorriso sutil). No jornal: "TORRE EIFFEL\nCUSTA CARO\nDEMAIS" com foto da torre. Legenda: "Paris, 1925. Manter a torre custava uma fortuna." / "E ele teve uma ideia absurda."
+**B** `torre_b.js` PORT_OFF 20
+- B1 300-390: mesa vista de cima em leve perspectiva, luz de abajur: a mão dele carimba um papel oficial falso ("MINISTÉRIO" no topo, "CONFIDENCIAL" vermelho aparece sob o carimbo; carimbada com peso, sem exagero). Papéis, tinta, xícara. Legenda: "Falsificou papéis do governo…"
+- B2 390-520: salão de hotel de luxo (lustre, cortinas, janelão com a torre), ele de frente, os três sucateiros (comprador, sucateiroA, sucateiroB) sentados/em pé à mesa, de lado ou de costas em planos diferentes; ele se inclina e faz sinal de segredo; as cabeças se aproximam devagar. Legenda: "…e reuniu os maiores sucateiros da cidade." / "“A torre vai virar sucata. É segredo.”"
+- B3 520-640: MOMENTO MARCANTE. Close enorme do rosto do comprador; ele acredita (calm→awe); a câmera entra, contínua, no olho dele, e no reflexo da pupila está a torre dourada brilhando, que cresce até encher a tela (use `tower` com lights, órbita suave). Legenda: "Um deles acreditou."
+**C** `torre_c.js` PORT_OFF 30
+- C1 640-760: escritório à meia-luz: por cima da mesa os dois se cumprimentam (as mãos realmente se encontram); depois a câmera DESCE para baixo da mesa, onde um envelope gordo com notas passa de mão em mão. Legenda: "Ele pagou pela torre…" / "…e ainda pagou propina!"
+- C2 760-850: estação/trem à noite: o golpista na janela do trem com a mala, luzes passando no rosto, sorriso discreto, cidade em parallax. Legenda: "O golpista sumiu com o dinheiro."
+- C3 850-985: MOMENTO MARCANTE, triste. Chuva, praça da torre: o comprador com o contrato molhado na mão olha a torre, que continua lá; entende aos poucos (worry→shame), abaixa a cabeça, esconde o papel no casaco. Câmera sobe devagar deixando-o pequeno diante da torre imensa (`tower`, contra-plongée). Legenda: "E a vítima? Sentiu tanta vergonha…" / "…que nunca foi à polícia."
+**D** `torre_d.js` PORT_OFF 40
+- D1 985-1095: o golpista, em outro café, folheia jornais: nada sobre o golpe (jornal: "HOJE:\nSOL EM PARIS"); a sobrancelha sobe; o olhar vai para a torre; ele pendura de novo a placa VENDE-SE (em primeiro plano, a placa entra e assenta) . Legenda: "Então ele voltou…" / "…e tentou vender a torre DE NOVO."
+- D2 1095-1170: rua à noite: sombras de policiais (kepi) crescem na parede, feixes de lanterna; ele percebe, segura o chapéu e sai andando rápido para fora do quadro, elegante. Legenda: "Só que alguém avisou a polícia."
+- D3 1170-1265: 2.5D: mar noturno, neblina, ilha-prisão com farol girando; a câmera avança por cima das ondas, passa pela janela com grades e chega nele (figurino `preso`, mais velho, grisalho) sentado na cela, luar pela grade. Legenda: "Anos depois, foi preso por dinheiro falso." / "Destino: Alcatraz."
+- D4 1265-1370: MOMENTO MARCANTE. Documento "CERTIDÃO DE ÓBITO" numa mesa escura, luz de abajur; câmera desliza até o campo "PROFISSÃO:"; letras de máquina de escrever surgem uma a uma: "APRENDIZ DE" / "VENDEDOR" (digitação entre f=30 e f=72; carro da máquina ou martelinho visível é bônus). Segura. Legenda: "E na certidão de óbito, a profissão dele:"
+- D5 1370-1440: volta à torre à noite, toda acesa, placa VENDE-SE balançando, o chapéu dele no chão em primeiro plano; a câmera se aproxima da placa e termina com o MESMO enquadramento da placa do quadro 0 do filme (veja `torre_a.js` A1 quando existir; céu do entardecer retorna aos poucos) para o vídeo rodar em loop. Legenda: "E você? Compraria?"
+
+## Autocrítica obrigatória
+Veja no mínimo 8 quadros por plano, e também quadros vizinhos (ex.: 40,42,44) para checar suavidade. Corrija: membros torcidos, mão longe do objeto, coisas flutuando, corte de cabeça, texto vazando, bordas vazias, faixa da legenda ocupada, plano sem graça. Refaça até parecer animação de estúdio. Ao final responda em até 12 linhas: o que fez, quadros de batida importantes para o som (ex.: "carimbo toca em 338"), e o que ainda não ficou bom, com honestidade.
