@@ -56,6 +56,7 @@ export function face(g, K, p, F, hy) {
   else if (E === "laugh") { bs(-1, -.2, -8); bs(1, -.2, -8); shape(g, [[F - 40, my - 4], [F, my + 4], [F + 40, my - 4], [F + 24, my + 32], [F - 24, my + 32]], { fill: "#5a1426", w: 6, inside: (g) => dot(g, F, my + 34, 22, "#ff7a8c", 14) }); }
   else { bs(-1, .8); bs(1, .8); if (!K.stache) { line(g, [[F - 26, my + 6], [F, my], [F + 28, my + 8]], 8); line(g, [[F + 20, my + 4], [F + 60, my + 22]], 6, "#c98a4a", 0); } }
   if (K.stache) shape(g, [[F, my - 14], [F + 34, my - 22], [F + 78, my + 4], [F + 96, my - 18], [F + 84, my + 26], [F + 40, my + 20], [F, my + 4], [F - 40, my + 20], [F - 84, my + 26], [F - 96, my - 18], [F - 78, my + 4], [F - 34, my - 22]], { fill: K.stache, sh: "rgba(120,100,200,.3)", sd: [0, 8], w: 5, n: 5 });
+  if (K.mask) shape(g, [[F * .4 - 92, hy + 14], [F, hy + 26], [F * .4 + 92, hy + 14], [82, hy + 66], [40, hy + 98], [F * .6, hy + 128], [-40, hy + 98], [-82, hy + 66]], { fill: K.scarf, sh: "rgba(40,0,50,.35)", sd: [-12, -10], w: 7, inside: (g) => { for (let i = 0; i < 3; i++) line(g, [[F - 50 + i * 8, hy + 48 + i * 20], [F, hy + 56 + i * 20], [F + 50 - i * 8, hy + 48 + i * 20]], 5, "rgba(60,0,20,.4)", .5); } });
   if (K.scar) { line(g, [[F + 66, ey - 22], [F + 72, ey + 10], [F + 66, ey + 34]], 5, "#d8606a", .3); line(g, [[F + 60, ey + 4], [F + 80, ey]], 4, "#d8606a", .3); }
   if (p.sweat) { const y = ey - 34 + p.sweat * 80; shape(g, [[F - 82, y - 22], [F - 70, y + 4], [F - 82, y + 14], [F - 94, y + 4]], { fill: "#9fe6ff", w: 4 }); }
 }

@@ -1,0 +1,1 @@
+export const BAN = { hat: "#7a6048", hatD: "#4a3a30", band: "#2f2730", shirt: "#c2ad88", vest: "#54483f", scarf: "#a82f35", pants: "#5f5a68", boot: "#5a3c2c", glove: "#a8794a", hair: "#4a3328", metal: ["#d8d2c8", "#9a94a0", "#5a5464"], grip: "#7a4a30", tall: 1.05, mask: 1 };
