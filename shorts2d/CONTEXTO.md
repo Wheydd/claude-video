@@ -10,10 +10,10 @@
 1. ANTES de roteiro: mandar 10 histórias REAIS com resumo rápido, em ordem de aposta. Ele escolhe. Depois: roteiro em tabela (tempo, tela, legenda), com o que é real e o que é dramatização, fontes e título. Só produzir depois da aprovação.
 2. Não repetir as histórias da lista abaixo. Checar os fatos em busca antes de escrever; se um detalhe real contradiz a legenda, trocar a legenda.
 3. MÃO DE BOLINHA, SEM DEDOS. Mesmo assim os personagens seguram, puxam e ajeitam objetos.
-4. ÁUDIO LIBERADO (23/12/2026): narração (`eleven_v4`) e música no ElevenLabs. NÃO usar o Davi: muitos canais já usam (voz nova em escolha: Paulo, Fernando Will, Celina ou Felipe Leão). NUNCA gastar sem permissão: antes de cada geração, dizer quantos créditos vai gastar (`estimate_only`), o saldo, e perguntar se pode. Narração fluida, envolvente e alegre, que prenda até o fim.
+4. ÁUDIO LIBERADO (23/12/2026): narração (`eleven_v4`) e música no ElevenLabs. VOZ FIXA de todos os vídeos: Paulo (`o1OFbwdvCgUIEgO4HfqF`), decidido em 23/12/2026; nunca o Davi. NUNCA gastar sem permissão: antes de cada geração, dizer quantos créditos vai gastar (`estimate_only`), o saldo, e perguntar se pode. Narração fluida, envolvente e alegre, que prenda até o fim.
 5. Sem nome próprio de personagem (na legenda: "ele", "o ladrão", "a vítima"). Obras e lugares famosos podem.
 6. Legenda sempre, palavra a palavra, com a palavra-chave em dourado, na faixa y 1240-1440.
-7. Entrega: MP4 1080x1920, 30 fps, ~50 s (1500 quadros), até ~35 MB + Título com emoji + Descrição com "Comenta aí! 👇" + ~10 hashtags.
+7. Entrega: MP4 em 2K, 1440x2560, 30 fps, ~50 s (a duração segue a voz) + Título com emoji + Descrição com "Comenta aí! 👇" + ~10 hashtags.
 8. Violência só sugerida, sem sangue. Personagens originais nossos, nada copiado do canal de referência.
 9. Dizer com honestidade o que não foi conferido (som não dá para ouvir; o visual é revisado por amostras).
 
@@ -23,7 +23,8 @@ Ilha viva (tartaruga); duelo no velho oeste; trilho e moeda; Torre Eiffel (v1 48
 Oferecidas em 23/12/2026: navio roubado pelo escravizado (1862); falso Vermeer; diamantes de Antuérpia; garoto que pousou em Moscou (1987); homem que se enviou pelo correio; cadeira com balões; país que não existia; maratona de 1904; homem das duas bombas.
 Batida de trens de 1896; melaço de Boston; lago que sumiu; fuga de Alcatraz; garota que caiu de 3 mil m (1971); soldado que lutou 29 anos; mulher dos três navios; urso soldado; guerra dos emus; 133 dias no mar; galo sem cabeça.
 ## Em andamento
-Túnel do Banco Central de Fortaleza (escolhido em 23/12/2026; roteiro aprovado, faltam voz e ok do gasto). Senna em Interlagos 1991 (história aprovada, roteiro enviado).
+Túnel do Banco Central de Fortaleza: PRONTO em 23/12/2026 (`filmes/tunel*.js`, `tunel_leg.py`, `tunel_som.py`, áudio em `filmes/audio/`). Voz 461 + música 390 créditos.
+Senna em Interlagos 1991: PRÓXIMO. Roteiro e gasto aprovados (voz 479,5 + música até 687,5; uma tentativa de cada; repetir exige novo ok).
 ## Recusado
 Exército de palha (China, 756).
 
@@ -33,6 +34,7 @@ Exército de palha (China, 756).
 - `filmes/mona_kit.js`, `voo_kit.js`: exemplo de kit por filme (figurinos, cenários, objetos). `mona.js`/`voo.js`: hub que junta as cenas.
 - `filmes/REGRAS_FILMES.md`: direção comum para quem anima. `MONA.md` e `VOO.md`: modelos de decupagem quadro a quadro, com cor de cada emenda.
 - `filmes/filme_pos.py`: montagem muda (legendas, cor por ato, brilho, granulação). Filme novo = nova entrada em `FILMES`.
+- `filmes/filme2k.py`: montagem ATUAL, em 2K, com voz, música, efeitos e legenda palavra por palavra presa à voz. Filme novo = `<n>.js` (hub), `<n>_a/_b.js` (cenas), `<n>_kit.js`, `<n>_leg.py` (tempos e texto) e `<n>_som.py` (mixagem). Modelo: `tunel`.
 - `torre/`: filme da torre; `torre_som.py` é a trilha sintetizada, para quando ele quiser áudio de novo.
 
 ## Fluxo que funcionou
@@ -42,6 +44,12 @@ Exército de palha (China, 756).
 4. Renderizar em 4 partes: `cd ~/canal/web3 && for k in 0 1 2 3; do PORT_OFF=60 node render.mjs voo f_voo/frames 0-1499 1080 $k/4 & done; wait` (~1 min por filme).
 5. Conferir: `python3 ~/canal/work/filme_pos.py voo --quadros 0,50,... folha.jpg` e `python3 ~/canal/work/saltos.py voo` (só pode haver picos nos cortes planejados; loop perto de 0).
 6. Montar: `python3 filme_pos.py voo saida.mp4`. Enviar no chat, salvar no GitHub.
+
+## Fluxo 2K com voz (túnel, 23/12/2026)
+1. Voz no ElevenLabs, depois `voz_viva.sh` da skill com 1.07 e 0.24; achar as pausas com `silencedetect` (-32 dB) e escrever `SEG` à mão. As cenas mudam nas pausas da voz.
+2. Música: uma geração de `eleven_music_v2_5` trouxe 169 s de trechos (mais que os 52 s pedidos); colar em saltos múltiplos da batida.
+3. Quadros: `node render.mjs tunel f_tunel/frames 0-1559 1440 $k/4` (4 partes, ~1 min). Montagem: `python3 filmes/filme2k.py tunel saida.mp4` (--palavras e --quadros para conferir; `filmes/saltos2k.py` para saltos).
+4. Nas cenas nunca usar `setTransform(1,0,0,1,0,0)`: usar `SC` do cine.js. Mona e Voo continuam só em 1080.
 
 ## Lições
 - Capa forte no quadro 0; primeira frase é a contradição da história ("Milhares foram ao Louvre ver NADA").
