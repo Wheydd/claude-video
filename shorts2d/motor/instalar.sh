@@ -7,3 +7,4 @@ cp $R/torre/torre*.js $R/filmes/*.js $C/web3/web/; cp $R/torre/torre_som.py $R/f
 command -v montage >/dev/null && command -v ffmpeg >/dev/null || { apt-get update -qq; apt-get install -y -qq imagemagick ffmpeg; }
 python3 -c "import numpy, PIL, scipy" 2>/dev/null || pip install -q numpy pillow scipy || pip install -q --break-system-packages numpy pillow scipy
 cd $C/web3; [ -d node_modules/playwright-core ] || npm i --silent; echo "motor pronto em $C"
+D="$(cd "$(dirname "$0")/.." && pwd)"; mkdir -p ~/canal/web3/web/torre2k ~/canal/web3/f_amostra/frames; cp "$D"/filmes/torre2k/*.js ~/canal/web3/web/torre2k/; cp ~/canal/web3/web/ArchivoBlack.ttf ~/canal/web3/web/torre2k/
