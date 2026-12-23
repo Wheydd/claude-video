@@ -24,7 +24,8 @@ Oferecidas em 23/12/2026: navio roubado pelo escravizado (1862); falso Vermeer; 
 Batida de trens de 1896; melaço de Boston; lago que sumiu; fuga de Alcatraz; garota que caiu de 3 mil m (1971); soldado que lutou 29 anos; mulher dos três navios; urso soldado; guerra dos emus; 133 dias no mar; galo sem cabeça.
 ## Em andamento
 Túnel do Banco Central de Fortaleza: PRONTO e aprovado em 23/12/2026 (`filmes/tunel*.js`, `tunel_leg.py`, `tunel_som.py`, áudio em `filmes/audio/`). Voz 461 + música 390 créditos.
-Senna em Interlagos 1991: PRONTO em 23/12/2026, aguardando ok do usuário (`filmes/senna*.js`, `senna_leg.py`, `senna_som.py`). Voz 479,5 + música 405 créditos. Kit de corrida reaproveitável em `senna_kit.js`: carro, pista com paralaxe, torcida, bandeira, troféu, capacete, retrovisor, confete.
+Senna em Interlagos 1991: PRONTO e aprovado em 23/12/2026 (`filmes/senna*.js`, `senna_leg.py`, `senna_som.py`). Voz 479,5 + música 405 créditos. Kit de corrida reaproveitável em `senna_kit.js`: carro, pista com paralaxe, torcida, bandeira, troféu, capacete, retrovisor, confete.
+Torre Eiffel 2K (pedido em 23/12/2026): versão nova com Paulo, música e 2K; as cenas antigas estão em `torre/`. Roteiro em `filmes/audio/torre2k.txt`, AGUARDANDO ok do roteiro e do gasto. Flow da voz: ZyAgGIOUS9nGfVCgNTM0. Fatos conferidos na Wikipédia (jornal, papel timbrado, hotel caro, propina, vergonha, segunda tentativa denunciada, Alcatraz, certidão "apprentice salesman and counterfeiter"); esposa desconfiada só em fontes populares.
 ## Recusado
 Exército de palha (China, 756).
 
