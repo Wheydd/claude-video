@@ -50,22 +50,38 @@ export function cenaTorre(g, V, f, o = {}) {
 // quadro 0 do filme (f continua o balanço: passe F-1440 no fim do D5 e a placa casa)
 export const placa0 = (g, f = 0, o = {}) => { cenaTorre(g, V0, f, o); passaros(g, V0, f); };
 
+// ---------- V2: luz, tecido, mãos ----------
+const mc = (a, b, t) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], cl(t)))).join(",")})`; };
+const atraso = (f, f0, k = 1) => { const t = f - f0; return t <= 0 ? 0 : k * Math.sin(t * .2) * Math.exp(-t / 15); };   // roupa chega depois do corpo
+const PAPEL = "#f3e6c8", punho = [[0, .3, 0], [0, .3, 0], [0, .3, 0], [0, .3, 0]];
+// faixa de sombra de nuvem que atravessa a cena; força zero no quadro 0
+const nuvem = (g, V, f) => { const a = ss(3, 24, f), x = -800 + f * 25.5, hz = P(V, 0, 0, 26)[1], q = (k) => hgrad(g, x - 760, x + 700, [[0, "rgba(72,56,140,0)"], [.32, `rgba(72,56,140,${k * a})`], [.66, `rgba(72,56,140,${k * a})`], [1, "rgba(72,56,140,0)"]]); if (a <= 0) return; g.save(); g.globalCompositeOperation = "multiply"; g.fillStyle = q(.34); g.fillRect(-100, -100, 1300, 2200); g.fillStyle = q(.42); g.fillRect(-100, hz, 1300, 2000); g.restore(); };
+// ponto da aba do chapéu (coordenadas do ator), acompanhando cabeça, inclinação e hatLift
+const aba = (a, px, py) => { const br = Math.sin(a.F * .07 + a.seed), hy = -90 + br * 1.6, r1 = (a.hatLift || 0) * -.22, x1 = px * Math.cos(r1) - py * Math.sin(r1) + a.f * 8, y1 = px * Math.sin(r1) + py * Math.cos(r1) + hy - 74 - (a.hatLift || 0) * 70, r = a.lean * .45 + a.ht, x2 = x1 * Math.cos(r) - y1 * Math.sin(r), y2 = x1 * Math.sin(r) + y1 * Math.cos(r); return [x2 + 138 * Math.sin(a.lean), y2 - 138 * Math.cos(a.lean)]; };
+// folha de jornal levada pelo vento: cobre a tela em 167/168
+function varre(g, F) { const x = 1270 - 160 * (F - 158), w = 1560; if (x > 1250 || x + w < -260) return; const e = (y, k) => Math.sin(y * .0026 + k + F * .12) * 34 + (y - 960) * .1; const L = [], R = []; for (let y = -80; y <= 2000; y += 80) { L.push([x + e(y, 0), y]); R.unshift([x + w + e(y, 1.2), y]); } const pg = [...L, ...R];
+  g.save(); g.save(); g.translate(-46, 26); trace(g, pg); g.fillStyle = "rgba(40,16,60,.24)"; g.fill(); g.restore(); shape(g, pg, { fill: PAPEL, w: 13, sharp: 1, inside: (g) => { const vis = F < 167.5 ? 1 - ss(162.5, 167, F) : ss(168, 172.5, F); g.globalAlpha = .34 * vis; for (let q = 0; q < 4; q++) for (let i = 0; i < 34; i++) line(g, [[x + 110 + q * 370, 60 + i * 56], [x + 110 + q * 370 + 210 + 80 * hs(i + q * 40), 60 + i * 56]], 12, "#6d5a64"); g.globalAlpha = .5 * vis; for (const [a, b] of [[x, 150], [x + w, -150]]) { g.fillStyle = hgrad(g, a, a + b, [[0, "rgba(110,60,90,.7)"], [1, "rgba(110,60,90,0)"]]); g.fillRect(Math.min(a, a + b) - 60, -100, Math.abs(b) + 120, 2200); } g.globalAlpha = 1; } }); g.restore(); }
+
 // ================= A1 =================
 const E1 = (f) => { const a = ss(-24, 80, 0); return (ss(-24, 80, f) - a) / (1 - a); };
 export const camA1 = (f) => { const e = E1(f), V = mix(V0, V1, e); V.h = lerp(V0.h, V1.h, ss(0, 1, e)); V.dist += Math.max(0, f - 40) * .004; V.yaw += f * .0004; return V; };
 const balaustrada = (g, y, x0 = -700, x1 = 1800, s = 1) => { for (let x = x0; x < x1; x += 104 * s) shape(g, [[-22, 40], [-14, 70], [-30, 130], [-18, 200], [-24, 240], [24, 240], [18, 200], [30, 130], [14, 70], [22, 40]].map(([a, b]) => [x + a * s, y + b * s]), { fill: "#a56f8c", w: 9 * s, sh: [-12 * s, 0, "rgba(40,14,70,.35)"] }); box(g, x0, y + 232 * s, x1 - x0, 400 * s, { fill: "#7c5078", w: 10 * s }); box(g, x0, y, x1 - x0, 46 * s, { fill: "#d0909a", w: 10 * s }); g.fillStyle = "rgba(255,214,170,.55)"; g.fillRect(x0, y + 7 * s, x1 - x0, 9 * s); };
 function A1(g, f, F) {
-  const V = camA1(f); cenaTorre(g, V, f); passaros(g, V, f);
+  const V = camA1(f); cenaTorre(g, V, f); passaros(g, V, f); nuvem(g, V, f); const sol = ss(62, 90, f); { const q = P(V, -.29, 15.5, 60); glow(g, q[0], q[1], 620, "#ffc27a", .5 * sol); }
   const U = { ...V, yaw: 0 }, dep = lerp(1.05, 4, ss(28, 86, f)) + Math.max(0, f - 60) * .003, p = f > 28 ? project(U, [-.9, 0, V.dist - dep]) : null;
   if (p) { const s = p[3] * .00222, nod = ss(58, 92, f);
     // sombra longa vindo na nossa direção
     g.save(); g.translate(p[0], p[1] + 2 * s); g.transform(s, 0, -.32 * s, .62 * s, 0, 0); g.globalAlpha = .34; g.fillStyle = "#1c0d36"; g.beginPath(); g.ellipse(0, 6, 80, 26, 0, 0, 7); g.fill(); trace(g, [[-52, 0], [52, 0], [84, 330], [110, 520], [-90, 520], [-70, 330]]); g.fillStyle = grad(g, 0, 520, [[0, "#1c0d36"], [1, "#1c0d3600"]]); g.fill(); g.restore();
-    const a = { x: p[0], y: p[1] - 160 * s, s, back: 1, F, seed: 2, f: .001, lean: lerp(.0, -.035, nod), ht: lerp(.02, -.05, nod) + wob(F, 3) * .008, hL: [-88, 2], hR: mix([88, 2], [92, 0], nod) };
-    const px = cl(Math.round(8 / dep - 1.6), 1, 6); lit(g, (l) => dof(l, px, (q) => { actor(q, CAST.golpista, a); costas(q, a); }), { mul: "#f0cddd", rim: "#ffd09a", rx: 7, ry: 6 }); }
+    const a = { x: p[0], y: p[1] - 160 * s, s, back: 1, F, seed: 2, f: .001, lean: lerp(.0, -.035, nod), ht: lerp(.02, -.05, nod) + wob(F, 3) * .008, hL: [-88, 2], hR: mix([88, 2], [92, 0], nod), poseL: "fist", poseR: "fist", sway: atraso(f, 50, .7) + atraso(f, 74, -.35), key: .9, keyA: lerp(.34, .16, sol), hatSh: lerp(.42, .3, sol), hatDrop: lerp(46, 24, nod) };
+    const px = cl(Math.round(8 / dep - 1.6), 1, 6); lit(g, (l) => dof(l, px, (q) => { actor(q, CAST.golpista, a); nuca(q, a); costas(q, a); }), { mul: mc("#a892cf", "#fbdcdc", sol), rim: `rgba(255,208,154,${lerp(.35, 1, sol)})`, rx: 7, ry: 6 }); }
   const by = project(U, [0, 0, V.dist - 1.9]); dof(g, 5, (q) => { q.save(); q.translate(540, 1640 + (1 - E1(f)) * 700); balaustrada(q, 0, -900, 1000, 1.25); q.restore(); });
   C.motes(g, F, 16, "#ffe3b0", .45); }
 // pássaros ao longe
 export const passaros = (g, V, f) => { for (let i = 0; i < 5; i++) { const p = P(V, -.02 - f * .0035 + i * .035 + hs(i) * .02, 26 + i * 1.3 + hs(i + 4) * 3 + f * .05, 40), b = Math.sin(f * .34 + i * 1.4), s = p[3] / 26; line(g, [[p[0] - 24 * s, p[1] - 9 * b * s], [p[0] - 9 * s, p[1] - (5 + 5 * b) * s], [p[0], p[1]], [p[0] + 9 * s, p[1] - (5 + 5 * b) * s], [p[0] + 24 * s, p[1] - 9 * b * s]], 5 * s, "#3a2450"); } };
+// cabelo penteado na nuca, colarinho e sombra do chapéu
+const nuca = (g, a) => { const br = Math.sin(a.F * .07 + a.seed), hy = -90 + br * 1.6; g.save(); g.translate(a.x, a.y); g.scale(a.s, a.s); g.translate(138 * Math.sin(a.lean), -138 * Math.cos(a.lean)); g.rotate(a.lean * .45 + a.ht);
+  shape(g, [[-88, hy - 57], [-99, hy - 28], [-99, hy + 8], [-88, hy + 42], [-62, hy + 60], [-30, hy + 67], [0, hy + 69], [30, hy + 67], [62, hy + 60], [88, hy + 42], [99, hy + 8], [99, hy - 28], [88, hy - 57], [0, hy - 50]], { fill: "#3a2b3d", w: 7, inside: (g) => { for (const d of [-1, 1]) for (let i = 0; i < 4; i++) line(g, [[d * (8 + i * 25), hy - 52], [d * (10 + i * 25), hy - 6], [d * (7 + i * 17), hy + 46 - i * 5]], 4, i % 2 ? "#5d4660" : "#4b384f"); g.fillStyle = "rgba(16,8,30,.5)"; g.beginPath(); g.moveTo(-110, hy - 70); g.lineTo(110, hy - 70); g.lineTo(110, hy - 34); g.quadraticCurveTo(0, hy - 8, -110, hy - 34); g.fill(); } });
+  g.restore(); g.save(); g.translate(a.x, a.y); g.scale(a.s, a.s); g.rotate(a.lean); shape(g, [[-46, -142], [0, -130], [46, -142], [50, -122], [0, -106], [-50, -122]], { fill: "#1f2c57", w: 7 }); line(g, [[-38, -145], [0, -135], [38, -145]], 7, "#fff8ea"); g.restore(); };
 // costura do paletó nas costas
 const costas = (g, a) => { g.save(); g.translate(a.x, a.y); g.scale(a.s, a.s); g.rotate(a.lean); line(g, [[0, -112], [2, -50], [0, 16]], 5, "#1b264d"); line(g, [[-34, -30], [0, -26], [34, -30]], 5, "#1b264d"); g.restore(); };
 
@@ -75,12 +91,13 @@ function A2(g, f, F) {
   const cam = { x: lerp(26, -14, ss(-20, 90, f)) + C.breathe(F, 3).x, y: C.breathe(F, 3).y, z: lerp(0, .1, ss(-25, 95, f)), r: C.breathe(F).r };
   const V = { yaw: .42 - f * .0009, dist: 15, h: .5, ty: 3.4, fov: 2350 * (1 + cam.z * .25), cx: 892 - cam.x * .3, cy: 760 }; dof(g, 6, (q) => cenaTorre(q, V, F, { brilho: 2 })); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(g.canvas, 14, 25, W - 28, H - 50, 0, 0, W, H); g.restore();   // tira a borda do desfoque
   g.save(); g.fillStyle = grad(g, 900, 1920, [[0, "rgba(60,26,84,0)"], [1, "rgba(60,26,84,.5)"]]); g.fillRect(0, 900, W, 1100); g.restore();
-  const tn = ss(9, 34, f), up = ss(29, 50, f), tip = pulse(48, 58, 62, 80, f), B = [178, -120], A0 = [106, 40], A1_ = [113 + tip * 5, -266 + tip * 9], u = 1 - up;
-  const a = { x: 404, y: 1318, s: 2.6, F, seed: .108, f: lerp(.86, .04, tn), look: keys(f, [[3, [.95, -.55]], [16, [-.35, .1]], [32, [.12, .12]], [72, [.05, .1]]]), nod: keys(f, [[6, -.55], [30, .1], [48, .1], [60, .42], [72, .3]]), lean: keys(f, [[0, .03], [32, -.025], [60, .02], [72, .015]]), ht: keys(f, [[8, .05], [34, -.035], [48, -.03], [60, .075], [72, .06]]),
-    hL: [-104, 41], bL: 1, hR: [u * u * A0[0] + 2 * u * up * B[0] + up * up * A1_[0], u * u * A0[1] + 2 * u * up * B[1] + up * up * A1_[1]], bR: 1, hatLift: tip * .05, ex: keys(f, [[0, EX.proud], [14, EX.proud], [36, EX.calm], [58, EX.sly], [72, EX.sly]]) };
-  plane(g, cam, 1, (g) => { lit(g, (l) => actor(l, CAST.golpista, a), { mul: "#fbe3e4", rim: "#ffcf96", rx: 9, ry: -5 }); box(g, -700, 1460, 2500, 380, { fill: "#3d2a5e", w: 0 }); balaustrada(g, 1446, -700, 1800, 1.5); });
+  const tn = ss(9, 34, f), up = ss(27, 47, f), lev = pulse(46, 51, 51, 57, f), tip = ss(51, 61, f), sol = ss(14, 44, f), vento = ss(58, 70, f), u = 1 - up;
+  const a = { x: 404, y: 1318, s: 2.6, F, seed: .108, f: lerp(.86, .04, tn), look: keys(f, [[3, [.95, -.55]], [16, [-.35, .1]], [32, [.12, .12]], [50, [.1, .05]], [62, [.06, -.12]]]), nod: keys(f, [[6, -.55], [30, .1], [48, .02], [61, .4], [72, .32]]), lean: keys(f, [[0, .03], [32, -.025], [48, -.03], [61, .02], [72, .015]]), ht: keys(f, [[8, .05], [34, -.035], [50, -.045], [61, .085], [72, .07]]), hatLift: lev * .07 - tip * .1,
+    hL: [-104, 41], bL: 1, bR: 1, poseL: "hold", sway: atraso(f, 14, -.8) + atraso(f, 50, .4) + vento * (.45 + .2 * Math.sin(f * .5)), key: keys(f, [[8, .95], [36, .55]]), keyA: lerp(.36, .2, sol), hatSh: lerp(.24, .42, tip), hatDrop: keys(f, [[8, 30], [34, 22], [50, 14], [61, 64], [72, 60]]), ex: keys(f, [[0, EX.proud], [14, EX.proud], [36, EX.calm], [58, EX.sly], [72, EX.sly]]) };
+  { const q = aba(a, 97, 6), B = [178, -120], A0 = [106, 40], E = [q[0] + 9, q[1] + 27]; a.hR = [0, 1].map((i) => u * u * A0[i] + 2 * u * up * B[i] + up * up * E[i]); a.poseR = mix(mix(C.HANDS.relax, C.HANDS.open, pulse(28, 36, 38, 47, f) * .55), [[-.3, 1.5, .25], [.12, 1.55, .25], [.54, 1.36, .3], [-1.5, 1.35, .2]], ss(40, 50, f)); }
+  plane(g, cam, 1, (g) => { lit(g, (l) => actor(l, CAST.golpista, a), { mul: mc("#dcc9e6", "#fff0ea", sol), rim: `rgba(255,207,150,${lerp(.45, 1, sol)})`, rx: 9, ry: -5 }); box(g, -700, 1460, 2500, 380, { fill: "#3d2a5e", w: 0 }); balaustrada(g, 1446, -700, 1800, 1.5); });
   plane(g, cam, .55, (g) => dof(g, 7, (q) => { for (const [x, y, k] of [[-10, 1900, 1], [1090, 1860, -1]]) for (let i = 0; i < 9; i++) { const an = -1.57 + (i - 4) * .28, L = 210 + hs(i + x) * 130, w = wob(F, i, .9) * 8, ex = x + Math.cos(an) * L + w, ey = y + Math.sin(an) * L; line(q, [[x, y], [x + Math.cos(an) * L * .5 + w * .3, y + Math.sin(an) * L * .55], [ex, ey]], 16, "#3c2a5c"); dot(q, ex, ey, 40, i % 2 ? "#d9566f" : "#f29a86"); dot(q, ex, ey, 15, "#ffe0a0"); } }));
-  C.motes(g, F, 20, "#ffe3b0", .5); }
+  C.motes(g, F, 20, "#ffe3b0", .5); varre(g, F); }
 
 // ================= A3: café, manhã de 1925 =================
 const JW = 680, JH = 800, jornal = () => C.cached("a3jornal", JW, JH, (g) => { box(g, 6, 6, JW - 12, JH - 12, { fill: PAL.paper, w: 11 }); const c = JW / 2;
@@ -97,6 +114,8 @@ function pagina(g, x, y, sy, rot, bow, f) { const im = jornal(), n = 40, w = JW 
 const JN = [612, 236, 420, 760];   // janela: x, y, w, h (no plano 2.6)
 function A3(g, f, F) {
   const br = C.breathe(F, 3), pz = ss(-30, 122, f), z0 = ss(-30, 122, 0), k = (pz - z0) / (1 - z0), cam = { x: lerp(-60, -84, k) + br.x, y: lerp(0, -24, k) + br.y, z: lerp(-.04, .2, k), r: br.r };
+  const mg = cl((f - 116) / 15) ** 1.7, mv = ss(114, 127, f); if (mg > 0) { const s0 = 1 / (1 - cam.z); cam.z = 1 - 1 / (s0 * Math.pow(13.6 / s0, mg)); cam.x = lerp(cam.x, -232, mv); cam.y = lerp(cam.y, 236, mv); cam.r *= 1 - mv; }
+  const luz = ss(86, 110, f), pen = ss(30, 62, f) * (1 - luz);   // nuvem escurece o café enquanto ele lê; a janela acende com a ideia
   const low = ss(38, 74, f), idea = ss(90, 108, f), S = 2.3, AX = 392, AY = 1240;
   // parede
   plane(g, cam, 2.6, (g) => { g.fillStyle = hgrad(g, -300, 1300, [[0, "#c77b63"], [.55, "#eaa67d"], [1, "#f7c795"]]); g.fillRect(-900, -700, 3000, 3600); for (let i = 0; i < 24; i++) { g.fillStyle = "rgba(160,70,70,.10)"; g.fillRect(-900 + i * 120, -700, 56, 1760); }
@@ -117,20 +136,23 @@ function A3(g, f, F) {
     const c = wob(F, 5) * 5; shape(g, [[x + w - 64, y - 70], [x + w + 190, y - 70], [x + w + 190, y + h + 330], [x + w + 40 + c, y + h + 330], [x + w + 30, y + 560], [x + w - 6, y + 300]], { fill: "#a83a4e", w: 11, sh: [-22, 0, "rgba(60,8,50,.3)"] }); for (const d of [26, 84]) line(g, [[x + w + d, y - 60], [x + w + d - 6 + c * .5, y + 420], [x + w + d + 8 + c, y + h + 320]], 6, "#7d2440"); box(g, x - 90, y - 96, w + 400, 30, { fill: PAL.gold, w: 9, r: 15 }); });
   // luminária pendente
   plane(g, cam, 1.9, (g) => { const sw = wob(F, 9, .7) * 5; line(g, [[150, -500], [150 + sw * .4, 150]], 9); shape(g, [[70 + sw, 236], [104 + sw, 166], [150 + sw, 142], [196 + sw, 166], [230 + sw, 236]], { fill: "#e8b04c", w: 10, sh: [-10, -6] }); dot(g, 150 + sw, 246, 26, "#fff3c8"); glow(g, 150 + sw, 250, 230, "#ffd98a", .55); });
-  C.beam(g, 1180 - cam.x, -260, 60, 1700, 260, 480, "#ffe6b0", .34);
+  g.save(); g.globalCompositeOperation = "multiply"; g.fillStyle = hgrad(g, 0, W, [[0, `rgba(96,72,140,${.62 * pen + .12 * luz})`], [.62, `rgba(120,90,150,${.3 * pen})`], [1, "rgba(120,90,150,0)"]]); g.fillRect(0, 0, W, H); g.restore();
+  C.beam(g, 1180 - cam.x, -260, 60, 1700, 260, 480, "#ffe6b0", .34 - .16 * pen + .1 * luz); glow(g, 900 - cam.x, 620, 760, "#ffcf80", .14 * luz);
   // ele, cadeira, jornal
-  const bob = Math.sin(F * .07) * 3, py = lerp(806, 1196, low) + bob + pulse(24, 32, 34, 44, f) * -9, psy = lerp(1, .6, low), rot = lerp(-.018, .022, low) + wob(F, 2) * .005, hy = lerp(906, 1232, low) + bob, HL = [AX - 338, hy], HR = [AX + 338, hy + 4], loc = (p) => [(p[0] - AX) / S, (p[1] - AY) / S];
-  const a = { x: AX, y: AY, s: S, F, seed: 2.676, sit: 1, f: keys(f, [[0, .02], [74, .02], [92, .5], [112, .5], [128, .3]]), look: keys(f, [[0, [0, .75]], [60, [0, .7]], [68, [0, .5]], [79, [1, -.3]], [112, [.95, -.35]], [122, [.05, .05]], [132, [0, .05]]]), nod: keys(f, [[0, .45], [70, .4], [94, -.3], [112, -.3], [128, 0]]), ht: keys(f, [[0, 0], [24, -.03], [70, .02], [96, -.05], [114, -.05], [130, .02]]), lean: keys(f, [[40, 0], [70, -.015], [96, .03], [132, .0]]), hL: loc(HL), hR: loc(HR), bL: -1, bR: 1,
-    ex: keys(f, [[0, EX.serious], [58, EX.think], [76, EX.think], [92, { ...EX.awe, lid: .9, browY: 1, open: 0, smile: .05 }], [102, { ...EX.awe, lid: .88, browY: .95, open: 0, smile: .3 }], [122, EX.sly]]) };
+  const bob = Math.sin(F * .07) * 3, py = lerp(806, 1196, low) + bob + pulse(24, 32, 34, 44, f) * -9, psy = lerp(1, .6, low), rot = lerp(-.018, .022, low) + wob(F, 2) * .005, hy = lerp(906, 1232, low) + bob, HL = [AX - 352, hy], HR = [AX + 352, hy + 4], loc = (p) => [(p[0] - AX) / S, (p[1] - AY) / S];
+  const a = { x: AX, y: AY, s: S, F, seed: 2.676, sit: 1, f: keys(f, [[0, .02], [74, .02], [92, .5], [102, .5], [116, .12]]), look: keys(f, [[0, [0, .75]], [60, [0, .7]], [68, [0, .5]], [79, [1, -.3]], [101, [.95, -.35]], [109, [.05, .05]], [132, [0, .05]]]), nod: keys(f, [[0, .45], [70, .4], [94, -.3], [102, -.3], [115, .12]]), ht: keys(f, [[0, 0], [24, -.03], [70, .02], [96, -.05], [103, -.05], [116, .035]]), lean: keys(f, [[40, 0], [70, -.015], [96, .03], [132, .0]]), hL: loc(HL), hR: loc(HR), bL: -1, bR: 1,
+    ex: keys(f, [[0, EX.serious], [58, EX.think], [76, EX.think], [92, { ...EX.awe, lid: .9, browY: 1, open: 0, smile: .05 }], [99, { ...EX.awe, lid: .88, browY: .95, open: 0, smile: .3 }], [112, EX.sly]]), poseL: punho, poseR: punho, sway: atraso(f, 46, .5), key: .85, keyA: .2 + .08 * pen - .06 * luz, hatSh: lerp(.36, .26, luz), hatDrop: keys(f, [[60, 40], [94, 16], [104, 16], [116, 34]]) };
   plane(g, cam, 1, (g) => { for (const d of [-1, 1]) line(g, [[AX + d * 190, 1500], [AX + d * 176, 1010], [AX + d * 90, 930], [AX, 916]], 38, BK_); for (const d of [-1, 1]) line(g, [[AX + d * 190, 1500], [AX + d * 176, 1010], [AX + d * 90, 930], [AX, 916]], 20, "#8a5438");
-    lit(g, (l) => actor(l, CAST.golpista, a), { mul: "#fdeee0", rim: "#fff0c0", rx: 9, ry: -5 });
+    lit(g, (l) => actor(l, CAST.golpista, a), { mul: mc("#fdeee0", "#dfd0e4", pen), rim: `rgba(255,240,192,${lerp(.7, 1, luz) - .3 * pen})`, rx: 9 + 5 * luz, ry: -5 });
     // tampo
     shape(g, [[-900, 1312], [1900, 1312], [2100, 2600], [-1100, 2600]], { fill: "#a5603f", w: 12, sharp: 1 }); g.fillStyle = grad(g, 1312, 1900, [[0, "rgba(255,214,160,.5)"], [.4, "rgba(255,190,140,.08)"], [1, "rgba(70,20,60,.35)"]]); g.fillRect(-900, 1319, 2900, 1200); for (let i = 0; i < 6; i++) line(g, [[-300 + hs(i) * 200, 1470 + i * 74], [500, 1474 + i * 74 + hs(i) * 14], [1500, 1468 + i * 74]], 4, "rgba(90,40,50,.28)");
-    pagina(g, AX, py, psy, rot, lerp(16, 7, low), f); for (const [q, d] of [[HL, 1], [HR, -1]]) { C.hand(g, q[0], q[1], 51); for (let i = 0; i < 3; i++) line(g, [[q[0] + d * 14, q[1] - 26 + i * 24], [q[0] + d * 52, q[1] - 24 + i * 24]], 25); } });
+    pagina(g, AX, py, psy, rot, lerp(16, 7, low), f); const tb = pulse(62, 68, 82, 89, f), solta = pulse(90, 98, 104, 113, f);
+    for (const [q, d] of [[HL, 1], [HR, -1]]) { const po = C.HANDS.hold.map(([t, l, c], i) => { const e = d < 0 && i < 3 ? tb * Math.max(0, Math.sin(f * .62 - i * 1.15)) ** 1.5 : 0; return [t * (1 + .25 * solta) - .3 * e, l * (1.16 - .5 * e), c + e * .6 - .2 * solta]; }); C.hand(g, q[0], q[1], 50, po, d > 0 ? .06 : Math.PI - .06, d > 0 ? 1 : -1); }
+    if (mg > 0) { g.globalAlpha = ss(124.5, 131, f); g.fillStyle = PAPEL; g.fillRect(-900, -600, 3200, 3600); g.globalAlpha = 1; } });
   // xícara e prato na mesa
   plane(g, cam, .9, (g) => { g.save(); g.translate(704, 1592); dot(g, 14, 32, 158, "rgba(50,14,50,.28)", 36); shape(g, oval(0, 16, 148, 34), { fill: "#fbf1dc", w: 11 }); line(g, [[78, -92], [140, -92], [138, -30], [66, -18]], 34); line(g, [[78, -92], [140, -92], [138, -30], [66, -18]], 14, "#fbf1dc"); shape(g, [[-94, -124], [94, -124], [82, -40], [46, 10], [-46, 10], [-82, -40]], { fill: "#fbf1dc", w: 11, sh: [16, -6, "rgba(120,60,110,.25)"] }); line(g, [[-86, -84], [0, -72], [86, -84]], 11, "#d43f4b"); shape(g, oval(0, -124, 94, 20), { fill: "#5d3630", w: 10 }); for (let i = 0; i < 2; i++) { const Q = []; for (let j = 0; j < 8; j++) Q.push([-24 + i * 48 + Math.sin(j * .9 - F * .06 + i * 2) * (5 + j * 3), -150 - j * 26]); g.globalAlpha = .3; line(g, Q, 15, "#fff6e6"); g.globalAlpha = 1; } g.restore(); });
- C.motes(g, F, 26, "#fff0c4", .55);
-  // primeiro plano: encosto de cadeira e flor, desfocados
-  plane(g, cam, .5, (g) => dof(g, 8, (q) => { line(q, [[-150, 2000], [-90, 1690], [60, 1640], [190, 1700], [230, 2000]], 54, "#3c1f33"); line(q, [[-150, 2000], [-90, 1690], [60, 1640], [190, 1700], [230, 2000]], 26, "#6d3b40"); })); }
+ C.motes(g, F, 26, "#fff0c4", (.55 + .3 * luz) * (1 - ss(118, 126, f))); if (f > 129) { g.fillStyle = PAPEL; g.globalAlpha = f > 130 ? 1 : .5; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+  // primeiro plano: encosto de cadeira, desfocado (já fora do quadro no fim)
+  if (f < 90) plane(g, cam, .5, (g) => dof(g, 8, (q) => { line(q, [[-150, 2000], [-90, 1690], [60, 1640], [190, 1700], [230, 2000]], 54, "#3c1f33"); line(q, [[-150, 2000], [-90, 1690], [60, 1640], [190, 1700], [230, 2000]], 26, "#6d3b40"); })); varre(g, F); }
 
 export const shots = [{ a: 0, b: 96, draw: A1 }, { a: 96, b: 168, draw: A2 }, { a: 168, b: 300, draw: A3 }];
