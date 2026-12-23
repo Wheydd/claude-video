@@ -6,4 +6,5 @@
 5. Padrão visual: torre/TORRE_V2.md (luz viva, transições narrativas, 2.5D, loop).
 
 Já feitos ou oferecidos: ilha viva, duelo no velho oeste, trilho e moeda, Torre Eiffel, batida de trens de 1896, melaço de Boston, lago que sumiu.
+Produzidos: Mona Lisa (1911) e o homem do avião (1971), em filmes/.
 Recusado: exército de palha (China, 756).

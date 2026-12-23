@@ -1,0 +1,23 @@
+# "O roubo que criou a Mona Lisa" (Paris, 1911). Paleta: vermelho do museu, dourado, azul-noite do luar; casa do ladrão em ocre/verde.
+A Mona Lisa é PERSONAGEM: `K.mona` com look/lid/smile/brow; ela reage com sutileza (só os olhos e um canto da boca). É a piada recorrente. Mesma sala e mesma posição do espaço vazio em A1, A2, B3, C4: espaço centrado em (540, 560), altura de pintura 520; parede com `K.parede`, quadros vizinhos em x≈60 e x≈1020.
+**mona_a.js** PORT_OFF 21
+- A1 0-90: multidão de costas/perfil, chapéus variados (bowler, top, homburg) em 2 ou 3 fileiras, se espremendo para ver uma PAREDE VAZIA (`K.vazio`). Um estica o pescoço. Câmera avança por cima dos ombros. O quadro 0 é a capa: espaço vazio bem visível em cima, cabeças embaixo (acima de y 1240). Leg.: "Milhares foram ao Louvre ver NADA."
+- A2 90-180: continuação contínua da câmera: avança até os ganchos; os quadros vizinhos somem nas bordas; a luz do dia vira luar (tempo voltando) e, no lugar vazio, a Mona Lisa reaparece aos poucos, olha para nós. Leg.: "Porque alguém levou a Mona Lisa."
+- 180: emenda cor #1b1f45 (azul-noite).
+- A3 180-330: 2.5D imponente: galeria comprida do museu de madrugada, colunas, claraboia, feixes de luar; o ladrão de avental branco (`K.CAST.ladrao`) entra caminhando com calma (C.walk) carregando um balde/pano como um empregado, passa pela luz e pela sombra. Leg.: "Paris, 1911. Ele já tinha trabalhado ali."
+- 330: corte.
+- A4 330-480: ele diante do quadro. Olha para os lados, solta o quadro da parede com as duas mãos; os olhos dela seguem o rosto dele. Tira a pintura da moldura (moldura:false; moldura vazia encostada no chão/parede) e a esconde sob o avental (volume retangular visível sob o pano; ela some com um olhar de surpresa contida). Leg.: "Tirou da moldura e escondeu na roupa."
+- 480: emenda cor #efeaf3 (o branco do avental cobre a lente).
+**mona_b.js** PORT_OFF 22
+- B1 480-660: escadaria de serviço, porta verde pesada SEM maçaneta (o buraco; a maçaneta está na mão dele com uma chave de fenda). Tenta empurrar, nada. Passos: a sombra de alguém cresce na parede da escada. Close do rosto (calm→worry contido), olhos vão para a sombra; volume do quadro sob o avental. Suspense com luz. Leg.: "Mas a saída estava trancada…"
+- B2 660-780: o funcionário (`funcionario`) desce, olha para ele, olha para a porta; sorri simpático, encaixa um alicate no buraco, gira, e a porta abre: luz da manhã invade a escada. O ladrão agradece com um aceno de cabeça e sai para a luz. Leg.: "…e um funcionário ajudou ele a sair!"
+- 780: emenda cor #ffefc2 (luz da manhã estoura).
+- B3 780-900: a sala do museu, dia seguinte: espaço vazio (540,560). Guarda (`guarda`) passa andando tranquilo, passa pelo vazio, para, volta de ré dois passos, olha, dá de ombros. Ao lado um pintor com cavalete coça a cabeça. Comédia seca. Leg.: "Só notaram no dia seguinte."
+- 900: corte.
+**mona_c.js** PORT_OFF 23
+- C1 900-1050: quarto pobre do ladrão (`ladraoRua`): mesa, abajur, cama, janela para os telhados de Paris; o policial (`policial`) faz perguntas anotando num bloquinho; o BAÚ (`K.bau`) logo atrás deles, em destaque de luz. O policial apoia o bloco/cotovelo no baú (!), o ladrão gela com contenção; o policial guarda o bloco e sai. Leg.: "A polícia falou com o ladrão. E foi embora."
+- C2 1050-1200 MOMENTO MARCANTE 2.5D, contínuo com C1 (mesma posição de câmera/baú no quadro 1050): a câmera mergulha no baú: tampa abre, atravessa roupas, sapatos, ferramentas em camadas, o fundo falso se abre e ela está ali no escuro, um raio de luz passa nos olhos; ela olha para nós e sorri de leve; marcas de dias/folhas de calendário 1911, 1912, 1913 passam. Leg.: "Ela passou 2 anos num baú."
+- 1200: emenda cor #17131c.
+- C3 1200-1320: loja de antiguidades: ele mostra o quadro ao negociante, que examina com uma lupa (olho gigante) e olha de lado; atrás da vitrine surgem quepes de policiais; as algemas fecham nos pulsos dele (close limpo ou no mesmo plano); ela olha para ele de canto, quase sorrindo. Leg.: "Ele tentou vender. Foi preso."
+- 1320: emenda cor #fff6dc (flash de câmera).
+- C4 1320-1500: ela de volta à parede (mesma sala; quadro no lugar (540,560) h 520), agora com multidão enorme, câmeras antigas de fole, flashes suaves (não estroboscópico: no máx. 1 por 25 quadros). Câmera recua dela até a multidão com o MESMO enquadramento do quadro 0 de A1 (leia mona_a.js quando existir; reaproveite/exporte a multidão dele). Ela pisca um olho para nós (~1420). De 1478 a 1499 um clarão suave cobre só o quadro e, quando baixa, a parede está VAZIA: 1499 = quadro 0. Legs.: "Ele queria esconder o quadro…" / "…e fez dele o mais famoso do mundo."
