@@ -43,7 +43,7 @@ def film(a, i):
 def comp(i):
     a = film(Image.open(f"{B}frames/f{i:05d}.jpg").convert("RGB"), i).convert("RGBA"); T = i/30
     for s, z, L in CAP:
-        if not s-.05 <= T < z: continue
+        if not s-.05 <= T < z-(.05 if any(abs(z-s2) < 1e-6 for s2, _, _ in CAP) else 0): continue  # o cartão novo entra .05 s antes: o velho sai junto
         sp = px(27); wid = [sum(FT.getlength(w) for w, _, _ in l)+sp*(len(l)-1) for l in L]; sc = min(1, px(990)/max(wid)); lay = Image.new("RGBA", (W+px(600), px(360)))
         for r, l in enumerate(L):
             x = lay.width/2-wid[r]/2; y = px(180)-len(L)*px(53)+r*px(106)

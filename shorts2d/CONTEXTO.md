@@ -23,8 +23,8 @@ Ilha viva (tartaruga); duelo no velho oeste; trilho e moeda; Torre Eiffel (v1 48
 Oferecidas em 23/12/2026: navio roubado pelo escravizado (1862); falso Vermeer; diamantes de Antuérpia; garoto que pousou em Moscou (1987); homem que se enviou pelo correio; cadeira com balões; país que não existia; maratona de 1904; homem das duas bombas.
 Batida de trens de 1896; melaço de Boston; lago que sumiu; fuga de Alcatraz; garota que caiu de 3 mil m (1971); soldado que lutou 29 anos; mulher dos três navios; urso soldado; guerra dos emus; 133 dias no mar; galo sem cabeça.
 ## Em andamento
-Túnel do Banco Central de Fortaleza: PRONTO em 23/12/2026 (`filmes/tunel*.js`, `tunel_leg.py`, `tunel_som.py`, áudio em `filmes/audio/`). Voz 461 + música 390 créditos.
-Senna em Interlagos 1991: PRÓXIMO. Roteiro e gasto aprovados (voz 479,5 + música até 687,5; uma tentativa de cada; repetir exige novo ok).
+Túnel do Banco Central de Fortaleza: PRONTO e aprovado em 23/12/2026 (`filmes/tunel*.js`, `tunel_leg.py`, `tunel_som.py`, áudio em `filmes/audio/`). Voz 461 + música 390 créditos.
+Senna em Interlagos 1991: PRONTO em 23/12/2026, aguardando ok do usuário (`filmes/senna*.js`, `senna_leg.py`, `senna_som.py`). Voz 479,5 + música 405 créditos. Kit de corrida reaproveitável em `senna_kit.js`: carro, pista com paralaxe, torcida, bandeira, troféu, capacete, retrovisor, confete.
 ## Recusado
 Exército de palha (China, 756).
 
