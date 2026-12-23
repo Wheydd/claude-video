@@ -46,7 +46,7 @@ Exército de palha (China, 756).
 6. Montar: `python3 filme_pos.py voo saida.mp4`. Enviar no chat, salvar no GitHub.
 
 ## Fluxo 2K com voz (túnel, 23/12/2026)
-1. Voz no ElevenLabs, depois `voz_viva.sh` da skill com 1.07 e 0.24; achar as pausas com `silencedetect` (-32 dB) e escrever `SEG` à mão. As cenas mudam nas pausas da voz.
+1. Voz no ElevenLabs, depois `voz_viva.sh` da skill com 1.07 e 0.24; achar as pausas com `silencedetect` (-32 dB) e escrever `SEG` à mão. As cenas mudam nas pausas da voz. Depois conferir cada palavra com `motor/transcreve.py` (só pausas dava até 0,5 s de atraso).
 2. Música: uma geração de `eleven_music_v2_5` trouxe 169 s de trechos (mais que os 52 s pedidos); colar em saltos múltiplos da batida.
 3. Quadros: `node render.mjs tunel f_tunel/frames 0-1559 1440 $k/4` (4 partes, ~1 min). Montagem: `python3 filmes/filme2k.py tunel saida.mp4` (--palavras e --quadros para conferir; `filmes/saltos2k.py` para saltos).
 4. Nas cenas nunca usar `setTransform(1,0,0,1,0,0)`: usar `SC` do cine.js. Mona e Voo continuam só em 1080.

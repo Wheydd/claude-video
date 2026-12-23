@@ -1,10 +1,10 @@
 N = 1560; CY = 1350
-SEG = [(0, 3.91, "Este *buraco* / no chão engoliu // *164|cento-e-sessenta-e-quatro* *MILHÕES* / de reais!"), (4.32, 5.93, "*Fortaleza,* / 2005.|dois-mil-e-cinco"),
- (6.26, 8.48, "Uma empresa de / *grama* *sintética* // abre as portas"), (8.60, 9.89, "*pertinho* do / *Banco* *Central.*"), (10.19, 12.62, "E todo dia, saía / de lá uma *van* // *carregada.*"),
- (12.96, 13.55, "Era grama?"), (13.75, 14.71, "Que nada, era"), (14.86, 15.22, "*TERRA!*"), (15.51, 17.91, "Embaixo da casa, // eles cavavam / um *túnel* de"), (18.07, 19.0, "quase / *80|oitenta* *metros!*"),
- (19.25, 21.41, "Com parede / de *madeira,* // *luz* *elétrica,*"), (21.51, 22.47, "e até / *ar-condicionado!*"), (22.83, 24.03, "Três meses / depois,"), (24.16, 25.06, "num *fim* *de* / *semana,*"), (25.26, 26.61, "o chão do cofre / *se* *abriu…*"),
+SEG = [(0, 1.24, "Este *buraco* / no chão engoliu"), (1.26, 3.91, "*164|cento-sessenta* *MILHÕES* / de reais!"), (4.32, 5.93, "*Fortaleza,* / 2005.|dois-mil-e-cinco"),
+ (6.24, 7.60, "Uma empresa de / *grama* *sintética*"), (7.62, 8.40, "abre as portas"), (8.42, 9.89, "*pertinho* do / *Banco* *Central.*"), (10.19, 12.62, "E todo dia, saía / de lá uma *van* // *carregada.*"),
+ (12.96, 13.55, "Era grama?"), (13.72, 14.68, "Que nada, era"), (14.70, 15.22, "*TERRA!*"), (15.51, 17.48, "Embaixo da casa, // eles cavavam / um *túnel* de"), (17.50, 19.0, "quase / *80|oitenta* *metros!*"),
+ (19.18, 20.32, "Com parede / de *madeira,*"), (20.34, 21.0, "*luz* *elétrica,*"), (21.02, 22.47, "e até / *ar-condicionado!*"), (22.83, 24.03, "Três meses / depois,"), (24.16, 25.06, "num *fim* *de* / *semana,*"), (25.26, 26.61, "o chão do cofre / *se* *abriu…*"),
  (26.98, 27.72, "Os *sensores?*"), (27.93, 28.67, "Quietinhos."), (28.80, 29.52, "As *câmeras?*"), (29.68, 30.2, "Nada!"), (30.43, 31.52, "E lá se foram / mais de"), (31.70, 33.30, "*3|três* *TONELADAS* / de dinheiro!"),
  (33.62, 34.74, "Tudo em nota / de *R$_50,|cinquenta*"), (34.86, 35.38, "usada,"), (35.50, 37.01, "quase *impossível* / de rastrear."), (37.46, 39.19, "Na *segunda-feira,* / abriram o cofre,"), (39.37, 41.08, "e deram de cara / com o *buraco!*"),
- (41.43, 43.47, "Mais de *100|cem* *pessoas* / foram condenadas."), (43.71, 44.2, "E o *dinheiro?*"), (44.52, 45.8, "Quinze anos depois,"), (45.95, 47.44, "só *15%|quinze-por-cento* / tinha voltado!"),
- (47.75, 48.51, "Moral da história?"), (48.81, 50.84, "Se a grama do vizinho // for *verde* *demais…*"), (51.13, 51.75, "*olha* *embaixo!*")]
+ (41.43, 43.47, "Mais de *100|cem* *pessoas* / foram condenadas."), (43.71, 44.2, "E o *dinheiro?*"), (44.48, 45.6, "Quinze anos depois,"), (45.63, 47.44, "só *15%|quinze-por-cento* / tinha voltado!"),
+ (47.75, 48.51, "Moral da história?"), (48.77, 49.66, "Se a grama do vizinho"), (49.68, 50.84, "for *verde* *demais…*"), (51.13, 51.75, "*olha* *embaixo!*")]
 ACT = [(0, (1.02, 1.0, .97), (12, 3, 18), 1.05), (124, (1.03, 1.0, .95), (14, 6, 12), 1.07), (460, (1.04, 1.0, .94), (18, 6, 8), 1.05), (680, (.97, .99, 1.05), (2, 4, 28), 1.0), (908, (1.04, 1.0, .94), (18, 6, 8), 1.06), (1120, (1.0, 1.0, 1.01), (6, 4, 22), 1.03), (1310, (1.02, 1.0, .97), (10, 4, 16), 1.05), (1428, (1.03, 1.0, .95), (14, 6, 12), 1.07), (1546, (1.02, 1.0, .97), (12, 3, 18), 1.05)]

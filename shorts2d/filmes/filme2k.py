@@ -62,7 +62,7 @@ def comp(i):
     return a.convert("RGB")
 P = 4
 def part(k):
-    a, b = N*k//P, N*(k+1)//P; o = f"{B}p{k}.mp4"; p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "18", "-preset", "faster", "-threads", "1", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", o], stdin=subprocess.PIPE)
+    a, b = N*k//P, N*(k+1)//P; o = f"{B}p{k}.mp4"; p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "20.5", "-maxrate", "18M", "-bufsize", "24M", "-preset", "veryfast", "-threads", "1", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", o], stdin=subprocess.PIPE)
     for i in range(a, b): p.stdin.write(comp(i).tobytes())
     p.stdin.close(); assert p.wait() == 0; return o
 if __name__ == "__main__":
