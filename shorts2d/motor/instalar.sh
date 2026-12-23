@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Monta o motor dos shorts 2D em ~/canal (CANAL=outra/pasta para mudar). Seguro para repetir; não apaga nada.
+set -e; R=$(cd "$(dirname "$0")/.." && pwd); C=${CANAL:-$HOME/canal}
+mkdir -p $C/web3/web $C/fonts $C/work $C/web3/f_mona/frames $C/web3/f_voo/frames $C/web3/torre2/frames
+cp $R/motor/{render.mjs,package.json,sh.sh} $C/web3/; cp $R/motor/web/* $C/web3/web/; cp $R/motor/fonts/* $C/fonts/; cp $R/motor/saltos.py $C/work/
+cp $R/torre/torre*.js $R/filmes/*.js $C/web3/web/; cp $R/torre/torre_som.py $R/filmes/*.py $C/work/; cp $R/filmes/*.md $R/torre/TORRE_V2.md $C/web3/
+command -v montage >/dev/null && command -v ffmpeg >/dev/null || { apt-get update -qq; apt-get install -y -qq imagemagick ffmpeg; }
+python3 -c "import numpy, PIL, scipy" 2>/dev/null || pip install -q numpy pillow scipy || pip install -q --break-system-packages numpy pillow scipy
+cd $C/web3; [ -d node_modules/playwright-core ] || npm i --silent; echo "motor pronto em $C"

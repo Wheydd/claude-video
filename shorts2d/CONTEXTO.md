@@ -1,0 +1,49 @@
+# Canal de Shorts 2D: contexto completo (leia inteiro antes de responder)
+
+## Quem é e como trabalhamos
+- O dono do canal fala português do Brasil: responda SEMPRE em português, simples e direto. Ele aprova por mensagens curtas, no celular. Entregue o vídeo no chat assim que ficar pronto.
+- Canal de YouTube de curiosidades. Existe também o kit de vídeos 3D (skill `canal-shorts-cartoon`); ESTE projeto é a linha nova, 2D, 9:16.
+- Ele gosta de: direção de cinema, movimento suave, expressões contidas, 2.5D, luz viva, transições que contam a história, ganchos de copywriter, momentos marcantes, final irônico ou agridoce (sem final feliz forçado) e loop perfeito.
+- Ele autorizou usar agentes nas tarefas pesadas de animação destes filmes.
+
+## Regras fixas
+1. ANTES de roteiro: mandar 10 histórias REAIS com resumo rápido, em ordem de aposta. Ele escolhe. Depois: roteiro em tabela (tempo, tela, legenda), com o que é real e o que é dramatização, fontes e título. Só produzir depois da aprovação.
+2. Não repetir as histórias da lista abaixo. Checar os fatos em busca antes de escrever; se um detalhe real contradiz a legenda, trocar a legenda.
+3. MÃO DE BOLINHA, SEM DEDOS. Mesmo assim os personagens seguram, puxam e ajeitam objetos.
+4. Vídeos SEM ÁUDIO por enquanto (sem trilha, efeitos ou voz): ele está em fase de testes. Nunca gerar voz no ElevenLabs sem mostrar o custo e receber o ok (última consulta: 729 créditos, renovação por volta de 05/01/2027; voz do canal: Davi).
+5. Sem nome próprio de personagem (na legenda: "ele", "o ladrão", "a vítima"). Obras e lugares famosos podem.
+6. Legenda sempre, palavra a palavra, com a palavra-chave em dourado, na faixa y 1240-1440.
+7. Entrega: MP4 1080x1920, 30 fps, ~50 s (1500 quadros), até ~35 MB + Título com emoji + Descrição com "Comenta aí! 👇" + ~10 hashtags.
+8. Violência só sugerida, sem sangue. Personagens originais nossos, nada copiado do canal de referência.
+9. Dizer com honestidade o que não foi conferido (som não dá para ouvir; o visual é revisado por amostras).
+
+## Já feitos
+Ilha viva (tartaruga); duelo no velho oeste; trilho e moeda; Torre Eiffel (v1 48 s e v2 50 s, com trilha; "ficou perfeito"); Mona Lisa 1911 (mudo); homem do avião 1971 (mudo). Reação aos dois últimos: "Vídeos incríveis".
+## Já oferecidos e não produzidos (só retomar se ele pedir)
+Batida de trens de 1896; melaço de Boston; lago que sumiu; fuga de Alcatraz; garota que caiu de 3 mil m (1971); soldado que lutou 29 anos; mulher dos três navios; urso soldado; guerra dos emus; 133 dias no mar; galo sem cabeça.
+## Recusado
+Exército de palha (China, 756).
+
+## O motor (tudo neste repositório, pasta shorts2d/)
+- Instalar numa máquina nova: `bash shorts2d/motor/instalar.sh` (monta `~/canal`).
+- `filmes/cine.js`: motor Canvas 2D: câmera multiplano (`plane`, `dof`), luz (`lit`, `glow`, `beam`), personagem (`actor`, com ganchos `under`/`over`/`deco` para cabelo, óculos e roupa), expressões contínuas (`EX`), torre em perspectiva.
+- `filmes/mona_kit.js`, `voo_kit.js`: exemplo de kit por filme (figurinos, cenários, objetos). `mona.js`/`voo.js`: hub que junta as cenas.
+- `filmes/REGRAS_FILMES.md`: direção comum para quem anima. `MONA.md` e `VOO.md`: modelos de decupagem quadro a quadro, com cor de cada emenda.
+- `filmes/filme_pos.py`: montagem muda (legendas, cor por ato, brilho, granulação). Filme novo = nova entrada em `FILMES`.
+- `torre/`: filme da torre; `torre_som.py` é a trilha sintetizada, para quando ele quiser áudio de novo.
+
+## Fluxo que funcionou
+1. Kit e hub do filme novo + folha de teste para aprovar o visual dos personagens.
+2. Direção escrita (NOME.md) com ~11 cenas em 1500 quadros, gesto-assinatura, piada recorrente, cor das emendas e loop 1499→0.
+3. Três agentes por filme (cenas A, B, C), um arquivo cada, com PORT_OFF diferente. Se o limite de uso cair, as cenas já gravadas ficam no disco: renderizar e revisar antes de reacionar alguém.
+4. Renderizar em 4 partes: `cd ~/canal/web3 && for k in 0 1 2 3; do PORT_OFF=60 node render.mjs voo f_voo/frames 0-1499 1080 $k/4 & done; wait` (~1 min por filme).
+5. Conferir: `python3 ~/canal/work/filme_pos.py voo --quadros 0,50,... folha.jpg` e `python3 ~/canal/work/saltos.py voo` (só pode haver picos nos cortes planejados; loop perto de 0).
+6. Montar: `python3 filme_pos.py voo saida.mp4`. Enviar no chat, salvar no GitHub.
+
+## Lições
+- Capa forte no quadro 0; primeira frase é a contradição da história ("Milhares foram ao Louvre ver NADA").
+- Um objeto ou gesto que volta no fim (gravata, piscada da Mona Lisa, certidão) é o que faz comentar.
+- Cotovelo: quando a mão sobe ao ombro, inverter `bL`/`bR` para o braço não cruzar o rosto. Nada pode passar na frente do rosto na hora da emoção.
+- Nuvem com brilho radial parece bola de vidro: usar degradê plano com arco fino.
+- Piso grande vazio precisa de faixa, friso, sombra ou objeto. Passageiros e multidões precisam de cabelo e chapéu variados.
+- Cor por ato deve se fundir na emenda (a montagem já faz). Tela cheia de cor: no máximo 3 quadros.

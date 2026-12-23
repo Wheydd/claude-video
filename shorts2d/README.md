@@ -12,3 +12,5 @@ Uso: copie os `.js` para `~/canal/web3/web` e o `.py` para `~/canal/work`. Em `~
     node render.mjs short2d short/frames "0-574,800-899" 1080
     node render.mjs short3d short/frames "575-799" 1080
     cd ~/canal/work && python3 short_pos.py saida.mp4
+
+Contexto completo do canal: `CONTEXTO.md`. Motor atual: `motor/instalar.sh`.
