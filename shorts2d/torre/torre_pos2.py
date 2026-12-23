@@ -69,7 +69,7 @@ def comp(i):
         cx=lay.width//2-W//2; lay=lay.crop((cx,0,cx+W,lay.height)); a.alpha_composite(lay,(0,CYS.get(s,CY)-lay.height//2))
     return a.convert("RGB")
 def part(k,P=4):
-    a,b=N*k//P,N*(k+1)//P; o=f"{B}p{k}.mp4"; p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-crf","19","-preset","fast","-threads","1","-pix_fmt","yuv420p",o],stdin=subprocess.PIPE)
+    a,b=N*k//P,N*(k+1)//P; o=f"{B}p{k}.mp4"; p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-crf","23","-preset","fast","-threads","1","-pix_fmt","yuv420p",o],stdin=subprocess.PIPE)
     for i in range(a,b): p.stdin.write(comp(i).tobytes())
     p.stdin.close(); assert p.wait()==0; return o
 if __name__=="__main__":
