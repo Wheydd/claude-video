@@ -11,3 +11,4 @@ D=$R; mkdir -p ~/canal/web3/web/torre2k ~/canal/web3/f_amostra/frames ~/canal/we
 mkdir -p $C/web3/web/voo2k $C/web3/f_voo2k/frames; cp "$D"/filmes/voo2k/*.js $C/web3/web/voo2k/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/voo2k/
 mkdir -p $C/web3/web/mona2k $C/web3/f_mona2k/frames; cp "$D"/filmes/mona2k/*.js $C/web3/web/mona2k/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/mona2k/
 mkdir -p $C/web3/web/natal $C/web3/f_noel/frames $C/web3/f_selva/frames $C/web3/f_espaco/frames; cp "$D"/filmes/natal/*.js $C/web3/web/natal/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/natal/
+mkdir -p $C/web3/web/oriente $C/web3/f_navios/frames $C/web3/f_leque/frames $C/web3/f_dragoes/frames; cp "$D"/filmes/oriente/*.js $C/web3/web/oriente/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/oriente/
