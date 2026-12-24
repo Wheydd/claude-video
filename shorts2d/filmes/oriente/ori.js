@@ -2,7 +2,7 @@
 import * as C from "../natal/cine.js"; import * as K from "../natal/kit.js"; import * as V from "../natal/vida.js"; import { cena, sombra, longe } from "../natal/kit3d.js";
 const { W, H, TAU, BK, EX, ss, cl, lerp, hs, line, dot, box, shape, oval, spline, trace, glow, grad, hgrad, lit, actor } = C;
 export const cam = (c, F, a = 1) => { const b = C.breathe(F, 1); return cena({ az: c.az + b.x * .004 * a, el: c.el + b.y * .003 * a, r: c.r, alvo: [c.x || 0, c.y, c.z || 0], fov: c.fov || 1500, cy: c.cy || 860, rol: (c.rol || 0) + b.r }); };
-const h2 = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); export const mist = (a, b, t) => { const A = h2(a), B = h2(b); return "#" + A.map((v, i) => Math.round(lerp(v, B[i], cl(t))).toString(16).padStart(2, "0")).join(""); };
+const h2 = (c0) => { const c = c0.length === 4 ? "#" + c0[1] + c0[1] + c0[2] + c0[2] + c0[3] + c0[3] : c0; return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }; export const mist = (a, b, t) => { const A = h2(a), B = h2(b); return "#" + A.map((v, i) => Math.round(lerp(v, B[i], cl(t))).toString(16).padStart(2, "0")).join(""); };
 export const junta = (...f) => (...a) => f.forEach((q) => q && q(...a));
 const OURO = "#f2c14e";
 // ---------- roupa ---------- (T = ponto do corpo; o = deslocamento do giro)

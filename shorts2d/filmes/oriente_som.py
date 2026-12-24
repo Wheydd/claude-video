@@ -43,3 +43,6 @@ def estouro(d): # manada: muitos cascos graves
     t=T(d); o=.5*norm(filt(R(len(t)),35,160)); 
     for k in range(int(d*26)): i=int(rng.random()*(len(t)-8000)); u=T(.14); b=np.sin(6.2832*(70+rng.random()*60)*u)*np.exp(-u*32)*(.4+.6*rng.random()); o[i:i+len(b)]+=b[:len(o)-i]
     return fade(norm(o),.2,.8)
+def nivela(m,forca=.75,maxi=6.0,jan=1.6): # sobe os trechos muito baixos da música, devagar, sem mexer no caráter
+    k=int(SR*.05); p=(m**2).mean(1); q=np.add.reduceat(p,np.arange(0,len(p),k))/k; w=np.hanning(int(jan/.05)*2+1); w/=w.sum(); r=np.sqrt(np.convolve(np.pad(q,len(w)//2,"edge"),w,"valid"))+1e-6
+    alvo=np.percentile(r,70); g=np.clip((alvo/r)**forca,.5,maxi); return m*np.interp(np.arange(len(m)),np.arange(len(g))*k+k/2,g)[:,None]
