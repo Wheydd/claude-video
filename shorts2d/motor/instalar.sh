@@ -9,3 +9,4 @@ python3 -c "import numpy, PIL, scipy" 2>/dev/null || pip install -q numpy pillow
 cd $C/web3; [ -d node_modules/playwright-core ] || npm i --silent; echo "motor pronto em $C"
 D=$R; mkdir -p ~/canal/web3/web/torre2k ~/canal/web3/f_amostra/frames ~/canal/web3/f_torre2k/frames; cp "$D"/filmes/torre2k/*.js ~/canal/web3/web/torre2k/; cp ~/canal/web3/web/ArchivoBlack.ttf ~/canal/web3/web/torre2k/
 mkdir -p $C/web3/web/voo2k $C/web3/f_voo2k/frames; cp "$D"/filmes/voo2k/*.js $C/web3/web/voo2k/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/voo2k/
+mkdir -p $C/web3/web/mona2k $C/web3/f_mona2k/frames; cp "$D"/filmes/mona2k/*.js $C/web3/web/mona2k/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/mona2k/
