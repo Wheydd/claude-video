@@ -1,0 +1,8 @@
+# Os tanques de borracha (EUA, 1944-45): tempos já da voz final
+N = 1500; CY = 1345
+SEG = [(.1, 1.1, "Quatro / *soldados*"), (1.12, 2.8, "levantaram / um *TANQUE*"), (2.88, 4.2, "com as / *MÃOS!*"), (4.34, 5.38, "É que / ele era…"), (5.41, 6.35, "de *AR!*"), (6.62, 8.2, "*Segunda* *Guerra* / Mundial."), (8.26, 9.78, "Os Estados Unidos / juntaram"), (9.82, 11.0, "*artistas,* / *atores*"), (11.02, 12.3, "e gente / do *som…*"), (12.4, 13.8, "numa tropa / *SECRETA.*"),
+ (14.01, 14.78, "A / *missão?*"), (14.82, 16.3, "*ENGANAR* / o inimigo!"), (16.55, 17.1, "De *dia,*"), (17.14, 18.25, "tanques de / *borracha.*"), (18.34, 19.1, "De *noite,*"), (19.14, 20.54, "caixas de som / *gigantes,*"), (20.58, 22.25, "tocando *barulho* / de exército!"), (22.5, 25.03, "Março de / *1945.|mil-novecentos-e-quarenta-e-cinco*"), (25.06, 27.6, "Os aliados precisavam / cruzar o *rio* *Reno.*"),
+ (28.07, 28.55, "Então,"), (28.59, 29.5, "*mil* *e* *cem* / homens"), (29.53, 31.74, "fingiram ser mais / de *TRINTA* *MIL…*"), (31.78, 33.02, "no lugar / *ERRADO!*"), (33.06, 34.78, "O inimigo ficou / olhando pra *cá…*"), (34.82, 36.05, "e o exército / de *verdade*"), (36.11, 37.12, "passou / por *LÁ!*"), (37.15, 38.85, "Quase sem / *resistência!*"), (39.24, 40.52, "E os heróis / de *borracha?*"), (40.54, 42.68, "Não podiam contar / pra *NINGUÉM.*"), (42.7, 44.65, "O *segredo* / durou *décadas.*"),
+ (45.0, 46.6, "Então, se um dia / você vir alguém"), (46.64, 48.0, "levantando / um *tanque…*"), (48.47, 49.6, "procura a / *tampinha!*")]
+_d = ((1.0, 1.0, 1.02), (8, 6, 22), 1.05); _q = ((1.04, 1.0, .95), (14, 5, 14), 1.06)
+ACT = [(0, *_q), (548, *_d), (752, *_q), (1175, *_d), (1348, *_q)]
