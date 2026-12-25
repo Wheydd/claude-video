@@ -118,6 +118,11 @@ ESCOLHIDAS (25/12/2026): navio que virou ilha (`navio`) e um tema NOVO pedido pe
 - `navio`, fatos: plantas, casco pintado de pedra, parado de dia, só andava à noite; iria com outros três e seguiu sozinho; último a escapar de Java; museu em Den Helder. O avião passando em cima é DRAMATIZAÇÃO.
 
 ## Trem e Navio: PRODUZIDOS em 25/12/2026 (aguardam aprovação do dono)
+
+**2ª versão (25/12/2026), pedido do dono:** "Troque maçarico por uma serra, e refaça a animação quando acabar, e deixe o ambiente que o trem passa mais bonito. O video do barco faça melhor as animações também, da pra melhorar muito". Sem gasto: mesma voz, música, legenda e tempos (1620 quadros).
+- Trem: serra de arco 3D (`trem3.serra`), corte com vaivém de 11 quadros, trilho solta no quadro 40, serra finca no chão, final refeito em loop; paisagem em `metodo/paisagem.js` (lavanda, trigo, vila, moinho, riacho, postes, `cumulos`, `raios`).
+- Navio: ondas reais no `gl3.js` (uniforme `onda` por cena; peças com `onda: 1` acompanham a água; `NV.mare` é a mesma conta em JS), `NV.nave` dá a matriz do navio sobre a onda, e em `navio.js` `nb`/`andaNb` colocam gente a bordo nessa matriz. Também `bandeira`, `borrifo`, `esguicho`, `tosse`, `ancora`.
+- Lições: personagem que surge de moita cresce no lugar (não sobe por dentro do casco); fumaça e espuma somem encolhendo, nunca de um quadro para o outro; nuvem grande na vista de cima usa `redonda: 1`.
 - Dono aprovou texto e gasto ("Aprovado, pode gastar e fazer os 2 vídeos"; trem "quase que em 3D porém desenhado de maneira linda, com brilho e tudo mais"). Teto 2.450; gasto real 1.744 créditos ElevenLabs.
 - ENVIADOS ao dono. Cada um: 54,0 s (1620 quadros), 2K, -15,6 LUFS, pico -1,4 dBFS. Arquivos: `filmes/metodo/{trem,navio}.js` (cenas), `trem3.js` e `navio3.js` (modelos 3D), `filmes/{trem,navio}_{leg,som}.py`, `filmes/audio/metodo/{trem,navio}*.mp3`.
 - Flows ElevenLabs: trem `fUoJx2i3DNg6k4Dc1CJ6`, navio `oF2WaAXYGoG4blQ1CsUa`.
