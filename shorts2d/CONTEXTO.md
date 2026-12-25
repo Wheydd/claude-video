@@ -100,3 +100,8 @@ Exército de palha (China, 756).
 - `motor/prova.sh`: a porta sorteada não passa mais de 9.800 (o navegador bloqueia a 10080).
 
 - Pedido do dono (mina, 2ª versão): câmera entrar dentro do tubo da arma; arma mais realista e bonita (estava chapada); quando a bala sair, a câmera acompanhar a bala; refazer algumas texturas. Sem gasto.
+- 2ª versão da mina ENVIADA (aguarda aprovação), sem gasto. Novo:
+  - `filmes/metodo/gl3.js`: superfícies 3D (WebGL2) dentro do canvas: pedra, terra, madeira, metal, gravado, capim e areia com relevo e luz por pixel. `malha(g, M, peças, {L, solf, amb})` usa a mesma câmera do mundo.js; `parede2` = parede de perto. Dá para usar nos próximos vídeos.
+  - `filmes/metodo/arma3.js`: espingarda 3D (abre e fecha, interior do cano), `tubo` (câmera dentro do cano), `bala`, `armaMao`.
+  - Render 2K mais lento: cerca de 1,5 s por quadro por processo (10 min no total com 4 processos).
+  - Brilhos com fase `i * 2.1` piscam juntos e estouram: usar `hs(i) * TAU`.
