@@ -119,7 +119,7 @@ ESCOLHIDAS (25/12/2026): navio que virou ilha (`navio`) e um tema NOVO pedido pe
 
 ## Trem e Navio: PRODUZIDOS em 25/12/2026 (aguardam aprovação do dono)
 - Dono aprovou texto e gasto ("Aprovado, pode gastar e fazer os 2 vídeos"; trem "quase que em 3D porém desenhado de maneira linda, com brilho e tudo mais"). Teto 2.450; gasto real 1.744 créditos ElevenLabs.
-- Cada um: 54,0 s (1620 quadros), 2K. Arquivos: `filmes/metodo/{trem,navio}.js` (cenas), `trem3.js` e `navio3.js` (modelos 3D), `filmes/{trem,navio}_{leg,som}.py`, `filmes/audio/metodo/{trem,navio}*.mp3`.
+- ENVIADOS ao dono. Cada um: 54,0 s (1620 quadros), 2K, -15,6 LUFS, pico -1,4 dBFS. Arquivos: `filmes/metodo/{trem,navio}.js` (cenas), `trem3.js` e `navio3.js` (modelos 3D), `filmes/{trem,navio}_{leg,som}.py`, `filmes/audio/metodo/{trem,navio}*.mp3`.
 - Flows ElevenLabs: trem `fUoJx2i3DNg6k4Dc1CJ6`, navio `oF2WaAXYGoG4blQ1CsUa`.
 - `gl3.js` novo: materiais `verniz` (pintura brilhante), `agua` (mar animado), `folha`, `pano`, `brita`, `luz`; opções `env` (reflexo do céu), `neb` (distância), `sombra`, `clar`, `tempo`.
 - `trem3.js`: locomotiva, vagões, trilhos, árvores, tanque, bicicleta, fumaça (`fumo`), `esfera`, `vert`, `eixo`, `tubo3`. `navio3.js`: `navio` (`verde` = quanto plantou, `rocha` = casco pintado), `planta` (palma, moita, folhão), `ilha`, `mar`, `espuma`, `aviao`.
