@@ -1,8 +1,6 @@
 // kit.js dos filmes "método" (fogo, corda): hub com zoom em objeto, fogo com contorno, marca d'água, peças de perto.
 import * as C from "../natal/cine.js"; import * as K from "../natal/kit.js"; import * as V from "../natal/vida.js"; import * as G from "../guerra/kit.js";
 const { W, H, TAU, BK, EX, ss, cl, lerp, hs, line, dot, box, shape, oval, spline, text, glow, grad, canvas, actor } = C, { obj } = V, { ex } = K;
-// título das capas (thumbnail): até 2 linhas curtas, a 2ª em dourado, no alto e dentro da área segura
-export const titulo = (g, L, { y = 270, tam = 172, rot = -.05 } = {}) => { g.save(); g.translate(540, y); g.rotate(rot); g.font = `${tam}px Archivo Black`; L.forEach((s, i) => { g.font = "200px Archivo Black"; const k = Math.min(tam * 1.25, 200 * 940 / g.measureText(s).width), Y = i * tam * 1.08; text(g, s, 8, Y + 14, k, "#1a0c24", { stroke: 54, sc: "#1a0c24" }); text(g, s, 0, Y, k, i ? "#ffce54" : "#ffffff", { stroke: 34, sc: "#1a0c24" }); }); g.restore(); };
 export const marca = (g, y = 1520) => { g.save(); g.globalAlpha = .42; text(g, "@TheCxnha", 540, y, 34, "#ffffff", { stroke: 7, sc: "rgba(20,10,30,.55)" }); g.restore(); };
 // ---------- hub ---------- PASS = [t, tipo, {x,y,bx,by,a,d,cor}]: zoom (entra no objeto) | fogo (a tela queima) | sobe (sobe um andar) | porta (portas do elevador)
 export function hub(N, CENAS, PASS, { bloom = .36, extra } = {}) {
