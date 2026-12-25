@@ -2,6 +2,7 @@
 // cine.js daqui é o da Torre 2K: a escala 2K mora dentro da canvas, então as cenas antigas (com setTransform) funcionam sem mudança.
 import * as C from "./cine.js"; const { W, H, canvas, cl } = C; const cv = canvas(), g = cv.getContext("2d"); document.body.appendChild(cv);
 const V = []; for (const m of ["a", "b", "c"]) V.push(...(await import(`./voo_${m}.js`)).shots);
+import { POUSO } from "./voo_n.js"; import { marca } from "../metodo/kit.js"; const P0 = 643, P1 = 753; // pouso em 3D: a câmera entra no avião
 export const N = 1470;
 // [T0, T1, [[quadro novo, quadro da cena antiga], ...]]
 const MAPA = [[0, 163, [[0, 0], [90, 98], [163, 180]]], [163, 360, [[163, 180], [360, 330]]], [360, 524, [[360, 330], [396, 363], [449, 391], [482, 420], [496, 436], [524, 480]]], [524, 645, [[524, 481], [578, 570], [618, 596], [645, 630]]],
@@ -13,8 +14,9 @@ const sm = (K, T) => { let i = 0; while (i < K.length - 2 && T >= K[i + 1][0]) i
 const vg = C.cached("vg", W, H, (g) => { const q = g.createRadialGradient(W / 2, H * .47, H * .3, W / 2, H * .5, H * .66); q.addColorStop(0, "rgba(20,8,40,0)"); q.addColorStop(1, "rgba(20,8,40,.42)"); g.fillStyle = q; g.fillRect(0, 0, W, H); });
 const reset = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; };
 export const quadro = (T) => { const m = MAPA.find((m) => T >= m[0] && T < m[1]), K = m[2]; return Math.max(K[0][1], Math.min(K[K.length - 1][1] - .01, sm(K, T))); };
-export function draw(T) { reset(); g.fillStyle = "#17131c"; g.fillRect(0, 0, W, H); const F = T === N - 1 ? 1499 : quadro(T), s = V.find((s) => F >= s.a && F < s.b); g.save(); s.draw(g, F - s.a, F, s.b - s.a); g.restore();
+export function draw(T) { reset(); g.fillStyle = "#17131c"; g.fillRect(0, 0, W, H); if (T >= P0 && T < P1) { g.save(); POUSO(g, T - 645, T); g.restore(); reset(); const k = Math.max(cl(1 - (T - P0) / 6), cl(1 - (P1 - 1 - T) / 7)); if (k) { g.globalAlpha = k; g.fillStyle = "#17131c"; g.fillRect(0, 0, W, H); } reset(); g.drawImage(vg, 0, 0); marca(g); return; }
+  const F = T === N - 1 ? 1499 : quadro(T), s = V.find((s) => F >= s.a && F < s.b); g.save(); s.draw(g, F - s.a, F, s.b - s.a); g.restore();
   for (const [t, c, a, d] of EM) if (T >= t - a && T < t + d) { const k = T < t ? cl(1 - (t - 1 - T) / a) : cl(1 - (T - t) / d); reset(); g.globalAlpha = k ** 1.4; g.fillStyle = c; g.fillRect(0, 0, W, H); }
-  reset(); g.drawImage(vg, 0, 0); }
+  reset(); g.drawImage(vg, 0, 0); marca(g); }
 window.renderAt = draw; window.frameJpeg = (f) => { draw(f); return cv.toDataURL("image/jpeg", .95); };
 const ff = new FontFace("Archivo Black", "url(./ArchivoBlack.ttf)"); ff.load().then((x) => document.fonts.add(x)).catch(() => 0).finally(() => window.done = true);
