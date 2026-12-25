@@ -92,3 +92,9 @@ Exército de palha (China, 756).
 - Personagem de bruços: `actor` deitado com `back: true`.
 - Nunca mostrar close só de pernas correndo: parece corpo flutuando. Avião, carro e barco sempre sólidos em 3D, nunca de lado chapado.
 - `M.flush` não esvazia a lista: usar uma câmera nova para cada camada.
+
+## Mina vazia: PRODUZIDO e enviado ao dono (aguarda aprovação)
+- 54,0 s (1620 quadros), 2K, -15,1 LUFS, pico -1,4 dBFS. Gasto real: 849,5 créditos (voz 444,5 + música 405; teto aprovado 1.194,5).
+- Arquivos: `filmes/metodo/mina.js` (cenas), `filmes/metodo/minak.js` (cenário, objetos e personagens), `filmes/mina_leg.py`, `filmes/mina_som.py`, `filmes/audio/metodo/mina*.mp3`.
+- Render: `render.mjs metodo/mina f_mina/frames 0-1619 1440 $k/4` (cerca de 3 min em 4 processos), `python3 mina_som.py`, `python3 filme2k.py mina saida.mp4`.
+- `motor/prova.sh`: a porta sorteada não passa mais de 9.800 (o navegador bloqueia a 10080).
