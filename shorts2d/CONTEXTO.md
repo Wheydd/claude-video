@@ -144,3 +144,10 @@ ESCOLHIDAS (25/12/2026): navio que virou ilha (`navio`) e um tema NOVO pedido pe
 - `filmes/nivela_voz.py nome pasta`: sobe só os sussurros muito baixos da voz (usar depois do `natal_voz.py`).
 - `motor/transcreve.py` aceita a variável `MODELO` (o "small" não baixa neste ambiente; usar o "base" do cache).
 - Dois renders ao mesmo tempo: usar `PORT_OFF=300` no segundo (senão a porta 8200 dá erro).
+
+## Avião, Lago e Coroa: APROVADOS para produção em 25/12/2026 ("Aprovado, pode gastar e fazer os 3 vídeos")
+Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo antes 11.144, depois 8.335. Refazer cenas ou som não gasta.
+- `planador` (avião sem combustível, Canadá, 1983; 1680 quadros), `lago` (Estados Unidos, 1980; 1776 quadros), `coroa` (Londres, 1671; 1728 quadros). Cenas em `filmes/metodo/NOME.js`, modelos 3D em `NOME3.js`, mais `filmes/NOME_{leg,som}.py` e `filmes/audio/metodo/NOME*`.
+- `metodo/base3.js`: a base comum dos próximos filmes em 3D (céus prontos `CEUS`, `cena`, `luzes`, `sala`, `cx`, `piso`, `parede`, `casca`, `nuvens`, `kc`, `mola`).
+- Fatos com cuidado: meninos de bicicleta na pista do avião = relato popular; no lago ninguém morreu (7 na torre, 55 na mina, 11 barcaças e 9 voltaram); na coroa o guarda ferido é só sugerido e o motivo do perdão é desconhecido.
+- Lições: luz `L` em sala pequena usa força 1 a 3 (mina enorme usa 24 a 30), senão tudo fica branco; coroa 3D na cabeça = altura do personagem x .908, escala .86; quem fica atrás de um objeto 3D precisa que o objeto seja redesenhado depois (`junto: 1`); braços acima da cabeça usam `hL: [-122, -206]`, nunca `alcanca`; centro de disco em grade polar vira mancha: usar grade quadrada; coisas grandes nascem crescendo (redemoinho), nunca de um quadro para o outro; material `liso` parece chuva, usar `fosco`; asfalto com `esc: 5`.
