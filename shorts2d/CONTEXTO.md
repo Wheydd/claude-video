@@ -116,3 +116,13 @@ Reserva: golpe dos diamantes plantados (EUA, 1872; parecido demais com a mina); 
 ESCOLHIDAS (25/12/2026): navio que virou ilha (`navio`) e um tema NOVO pedido pelo dono: "algo que tenha alhaver com trem que passa na frente do personagem que esta cortando os trilhos para o trem descarrilar,e quando ele passar faz com que a boina do personagem voe e de uma empurrada nele pra trás" (`trem`). Roteiros em `filmes/audio/metodo/{navio,trem}.txt`, aguardando aprovação do texto e do gasto (vozes 455 + 472 no estimador; músicas cerca de 400 cada, até 750; teto 2.427; saldo 12.888).
 - `trem`, fatos: testes do exército dos EUA em Camp Claiborne, março de 1944: o trem seguiu em pé por vários vãos (textos de terceiros sobre o filme; o filme não foi visto). Vagões dos tanques sabotados com pó abrasivo no eixo (rede Pimento, sul da França, junho de 1944); a menina de 16 e a irmã de 14 vêm do historiador Ambrose. Trem levaria 3 a 4 dias; a divisão saiu em 8/6 e chegou aos poucos entre 15 e 30/6 (também por ataques e aviões no caminho). A cena da boina é DRAMATIZAÇÃO. Não mostrar medidas nem passo a passo de como derrubar trem. Sem suástica.
 - `navio`, fatos: plantas, casco pintado de pedra, parado de dia, só andava à noite; iria com outros três e seguiu sozinho; último a escapar de Java; museu em Den Helder. O avião passando em cima é DRAMATIZAÇÃO.
+
+## Trem e Navio: PRODUZIDOS em 25/12/2026 (aguardam aprovação do dono)
+- Dono aprovou texto e gasto ("Aprovado, pode gastar e fazer os 2 vídeos"; trem "quase que em 3D porém desenhado de maneira linda, com brilho e tudo mais"). Teto 2.450; gasto real 1.744 créditos ElevenLabs.
+- Cada um: 54,0 s (1620 quadros), 2K. Arquivos: `filmes/metodo/{trem,navio}.js` (cenas), `trem3.js` e `navio3.js` (modelos 3D), `filmes/{trem,navio}_{leg,som}.py`, `filmes/audio/metodo/{trem,navio}*.mp3`.
+- Flows ElevenLabs: trem `fUoJx2i3DNg6k4Dc1CJ6`, navio `oF2WaAXYGoG4blQ1CsUa`.
+- `gl3.js` novo: materiais `verniz` (pintura brilhante), `agua` (mar animado), `folha`, `pano`, `brita`, `luz`; opções `env` (reflexo do céu), `neb` (distância), `sombra`, `clar`, `tempo`.
+- `trem3.js`: locomotiva, vagões, trilhos, árvores, tanque, bicicleta, fumaça (`fumo`), `esfera`, `vert`, `eixo`, `tubo3`. `navio3.js`: `navio` (`verde` = quanto plantou, `rocha` = casco pintado), `planta` (palma, moita, folhão), `ilha`, `mar`, `espuma`, `aviao`.
+- `filmes/nivela_voz.py nome pasta`: sobe só os sussurros muito baixos da voz (usar depois do `natal_voz.py`).
+- `motor/transcreve.py` aceita a variável `MODELO` (o "small" não baixa neste ambiente; usar o "base" do cache).
+- Dois renders ao mesmo tempo: usar `PORT_OFF=300` no segundo (senão a porta 8200 dá erro).
