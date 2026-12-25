@@ -6,7 +6,7 @@ SR=48000; V=A+"/audio/natal/"; rng=np.random.default_rng(24); db=lambda x:10**(x
 def load(p): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",p,"-ac","2","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,"f4").reshape(-1,2).astype(float)
 def filt(x,a,b): return sosfilt(butter(2,[a,b],"bandpass",fs=SR,output="sos"),x)
 T=lambda d:np.arange(int(SR*d))/SR
-def fade(x,a=.01,b=.05): n=len(x); i=max(1,int(a*SR)); j=max(1,int(b*SR)); x=x.copy(); x[:i]*=np.linspace(0,1,i); x[-j:]*=np.linspace(1,0,j); return x
+def fade(x,a=.01,b=.05): n=len(x); i=min(n,max(1,int(a*SR))); j=min(n,max(1,int(b*SR))); x=x.copy(); x[:i]*=np.linspace(0,1,i); x[-j:]*=np.linspace(1,0,j); return x
 def norm(x): return x/max(1e-9,np.abs(x).max())
 def sino(f,d=.5): t=T(d); return sum(np.sin(6.2832*f*r*t+i)*np.exp(-t*(7+4*i))/(i+1) for i,r in enumerate([1,2.41,3.9,5.3]))
 def guizos(d,v=5.5): # sinos de trenó: batidas de vários guizos agudos
