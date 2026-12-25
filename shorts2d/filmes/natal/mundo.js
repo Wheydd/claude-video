@@ -6,7 +6,7 @@ export function mundo(C, { az = 0, el = .1, r = 4, alvo = [0, 1, 0], fov = 1500,
   const cam3 = (p) => { const q = [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]]; return [dt(q, R), dt(q, U), dt(q, F)]; }, tela = (q) => { const k = fov / q[2], x = q[0] * k, y = -q[1] * k, c = Math.cos(rol), s = Math.sin(rol); return [cx + x * c - y * s, cy + x * s + y * c, q[2], k]; };
   const P = (p) => { const q = cam3(p); q[2] = Math.max(.05, q[2]); return tela(q); };
   const poli = (pts) => { const Q = pts.map(cam3), o = [], n = .08; Q.forEach((a, i) => { const b = Q[(i + 1) % Q.length]; if (a[2] >= n) o.push(a); if ((a[2] >= n) !== (b[2] >= n)) { const t = (n - a[2]) / (b[2] - a[2]); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, n]); } }); return o.map(tela); };
-  const L = [], M = { eye, P, az, fov, add: (p, fn) => L.push([typeof p === "number" ? p : cam3(p)[2], fn]), flush: (g) => { L.sort((a, b) => b[0] - a[0]); for (const [d, fn] of L) fn(g, d); } };
+  const L = [], M = { eye, P, az, fov, b: { R, U, F, cx, cy, rol }, add: (p, fn) => L.push([typeof p === "number" ? p : cam3(p)[2], fn]), flush: (g) => { L.sort((a, b) => b[0] - a[0]); for (const [d, fn] of L) fn(g, d); } };
   M.face = (g, pts, fill, w = 7, col = BK) => { const Q = poli(pts); if (Q.length < 3) return Q; trace(g, Q); if (fill) { g.fillStyle = fill; g.fill(); } if (w) { g.lineJoin = "round"; g.lineWidth = w; g.strokeStyle = col; g.stroke(); } return Q; };
   M.traco = (g, a, b, w, col) => { const Q = poli([a, b, b]); if (Q.length < 2) return; g.lineCap = "round"; g.lineWidth = w; g.strokeStyle = col; g.beginPath(); g.moveTo(Q[0][0], Q[0][1]); g.lineTo(Q[1][0], Q[1][1]); g.stroke(); };
   // caixa sólida: c = [topo, frente(+z), trás(-z), direita(+x), esquerda(-x)]

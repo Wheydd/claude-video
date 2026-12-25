@@ -98,3 +98,5 @@ Exército de palha (China, 756).
 - Arquivos: `filmes/metodo/mina.js` (cenas), `filmes/metodo/minak.js` (cenário, objetos e personagens), `filmes/mina_leg.py`, `filmes/mina_som.py`, `filmes/audio/metodo/mina*.mp3`.
 - Render: `render.mjs metodo/mina f_mina/frames 0-1619 1440 $k/4` (cerca de 3 min em 4 processos), `python3 mina_som.py`, `python3 filme2k.py mina saida.mp4`.
 - `motor/prova.sh`: a porta sorteada não passa mais de 9.800 (o navegador bloqueia a 10080).
+
+- Pedido do dono (mina, 2ª versão): câmera entrar dentro do tubo da arma; arma mais realista e bonita (estava chapada); quando a bala sair, a câmera acompanhar a bala; refazer algumas texturas. Sem gasto.
