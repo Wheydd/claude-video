@@ -163,3 +163,9 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - Folha de elenco: `metodo/sabao_elenco.js`. Voz acelerada 1,06x (de 64,3 para 60,7 s) antes do nivelamento. Gasto real: voz 556 + música 450 = 1.006.
 - Lições: sala fechada pede luz `L` de 0,5 a 1,3 e piso `fosco` (verniz com L acima de 2 estoura no branco); parede com h 9 para não aparecer o vazio em cima; preto da pistola em `fosco`; título de 12 letras no máximo 92-102 px; carimbo começa em 1,5x; objeto segurado fica abaixo do queixo.
 
+- ENTREGUE em 26/12/2026 (MP4 2K + thumbnail), AGUARDA a avaliação do dono. Volume -15,1 LUFS, pico -1,4 dBFS. Saldo ElevenLabs medido: 7.374. NADA mais autorizado a gastar.
+
+## Passagem para o chat 5 (26/12/2026)
+- Ferramentas de apoio em `shorts2d/motor/aux/`: `baixo.sh NOME N` (filme inteiro em 180 px + medida de saltos e laço), `ed.py` (troca exata de texto, avisa "FALTA"), `med.py` (trechos de fala de um MP3), `r2k_exemplo.sh` (render 2K em 4 partes). Copiar para o rascunho da sessão antes de usar.
+- Ordem: `filmes/metodo/NOME.js` -> `motor/prova.sh` (folha de prova) -> `baixo.sh` -> render 2K -> `NOME_leg.py` + `NOME_som.py` -> `filme2k.py` -> capa (quadro N). Modelo mais recente de tudo: `sabao`.
+- Próximo passo: esperar o dono dizer se o vídeo do sabão está aprovado, quer ajuste, ou quer temas novos. Personagens novos e únicos em cada filme (regra em teste).
