@@ -218,3 +218,4 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - Arquivos: `filmes/metodo/caixa.js` (25 cenas, 1860 quadros = 62 s), `caixa3.js` (rua, caixa, dinheiro), `caixa3b.js` (hotel, jantar, formatura, jatinho, banco, quarto, estúdio, cela, bar), `boneco.js` (boneco novo, cotovelo automático), `elenco_caixa.js`, `filmes/caixa_leg.py` (tempos ESTIMADOS: refazer com a voz).
 - `gl3.js` ganhou `tela()`, neon e filtro; conferido: filmes antigos saem idênticos.
 - Nada gasto. Voz do Paulo + música + efeitos: teto 1.329 créditos, só com autorização explícita.
+- Entregue mudo em 2K (62 s) + capa; aguardando avaliação do dono e autorização de gasto.
