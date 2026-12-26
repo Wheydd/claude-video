@@ -244,3 +244,8 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - GIGANTE: texto em `filmes/audio/metodo/gigante.txt` (NADA gasto; voz só com autorização). Filme `filmes/metodo/gigante.js` (19 cenas, 1626 quadros), elenco novo `elenco_gigante.js`, legenda `gigante_leg.py` (tempos estimados).
 - Cenários: `motor/blender/ponte.py noite|guerra|espadas` faz placas em arco: `ponte` (120, volta de 360 graus), `guerra` (60, de -0,5 a 2,55 rad), `colina` (30, de -0,72 a 0,72 rad), mais `vista`. ESC=.8 AM=8, 2 processos: ~40 s por placa.
 - Técnica da volta: `PL.orbita(B, {az, zoom, x, y, z}, F)` escolhe a placa mais perto; `PL.sequencias("ponte", ...)` depois do `T.hub`; precisa de `placas/lista.json`. Arma comprida em 3D: `arma()`/`Gn()` em `gigante.js` (a mão certa e a perspectiva saem do mundo). `PL.atras(..., [sinal, z], fn)` deixa o corrimão da frente tapar as pernas. Nada de objeto alto entre a câmera e o centro (lanternas só em |x| >= 6).
+
+### Gigante das 999 espadas: ENTREGUE MUDO (26/12)
+- `filmes/metodo/gigante.js`, 1626 quadros (54,2 s), capa = quadro 1626, legenda `filmes/gigante_leg.py` com tempos ESTIMADOS (ajustar à voz).
+- Voz: roteiro em `filmes/audio/metodo/gigante.txt`; estimativa 552 créditos (Paulo, eleven_v4). NÃO autorizada ainda: perguntar antes de gastar. Trilha já paga disponível: `filmes/audio/oriente/navios_mus.mp3` (70 s).
+- `placa.js`: `orbita` funde as duas placas vizinhas (`placa2`, `mescla`), sem pulo na troca de ângulo. Imagem parada (capa): usar az exatamente em cima de uma placa, senão aparece fantasma no corrimão.
