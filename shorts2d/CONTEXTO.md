@@ -195,3 +195,8 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - ROTEIRO da boia APROVADO em 26/12/2026: "Aprovado, pode começar pela ficha dos personagens". Isso aprova o texto e a ficha; o GASTO de voz e música NÃO foi autorizado de forma clara: perguntar de novo antes de gastar (voz cerca de 579, música até 750).
 - FICHA feita (sem gasto): `filmes/tinta/ator.js` (classe `Ator`) e `filmes/tinta/ficha.js`; imagens em `referencia/boia_ficha_{1_ladrao,2_outros,3_uniformes,4_luz}.jpg`. AGUARDA a aprovação do dono antes das cenas.
 - PADRÃO NOVO dos personagens: usar `Ator`, nunca mais `Gente` puro. Cor quase fixa em qualquer luz (`firme`), olhos sempre brancos com íris, mangas, calças, mãos e botas com contorno, rosto que vira com `ex.fx` (0 frente, .5 virado, .95 de lado). Sobrancelha: bE/bD positivo = bravo, negativo = preocupado. `ex.epi` 1 = óculos e máscara no rosto, 0 = pendurados. O ladrão se reconhece pelo topete, brinco, cicatriz na sobrancelha e meia vermelha.
+
+## ESTILO TINTA CANCELADO pelo dono (26/12/2026)
+- Palavras dele, ao ver a ficha da boia: "Horrível,volte aos videos anteriores. Desisti desse novo estilo". NÃO usar mais `filmes/tinta/` (nem `Gente`, nem `Ator`, nem a ficha `boia_ficha_*`) em vídeo nenhum. Os arquivos ficam só como histórico.
+- VOLTAR ao estilo dos vídeos anteriores: `filmes/metodo/` (modelo mais recente: `sabao`; antes dele `coroa`, `lago`, `planador`), com o fluxo descrito em "Passagem para o chat 5".
+- O vídeo do chinelo não foi aprovado e está encerrado. O roteiro da boia (texto) tinha sido aprovado; falta o dono dizer se quer essa história no estilo antigo. NADA autorizado a gastar.
