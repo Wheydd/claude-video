@@ -20,6 +20,7 @@ for n in sys.argv[1:]:
         # malha: distância suave por vértice (mediana), água/planta/pano em máscara
         gx, gy = 145, 257; h, w = D.shape; d = nd.median_filter(np.asarray(Image.fromarray(D.astype(np.float32)).resize((gx*4, gy*4), Image.NEAREST)), 5)
         if k: a = np.asarray(Image.fromarray(A[..., 0]).resize((gx*4, gy*4), Image.NEAREST)); idx = nd.distance_transform_edt(a < .5, return_distances=False, return_indices=True); d = d[tuple(idx)]
-        lim = 140 if n[:4] in ('mar_', 'barc', 'bain') else 11 if n in ('quarto', 'sala') else 22; d = np.exp(nd.gaussian_filter(np.log(np.clip(nd.minimum_filter(d, 5), .05, lim)), 5)); yy = np.clip(np.round(np.linspace(0, gy*4-1, gy)).astype(int), 0, gy*4-1); xx = np.round(np.linspace(0, gx*4-1, gx)).astype(int); d[yy][:, xx].astype("<f4").tofile(f"{W}/{n}_{k}.bin")
+        lim = 140 if n[:4] in ('mar_', 'barc', 'bain') else 11 if n in ('quarto', 'sala') else 22; sg = 14 if k else 30; pd = sg*3; i = np.pad(1/np.clip(d, .05, lim), pd, mode='reflect', reflect_type='odd'); d = 1/np.maximum(nd.gaussian_filter(i, sg)[pd:-pd, pd:-pd], 1/900);   # 1/profundidade borrada: o chão fica exato e nada entorta
+        yy = np.clip(np.round(np.linspace(0, gy*4-1, gy)).astype(int), 0, gy*4-1); xx = np.round(np.linspace(0, gx*4-1, gx)).astype(int); d[yy][:, xx].astype("<f4").tofile(f"{W}/{n}_{k}.bin")
         mk = np.stack([nd.gaussian_filter(nd.maximum_filter((np.round(I) == q).astype(np.float32), 1+2*int(w/160)), w/260) for q in (1, 2, 3)], -1); Image.fromarray((mk*255).astype(np.uint8)).resize((w//3, h//3), Image.BILINEAR).save(f"{W}/{n}_{k}m.png")
     json.dump({**J, "gx": 145, "gy": 257}, open(f"{W}/{n}.json", "w")); print("ok", n, round(float(ex), 2))
