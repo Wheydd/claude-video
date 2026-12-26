@@ -5,7 +5,7 @@ def le(p):
     ch = {k: v.pixels for q in OpenEXR.File(p, separate_channels=True).parts for k, v in q.channels.items()}; f = lambda t, s: next(v for k, v in ch.items() if k.endswith(t+"."+s)); return np.stack([f("Combined", x) for x in "RGBA"], -1).astype(np.float32), np.stack([f("Position", x) for x in "XYZ"], -1).astype(np.float32), next(v for k, v in ch.items() if "Index" in k).astype(np.float32)
 def filme(x):  # curva de filme suave
     a, b, c, d, e = 2.51, .03, 2.43, .59, .14; return np.clip((x*(a*x+b))/(x*(c*x+d)+e), 0, 1)
-P = dict(largo_c=(.10, (.88, .97, 1.16), .013), perto_c=(.10, (.88, .97, 1.16), .013), topo_c=(.115, (.90, .98, 1.12), .004), mar_c=(.12, (.88, .98, 1.14), .005), bainha_c=(.11, (.9, 1, 1.1), .004), largo_s=(.135, (1.07, 1, .90), .004), perto_s=(.135, (1.07, 1, .90), .004), topo_s=(.2, (1.04, 1, .94), .002), mar_s=(.2, (1.05, 1, .93), .002), bainha_s=(.28, (1.03, 1, .95), .004), barco=(.2, (1.04, 1, .95), .003), quarto=(.13, (1.06, 1, .90), 0), sala=(.19, (1.02, 1, .96), 0))
+P = dict(largo_c=(.078, (.88, .97, 1.16), .013), perto_c=(.080, (.88, .97, 1.16), .013), topo_c=(.095, (.90, .98, 1.12), .004), mar_c=(.12, (.88, .98, 1.14), .005), bainha_c=(.11, (.9, 1, 1.1), .004), largo_s=(.135, (1.07, 1, .90), .004), perto_s=(.135, (1.07, 1, .90), .004), topo_s=(.2, (1.04, 1, .94), .002), mar_s=(.2, (1.05, 1, .93), .002), bainha_s=(.28, (1.03, 1, .95), .004), barco=(.2, (1.04, 1, .95), .003), quarto=(.13, (1.06, 1, .90), 0), sala=(.19, (1.02, 1, .96), 0))
 for n in sys.argv[1:]:
     J = json.load(open(f"{O}/{n}.json")); al, wb, nev = P.get(n, (.28, (1, 1, 1), 0)); eye = np.array(J["eye"]); ex = None
     for k in range(J["camadas"]):
