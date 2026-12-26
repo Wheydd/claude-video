@@ -8,6 +8,6 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
 await new Promise(r=>srv.on('listening',r)); const port=srv.address().port;
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
 const p=await b.newPage(); p.on('console',m=>{if(!/GPU stall/.test(m.text()))console.log('[pg]',m.text())}); p.on('pageerror',e=>{console.log('[err]',e.message,e.stack);process.exit(1)});
-await p.goto(`http://localhost:${port}/index.html?ep=${ep}&w=${w}`); await p.waitForFunction('window.done',null,{timeout:120000});
+await p.goto(`http://localhost:${port}/index.html?ep=${ep}&w=${w}${process.env.CAPA?"&capa=1":""}`); await p.waitForFunction('window.done',null,{timeout:120000});
 const t0=Date.now(); let n=0; for(const f of fr){const d=await p.evaluate(f=>window.frameJpeg(f),f); fs.writeFileSync(path.join(out,`f${String(f).padStart(5,'0')}.jpg`),Buffer.from(d.split(',')[1],'base64')); n++}
 console.log(`[${K}] ${n} quadros ${((Date.now()-t0)/n/1000).toFixed(2)} s/q`); await b.close(); srv.close();
