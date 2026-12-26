@@ -1,0 +1,30 @@
+# quarto japonês de manhã; futon no meio
+import sys; sys.path.insert(0, __file__.rsplit("/", 1)[0]); from b3 import *
+limpa(); mad = mat("mad", ((0, (.045, .022, .012)), (.5, (.11, .056, .028)), (1, (.19, .105, .052))), esc=3, estica=(3, 3, .4), onda=(1.3, 5, "X"), bump=.35, besc=20, rug=(.35, .6), dist=.01); tat = mat("tatami", ((0, (.24, .22, .10)), (1, (.40, .36, .18))), esc=3, onda=(42, .3, "X"), bump=.35, besc=60, rug=(.6, .8), dist=.008); fita = mat("fita", ((0, (.015, .03, .022)), (1, (.03, .07, .045))), esc=20, bump=.2)
+for i in range(-4, 5):
+    for j in range(-1, 5): malha("tat", *cx(i*.92, -.04, j*1.84+(i % 2)*.0, .905, .04, 1.82, .004), tat, liso=False); malha("ft", *cx(i*.92+.44, -.039, j*1.84, .05, .042, 1.83), fita, liso=False)
+pap = mat("papel", ((0, (.80, .74, .62)), (1, (.92, .87, .76))), esc=9, bump=.12, besc=90, trans=0, sub=0); m = pap.node_tree.nodes["Principled BSDF"]; N, L = pap.node_tree.nodes, pap.node_tree.links; tr = N.new("ShaderNodeBsdfTranslucent"); tr.inputs[0].default_value = (.95, .86, .70, 1); ms = N.new("ShaderNodeMixShader"); ms.inputs[0].default_value = .62; L.new(m.outputs[0], ms.inputs[1]); L.new(tr.outputs[0], ms.inputs[2]); L.new(ms.outputs[0], N["Material Output"].inputs[0])
+ZP = -2.6
+def shoji(x, w=1.25, h=2.35, z=ZP):
+    P = [cx(x+s*(w/2-.03), 0, z, .06, h, .05, .004) for s in (-1, 1)]+[cx(x, y, z, w, .07, .05, .004) for y in (0, .62, h-.07)]+[cx(x-w/2+w*k/4, .68, z, .018, h-.72, .022) for k in (1, 2, 3)]+[cx(x, .68+(h-.75)*k/6, z, w, .018, .022) for k in range(1, 6)]; malha("sh", *junta(P), mad, liso=False); malha("shp", [[x-w/2, .6, z-.015], [x+w/2, .6, z-.015], [x+w/2, h, z-.015], [x-w/2, h, z-.015]], [[0, 1, 2, 3]], pap, liso=False); malha("shb", *cx(x, .05, z, w-.06, .56, .02), mad, liso=False)
+for x in (-3.2, -1.95, 1.95, 3.2): shoji(x)
+shoji(-1.3, z=ZP+.07); shoji(1.45, z=ZP+.07)
+malha("viga", *junta([cx(0, 2.35, ZP, 9, .16, .16, .01), cx(0, 3.3, ZP, 9, .14, .14, .01)]+[cx(x, 0, ZP-.02, .13, 3.4, .13, .01) for x in (-3.85, 3.85)]), mad, liso=False); reb = mat("reboco", ((0, (.36, .28, .18)), (1, (.52, .43, .30))), esc=2.5, bump=.5, besc=40, rug=(.85, .97)); malha("alto", *cx(0, 2.5, ZP-.02, 9, .82, .05), reb, liso=False); malha("paredes", *junta([cx(s*3.9, 0, 1.5, .08, 3.4, 9) for s in (-1, 1)]), reb, liso=False); malha("teto", *junta([cx(-4+i*.5, 3.4, 1.5, .502, .03, 9) for i in range(17)]+[cx(0, 3.32, -2+i*1.2, 9, .08, .08) for i in range(6)]), mad, liso=False)
+# tokonoma com pergaminho, bonsai e espada longa de enfeite
+pg = mat("perg", ((0, (.62, .56, .44)), (1, (.78, .73, .60))), esc=5, bump=.1); nk = mat("nanq", ((0, (.01, .01, .012)), (1, (.05, .045, .05))), esc=6, bump=.1); malha("rolo", *cx(3.82, 1.05, -1.0, .02, 1.5, .62), pg, liso=False)
+V = []; F = []; t = np.linspace(.3, 6.1, 60)
+for i, a in enumerate(t): w = .035*(1.2-.9*i/60)+.006*math.sin(i*2.1); [V.append([3.80, 1.95+q*math.sin(a), -1.0+q*math.cos(a)]) for q in (.20-w, .20+w)]
+malha("enso", V, [[i*2, i*2+1, i*2+3, i*2+2] for i in range(59)], nk, liso=False)
+# luminária andon
+an = mat("andon", ((0, (.9, .55, .22)), (1, (1, .7, .35))), esc=3, bump=.1, emis=(1, .52, .18), forca=.8); malha("anp", *cx(-2.45, .10, -1.6, .34, .62, .34), an, liso=False); malha("anm", *junta([cx(-2.45+a*.18, 0, -1.6+b*.18, .035, .80, .035) for a in (-1, 1) for b in (-1, 1)]+[cx(-2.45, y, -1.6, .40, .03, .40) for y in (.08, .72)]), mad, liso=False)
+# mesinha com chá
+malha("mesa", *junta([cx(2.3, .30, -1.2, 1.0, .05, .6, .01)]+[cx(2.3+a*.42, 0, -1.2+b*.22, .06, .30, .06) for a in (-1, 1) for b in (-1, 1)]), mad, liso=False); cer = mat("cer", ((0, (.05, .12, .16)), (1, (.12, .26, .30))), esc=6, bump=.1, rug=(.12, .3), coat=.6); malha("bule", *torno([(0, .07), (.02, .10), (.09, .125), (.15, .10), (.17, .05), (.19, .055), (.21, .015)], 28, 2.15, .35, -1.2), cer); malha("alca", *tubo([[2.15+.12*math.cos(a), .50+.13*math.sin(a), -1.2] for a in np.linspace(0, 3.14, 14)], .011, 8), nk); [malha("copo", *torno([(0, .03), (.01, .035), (.07, .045), (.07, .038), (.02, .03)], 20, x, .35, -1.08), cer) for x in (2.45, 2.62)]
+# futon: colchão atrás do boneco, coberta por cima (camada da frente)
+tec = mat("tec", ((0, (.62, .60, .56)), (1, (.78, .76, .72))), esc=2, bump=.5, besc=7, rug=(.85, .97), dist=.05); X, Z = np.meshgrid(np.linspace(-1, 1, 90), np.linspace(-1, 1, 120))
+def almof(cx0, cy, cz, w, h, d, m, perto=0, amp=.03, e=5, s=0): y = cy+h*(np.clip(1-abs(X)**e, 0, 1)*np.clip(1-abs(Z)**e, 0, 1))**.42+amp*fbm(X*2.4+s, Z*3+s, 5)*np.clip((1-abs(X)**8)*(1-abs(Z)**8), 0, 1); V = np.stack([cx0+X*w/2, y, cz+Z*d/2], -1).reshape(-1, 3); n, k = X.shape; i = np.arange((n-1)*k).reshape(n-1, k)[:, :-1].ravel(); malha("alm", V, np.stack([i, i+k, i+k+1, i+1], -1), m, perto=perto)
+almof(0, 0, .2, 1.5, .13, 2.5, tec); almof(0, .13, -.72, .85, .20, .42, tec, amp=.02, s=3)
+cob = mat("coberta", ((0, (.035, .07, .20)), (1, (.06, .12, .30))), esc=2, bump=.55, besc=8, rug=(.8, .95), dist=.05); almof(0, .10, .72, 1.75, .36, 1.75, cob, perto=1, amp=.07, e=4, s=8); almof(0, .30, -.10, 1.78, .20, .34, tec, perto=1, amp=.03, e=4, s=5)
+# jardim lá fora
+folha = mat("folha", ((0, (.02, .06, .02)), (1, (.10, .22, .05))), esc=3, bump=0, rug=(.45, .7), rand=.4); casca = mat("casca", ((0, (.035, .022, .016)), (1, (.17, .10, .065))), esc=5, bump=.6); TU = [fora(malha("tufo", *agulhas(200, i), folha, idx=2)) for i in range(2)]; T1 = pinheiro(casca, folha, 3, 4, 1); planta_pinheiro(T1, TU, [.9, -.3, -8], 1, 1); planta_pinheiro(T1, TU, [-1.2, -.3, -11], 1.2, 3); V, F = grade(np.linspace(-20, 20, 60), np.linspace(-40, -2.7, 60), lambda x, z: -.35+.08*fbm(x, z, 3)); malha("ch", V, F, mat("gr", ((0, (.05, .10, .02)), (1, (.16, .22, .06))), esc=6, bump=1)); malha("var", *junta([cx(0, -.12, -3.2-.16*i, 9, .06, .15, .005) for i in range(6)]), mad, liso=False)
+ceu(elev=.55, rot=PI if (PI := math.pi) and 0 else 3.55, forca=.9, nuv=.3, topo=(.08, .22, .55), base=(.5, .66, .82), sol=(1, .80, .52), fsol=11, tam=.012); luz([-2.45, .5, -1.25], (1, .5, .18), 9, .1); luz([1.5, 3.0, 4.5], (1, .86, .68), 90, tam=(3, 2), alvo=[0, .6, 0])
+placa("quarto", az=.10, el=.30, r=4.1, x=0, y=.78, z=0, fstop=3.2)

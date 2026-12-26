@@ -1,0 +1,25 @@
+# revela.py nome [expo] [quente]: EXR -> cor JPG/PNG tratada + malha de posição + máscara, prontos para o motor
+import sys, os, json, numpy as np, OpenEXR; from PIL import Image; from scipy import ndimage as nd
+O = os.environ.get("PLACAS", os.path.expanduser("~/canal/placas")); W = os.path.expanduser("~/canal/web3/web/placas"); os.makedirs(W, exist_ok=True)
+def le(p):
+    ch = {k: v.pixels for q in OpenEXR.File(p, separate_channels=True).parts for k, v in q.channels.items()}; f = lambda t, s: next(v for k, v in ch.items() if k.endswith(t+"."+s)); return np.stack([f("Combined", x) for x in "RGBA"], -1).astype(np.float32), np.stack([f("Position", x) for x in "XYZ"], -1).astype(np.float32), next(v for k, v in ch.items() if "Index" in k).astype(np.float32)
+def filme(x):  # curva de filme suave
+    a, b, c, d, e = 2.51, .03, 2.43, .59, .14; return np.clip((x*(a*x+b))/(x*(c*x+d)+e), 0, 1)
+P = dict(largo_c=(.10, (.88, .97, 1.16), .013), perto_c=(.10, (.88, .97, 1.16), .013), topo_c=(.115, (.90, .98, 1.12), .004), mar_c=(.12, (.88, .98, 1.14), .005), bainha_c=(.11, (.9, 1, 1.1), .004), largo_s=(.135, (1.07, 1, .90), .004), perto_s=(.135, (1.07, 1, .90), .004), topo_s=(.2, (1.04, 1, .94), .002), mar_s=(.2, (1.05, 1, .93), .002), bainha_s=(.28, (1.03, 1, .95), .004), barco=(.2, (1.04, 1, .95), .003), quarto=(.13, (1.06, 1, .90), 0), sala=(.19, (1.02, 1, .96), 0))
+for n in sys.argv[1:]:
+    J = json.load(open(f"{O}/{n}.json")); al, wb, nev = P.get(n, (.28, (1, 1, 1), 0)); eye = np.array(J["eye"]); ex = None
+    for k in range(J["camadas"]):
+        C, Q, I = le(f"{O}/{n}_{k}.exr"); A = np.clip(C[..., 3:], 0, 1); X = C[..., :3]; pos = np.stack([Q[..., 0], Q[..., 2], -Q[..., 1]], -1); ceu = (abs(Q).sum(-1) < 1e-6); D = np.linalg.norm(pos-eye, axis=-1); D[ceu] = 900
+        if ex is None: l = X@np.array([.2126, .7152, .0722]); m = l[~ceu]; ex = al/np.exp(np.log(m+1e-3).mean())
+        X = X*ex*np.array(wb)
+        if nev and k == 0: f = 1-np.exp(-np.clip(D-9, 0, None)*nev); f[ceu] = (.55 if n.endswith("_c") else .06)*(f[ceu] > 0); cn = X[ceu].mean(0) if ceu.sum() > 5000 else X[D > np.percentile(D, 97)].mean(0); X[ceu] *= .62 if n.endswith("_c") else 1; cn = cn*(.55 if n.endswith("_c") else 1); f = nd.gaussian_filter(f, 1.2); X = X*(1-f[..., None]*.86)+cn*f[..., None]*.86
+        if k: X = X/np.maximum(A, 1e-3)
+        Y = np.clip(filme(X*.82), 0, 1)**(1/2.2); L = Y@np.array([.3, .59, .11]); Y = np.clip(L[..., None]+(Y-L[..., None])*1.16, 0, 1); im = (np.concatenate([Y, A], -1)*255+.5).astype(np.uint8)
+        if k: Image.fromarray(im, "RGBA").save(f"{W}/{n}_{k}.png")
+        else: Image.fromarray(im[..., :3]).save(f"{W}/{n}_{k}.jpg", quality=95, subsampling=0)
+        # malha: distância suave por vértice (mediana), água/planta/pano em máscara
+        gx, gy = 145, 257; h, w = D.shape; d = nd.median_filter(np.asarray(Image.fromarray(D.astype(np.float32)).resize((gx*4, gy*4), Image.NEAREST)), 5)
+        if k: a = np.asarray(Image.fromarray(A[..., 0]).resize((gx*4, gy*4), Image.NEAREST)); idx = nd.distance_transform_edt(a < .5, return_distances=False, return_indices=True); d = d[tuple(idx)]
+        lim = 140 if n[:4] in ('mar_', 'barc', 'bain') else 11 if n in ('quarto', 'sala') else 22; d = np.exp(nd.gaussian_filter(np.log(np.clip(nd.minimum_filter(d, 5), .05, lim)), 5)); yy = np.clip(np.round(np.linspace(0, gy*4-1, gy)).astype(int), 0, gy*4-1); xx = np.round(np.linspace(0, gx*4-1, gx)).astype(int); d[yy][:, xx].astype("<f4").tofile(f"{W}/{n}_{k}.bin")
+        mk = np.stack([nd.gaussian_filter(nd.maximum_filter((np.round(I) == q).astype(np.float32), 1+2*int(w/160)), w/260) for q in (1, 2, 3)], -1); Image.fromarray((mk*255).astype(np.uint8)).resize((w//3, h//3), Image.BILINEAR).save(f"{W}/{n}_{k}m.png")
+    json.dump({**J, "gx": 145, "gy": 257}, open(f"{W}/{n}.json", "w")); print("ok", n, round(float(ex), 2))

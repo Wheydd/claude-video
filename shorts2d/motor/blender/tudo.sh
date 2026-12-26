@@ -1,0 +1,2 @@
+# renderiza todas as placas do filme do remo em alta. PY=python com bpy
+cd "$(dirname "$0")"; export ESC=${ESC:-.8}; for c in "barco.py" "quarto.py" "sala.py" "praia.py chuva largo_c perto_c topo_c mar_c" "praia.py sol largo_s perto_s mar_s bainha_s"; do $PY $c 2>&1 | grep -E "PLACA|rror " | grep -v CUEW; done; $PY revela.py barco quarto sala largo_c perto_c topo_c mar_c largo_s perto_s mar_s bainha_s 2>&1 | tail -12
