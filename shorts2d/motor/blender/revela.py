@@ -10,7 +10,7 @@ for n in sys.argv[1:]:
     J = json.load(open(f"{O}/{n}.json")); al, wb, nev = P.get(n, (.28, (1, 1, 1), 0)); faz = n[:5] in ("volta", "arma_", "carro", "campo") or n == "mira" or n[:6] in ("ponte_", "guerra", "colina") or n == "vista"; eye = np.array(J["eye"]); ex = None
     if n[:6] in ("ponte_", "vista"): nev, CN = .006, np.array([.030, .052, .125])
     elif n[:6] == "guerra": nev, CN = .011, np.array([.42, .20, .12])
-    elif n[:6] == "colina": nev, CN = .012, np.array([.05, .08, .18])
+    elif n[:6] == "colina": nev, CN = .012, np.array([.022, .036, .090])
     else: CN = None
     for k in range(J["camadas"]):
         C, Q, I = le(f"{O}/{n}_{k}.exr"); A = np.clip(C[..., 3:], 0, 1); X = C[..., :3]; pos = np.stack([Q[..., 0], Q[..., 2], -Q[..., 1]], -1); ceu = (abs(Q).sum(-1) < 1e-6); D = np.linalg.norm(pos-eye, axis=-1); D[ceu] = 900

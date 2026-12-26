@@ -29,7 +29,7 @@ if modo != "espadas":
     malha("post", *junta(P), verm, liso=False); malha("caps", *junta(O_), ouro); malha("pila", *junta(C), verm)
     # lanternas de papel penduradas em hastes nos postes
     Q, R_, K = [], [], []
-    for x in (-9, -3, 3, 9):
+    for x in (-12, -6, 6, 12):   # longe do meio: na volta a câmera (r 6) nunca as põe na frente do rosto
         for s in (-1, 1):
             y = float(yd(x)); z = s*2.22; K += [tubo([[x, y+1.3, z], [x, y+2.55, z], [x, y+2.68, z+s*.10], [x, y+2.66, z+s*.34]], .022, 8)]; zl = z+s*.34; pr = [(1.86+q*.62, .035+.165*math.sin(math.pi*(.12+.76*q))+.007*math.cos(q*62.8)) for q in np.linspace(0, 1, 40)]; Q.append(torno(pr, 26, x, y, zl)); K += [torno([(1.80, .02), (1.80, .085), (1.88, .09), (1.88, .02)], 20, x, y, zl), torno([(2.46, .02), (2.46, .09), (2.53, .085), (2.53, .02)], 20, x, y, zl), tubo([[x, y+2.52, zl], [x, y+2.66, zl]], .008, 5), tubo([[x, y+1.80, zl], [x, y+1.55, zl]], .018, 6)]
             luz([x, y+2.12, zl-s*.02], (1, .50, .18), 46 if noite else 5, .16)
@@ -101,14 +101,15 @@ aco = mat("aco", ((0, (.42, .46, .54)), (1, (.72, .76, .84))), esc=5, bump=.04, 
 def espada(i):
     b = junta([(np.array([[sx*.016+.010*(q/9)**2*3, .05+q*.075, sz*.004*(1 if sx < 0 else .15)] for q in range(10) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]), [[4*q+a, 4*q+(a+1) % 4, 4*q+4+(a+1) % 4, 4*q+4+a] for q in range(9) for a in range(4)])]); c = (np.array([[p[0]*1, p[1], p[2]] for p in tubo([[.03, .725, 0], [.045, .86, 0], [.065, .985, 0]], [.017, .015, .017], 10)[0]]), tubo([[.03, .725, 0], [.045, .86, 0], [.065, .985, 0]], [.017, .015, .017], 10)[1]); t = torno([(.712, .005), (.712, .042), (.722, .042), (.722, .005)], 18, .029, 0, 0); return [malha(f"l{i}", *b, aco, liso=False), malha(f"c{i}", *c, CAB[i]), malha(f"t{i}", *t, ouro)]
 if modo == "espadas":
-    HC = lambda x, z: 1.9*np.exp(-((x/6.2)**2+((z+5.5)/4.6)**2))+.10*fbm(x*.5, z*.5, 4)*np.clip(np.hypot(x, z)/2, .1, 1)+np.clip(np.hypot(x, z)-26, 0, None)*.03; xs, zs = esp(-240, 240, 420, 0, 3.4), esp(-240, 240, 420, -3, 3.4); V, F = grade(xs, zs, HC); malha("chao", V, F, terra); ES = [[fora(o) for o in espada(i)] for i in range(5)]; n = 0
+    HC = lambda x, z: 1.15*np.exp(-((x/8.5)**2+((z+7.5)/6.5)**2))+.10*fbm(x*.5, z*.5, 4)*np.clip(np.hypot(x, z)/2, .1, 1)+np.clip(np.hypot(x, z)-26, 0, None)*.03; xs, zs = esp(-240, 240, 420, 0, 3.4), esp(-240, 240, 420, -3, 3.4); V, F = grade(xs, zs, HC); malha("chao", V, F, terra); ES = [[fora(o) for o in espada(i)] for i in range(5)]; n = 0
     while n < 999:
         a, r = g.uniform(0, 6.283), 1.7+13*g.random()**.75; x, z = r*math.cos(a), r*math.sin(a)-1.6
         if math.hypot(x, z) < 1.6 or (z > 1.2 and math.hypot(x, z) < 6.4 and g.random() < .8): continue
-        y = float(HC(np.array(x), np.array(z)))-.10; e = g.uniform(.95, 1.25); ry = g.uniform(0, 6.28); ax, az_ = g.normal(0, .16, 2)
+        y = float(HC(np.array(x), np.array(z)))-.10; e = g.uniform(1.15, 1.6); ry = g.uniform(0, 6.28); ax, az_ = g.normal(0, .16, 2)
         for o in ES[int(g.integers(5))]: q = copia(o, [x, y, z], e, ry); q.hide_render = False; q.rotation_euler = (ax, az_, q.rotation_euler[2])
         n += 1
-    cap = None
+    fogo = mat("fogo", ((0, (1, .5, .1)), (1, (1, .8, .3))), esc=3, bump=0, emis=(1, .34, .05), forca=1.5)
+    for x, z in ((-2.7, -1.7), (2.8, -1.5), (-5.2, -5.5), (5.4, -5.2), (-4.6, 1.4), (4.7, 1.6), (0.2, -9)): y = float(HC(np.array(x), np.array(z))); malha("toc", *junta([tubo([[x+math.cos(a)*.22, y-.05, z+math.sin(a)*.22], [x-math.cos(a)*.10, y+1.12, z-math.sin(a)*.10]], .022, 7) for a in (0, 2.1, 4.2)]+[torno([(.93, .05), (.98, .20), (1.16, .25), (1.18, .22), (1.0, .05)], 16, x, y, z)]), mat("ferro", ((0, (.02, .02, .022)), (1, (.06, .055, .05))), esc=6, bump=.4, metal=.6, rug=(.4, .7))); malha("bras", *torno([(1.08, .20), (1.17, .17), (1.24, .08), (1.26, .01)], 16, x, y, z), fogo); luz([x, y+1.62, z], (1, .42, .12), 95, .14)
 if modo == "guerra":
     ban = mat("ban", ((0, (.62, .58, .50)), (1, (.80, .76, .68))), esc=8, bump=.3, besc=60, rug=(.7, .9)); bver = mat("bver", ((0, (.34, .02, .015)), (1, (.55, .05, .03))), esc=8, bump=.3, besc=60, rug=(.6, .85))
     for i in range(46):
@@ -125,4 +126,4 @@ else: ceu(elev=.17, rot=1.9, forca=.75, nuv=.52, topo=(.16, .10, .17), base=(.95
 al = lambda *v: dict(zip(("az", "el", "r", "x", "y", "z"), v)); ss = lambda a, b, x: (lambda u: u*u*(3-2*u))(min(1, max(0, (x-a)/(b-a)))); kw = dict(over=1.14, larg=1080, amostras=28)
 if modo == "noite": seq("ponte", 120, lambda t: al(t*2*math.pi/120, .11, 6.0, 0, 1.35, 0), passo=1, quais=quais, fstop=2.2, **kw); placa("vista", az=.62, el=.10, r=17, x=-1, y=1.2, z=0, fstop=5, over=1.3, larg=1080, quais=quais)
 if modo == "guerra": seq("guerra", 60, lambda t: al(-.5+t*(3.1/60), .11, 6.0, 0, 1.35, 0), passo=1, quais=quais, fstop=2.4, **kw)
-if modo == "espadas": seq("colina", 36, lambda t: al(-.75+t*(1.5/36), .09, 5.6, 0, 1.45, 0), passo=1, quais=quais, fstop=2.6, **kw)
+if modo == "espadas": seq("colina", 30, lambda t: al(-.72+t*(1.44/29), .09, 5.6, 0, 1.45, 0), passo=1, quais=quais, fstop=2.6, **kw)
