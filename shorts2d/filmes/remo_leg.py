@@ -1,21 +1,44 @@
-# legenda do filme do remo (tempos estimados; ajustar à voz do Paulo)
-N = 1688
+# legenda do filme do remo, nos tempos da voz do Paulo
+N = 1650
 CY = 1400
-q = lambda a, b, t: (a / 30, b / 30, t)
-SEG = [q(3, 50, "Esse samurai foi / pro duelo da vida dele…"), q(52, 98, "com um *REMO!*"),
- q(107, 132, "O rival tinha a espada"), q(133, 162, "mais *COMPRIDA* / do Japão!"),
- q(170, 212, "O duelo era / numa *ILHA*,"), q(214, 258, "de manhã *CEDINHO.*"),
- q(265, 294, "O rival chega / na hora."), q(297, 326, "E *ESPERA.*"), q(329, 363, "Espera… *ESPERA…*"),
- q(369, 400, "E o samurai?"), q(402, 435, "Tava *DORMINDO!*"), q(441, 484, "Ele acorda *TARDE,*"),
- q(489, 530, "entra no barquinho…"), q(532, 579, "e talha uma *ARMA* / num *REMO* velho!"),
- q(585, 634, "É tipo chegar *ATRASADO* / na prova…"), q(637, 691, "com uma *BANANA* / na mão!"),
- q(697, 738, "O rival fica *FURIOSO,*"), q(740, 781, "e joga a *BAINHA* / da espada…"), q(787, 829, "no *MAR!*"),
- q(835, 878, "“Você já *PERDEU.*”"), q(880, 926, "“Quem vai vencer / não joga a bainha *FORA.*”"), q(931, 969, "Aí ele *EXPLODE!*"),
- q(975, 1028, "Os dois *CORREM…*"), q(1036, 1069, "*UM* golpe só."), q(1080, 1141, "E o rival / vai pro *CHÃO!*"),
- q(1147, 1176, "O atraso?"), q(1178, 1212, "Era o *PLANO!*"), q(1214, 1251, "Cansar e *IRRITAR* o rival."),
- q(1258, 1300, "E contam que o remo…"), q(1302, 1343, "era *MAIS COMPRIDO* / que a espada!"),
- q(1350, 1400, "Dizem que foram / mais de *SESSENTA* duelos…"), q(1402, 1461, "e *NENHUMA* derrota."),
- q(1468, 1490, "E aí:"), q(1491, 1538, "ele foi *GENIAL…*"), q(1540, 1585, "ou *TRAPACEIRO?*"),
- q(1591, 1628, "*COMENTA AÍ!*"), q(1630, 1685, "E se *INSCREVE!*")]
+SEG = [
+ (0.02, 2.23, 'Esse samurai foi / pro duelo da vida dele…'),
+ (2.49, 3.38, 'com um *REMO!*'),
+ (3.84, 5.3, 'O rival tinha a espada'),
+ (5.3, 6.76, 'mais *COMPRIDA* / do Japão!'),
+ (7.17, 8.35, 'O duelo era / numa *ILHA*,'),
+ (8.35, 9.54, 'de manhã *CEDINHO.*'),
+ (9.93, 11.05, 'O rival chega / na hora.'),
+ (11.43, 11.96, 'E *ESPERA.*'),
+ (12.59, 14.49, 'Espera… *ESPERA…*'),
+ (14.87, 15.48, 'E o samurai?'),
+ (15.79, 16.71, 'Tava *DORMINDO!*'),
+ (17.09, 18.05, 'Ele acorda *TARDE,*'),
+ (18.05, 19.21, 'entra no barquinho…'),
+ (19.39, 21.47, 'e talha uma *ARMA* / num *REMO* velho!'),
+ (21.79, 23.4, 'É tipo chegar *ATRASADO* / na prova…'),
+ (23.4, 24.71, 'com uma *BANANA* / na mão!'),
+ (25.06, 26.34, 'O rival fica *FURIOSO,*'),
+ (26.45, 28.0, 'e joga a *BAINHA* / da espada…'),
+ (28.0, 28.6, 'no *MAR!*'),
+ (29.29, 30.1, '“Você já *PERDEU.*”'),
+ (30.52, 32.48, '“Quem vai vencer / não joga a bainha *FORA.*”'),
+ (32.82, 33.96, 'Aí ele *EXPLODE!*'),
+ (34.09, 34.97, 'Os dois *CORREM…*'),
+ (35.25, 36.04, '*UM* golpe só.'),
+ (36.59, 37.84, 'E o rival / vai pro *CHÃO!*'),
+ (38.77, 39.4, 'O atraso?'),
+ (39.65, 40.37, 'Era o *PLANO!*'),
+ (40.64, 42.31, 'Cansar e *IRRITAR* / o rival.'),
+ (42.6, 43.69, 'E contam que o remo…'),
+ (43.83, 45.72, 'era *MAIS COMPRIDO* / que a espada!'),
+ (45.98, 48.34, 'Dizem que foram / mais de *SESSENTA* duelos…'),
+ (48.53, 49.57, 'e *NENHUMA* derrota.'),
+ (50.04, 50.39, 'E aí:'),
+ (50.63, 51.7, 'ele foi *GENIAL…*'),
+ (51.86, 52.69, 'ou *TRAPACEIRO?*'),
+ (52.98, 53.58, '*COMENTA AÍ!*'),
+ (53.76, 54.47, 'E se *INSCREVE!*'),
+]
 _d = ((1.0, 1.0, 1.0), (4, 3, 10), 1.06)
 ACT = [(0, *_d), (N, *_d)]
