@@ -1,0 +1,1 @@
+cd ~/canal/web3; rm -f f_$1/frames/*; mkdir -p f_$1/frames; for k in 0 1 2 3; do PORT_OFF=60 RESUME=1 node render.mjs metodo/$1 f_$1/frames 0-$2 1440 $k/4 > f_$1/r$k.log 2>&1 & done; wait; ls f_$1/frames | wc -l; grep -hi "err" f_$1/r?.log | sort | uniq -c | head

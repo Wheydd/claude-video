@@ -249,3 +249,8 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - `filmes/metodo/gigante.js`, 1626 quadros (54,2 s), capa = quadro 1626, legenda `filmes/gigante_leg.py` com tempos ESTIMADOS (ajustar à voz).
 - Voz: roteiro em `filmes/audio/metodo/gigante.txt`; estimativa 552 créditos (Paulo, eleven_v4). NÃO autorizada ainda: perguntar antes de gastar. Trilha já paga disponível: `filmes/audio/oriente/navios_mus.mp3` (70 s).
 - `placa.js`: `orbita` funde as duas placas vizinhas (`placa2`, `mescla`), sem pulo na troca de ângulo. Imagem parada (capa): usar az exatamente em cima de uma placa, senão aparece fantasma no corrimão.
+
+### Recomeçar em máquina nova (testado)
+- `bash shorts2d/motor/instalar.sh` monta `~/canal` com as placas prontas do remo e do gigante (`filmes/placas`, 134 MB): NÃO precisa do Blender para refazer esses dois filmes.
+- Só para cenários NOVOS: `python3.13 -m venv ~/bl && ~/bl/bin/pip install bpy numpy pillow scipy OpenEXR`; `PLACAS=~/canal/placas ESC=.8 AM=8 ~/bl/bin/python motor/blender/ponte.py ...` (~40 s por placa) e depois `bash motor/aux/rev.sh`.
+- `motor/aux`: `baixo.sh NOME N` (caça a saltos), `r2k.sh NOME N` (render 2K; apaga os quadros antes), `rev.sh`, `lista.sh`, `pausas.py arquivo [dB] [n]` (pausas da voz para casar legenda e cenas).
