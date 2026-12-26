@@ -201,7 +201,8 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - VOLTAR ao estilo dos vídeos anteriores: `filmes/metodo/` (modelo mais recente: `sabao`; antes dele `coroa`, `lago`, `planador`), com o fluxo descrito em "Passagem para o chat 5".
 - O vídeo do chinelo não foi aprovado e está encerrado. O roteiro da boia (texto) tinha sido aprovado; falta o dono dizer se quer essa história no estilo antigo. NADA autorizado a gastar.
 
-## Amostra "trilho" (trem refeito com atuação nova, chat 5, 26/12/2026): AGUARDA a avaliação do dono
+## Amostra "trilho" (trem refeito com atuação nova, chat 5, 26/12/2026): RECUSADA
 - Pedido literal: "Pode fazer nesse estilo no video do trem,faça uns 35 segundos para eu ter uma noção de como irá ficar.Faça todas as melhorias que achar necessário". 1098 quadros (36,6 s), mesma voz e música do trem (já pagas); gasto ZERO. Se aprovar: completar os 17 s finais e adotar como padrão.
 - Motor novo de personagem: `filmes/metodo/vivo.js` (esqueleto 3D, rosto que vira, `ato()` = poses em camadas com mola, `passos()` = pé preso ao chão, mão presa a objeto com `{w:[x,y,z]}`). Fichas fixas em `elenco.js` (a mesma pessoa igual em todas as cenas). Cenário do trem para reaproveitar: `trem_cenario.js`. Filme: `trilho.js`; `traj()` = câmera que não para em cada ponto.
 - Lições: conferir rosto cortado na borda e mão ou objeto na frente do rosto; quem fala com alguém fica de 3/4, nunca com a nuca para a câmera por muito tempo; luz perto do tanque estoura fácil (alcance até 1.1).
+- DECISÃO do dono (26/12/2026), depois de ver a amostra: "Vamos usar apenas o motor original mesmo". NÃO usar `vivo.js`, `elenco.js`, `trilho.js` nem `trem_cenario.js` em vídeo nenhum; ficam só como histórico. Todo vídeo novo segue o motor original de `filmes/metodo/` (modelos: `trem`, `coroa`, `lago`, `planador`, `sabao`). `natal/cine.js` voltou à versão original. O vídeo válido do trem é o `trem` original (54 s).
