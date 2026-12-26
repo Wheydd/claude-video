@@ -226,3 +226,4 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - `filmes/metodo/placa.js`: reprojeta a placa com câmera móvel (paralaxe, mar/folha/pano mexendo), camada da frente (borda do barco, coberta, carteira), sombra do sol com a silhueta do boneco, chuva e pingos. Transição "chicote" no `kit.js`.
 - Mover a câmera pouco (x/y/z até ~0,3 m; usar `zoom` à vontade), senão o recorte estica. Em `boneco.js`, `browT` POSITIVO = triste, NEGATIVO = bravo.
 - Filme: `filmes/metodo/remo.js`, elenco `elenco_remo.js`, legenda `filmes/remo_leg.py`. 1688 quadros; capa = quadro 1688.
+- Entregue mudo em 2K (56 s) + capa; aguardando avaliação do dono. Voz/música/efeitos: sem autorização de gasto. Máscara de vento/onda não pode encostar em objeto rígido (já tratado no `revela.py`).
