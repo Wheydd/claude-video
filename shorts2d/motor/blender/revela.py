@@ -7,16 +7,17 @@ def filme(x):  # curva de filme suave
     a, b, c, d, e = 2.51, .03, 2.43, .59, .14; return np.clip((x*(a*x+b))/(x*(c*x+d)+e), 0, 1)
 P = dict(largo_c=(.078, (.88, .97, 1.16), .013), perto_c=(.080, (.88, .97, 1.16), .013), topo_c=(.095, (.90, .98, 1.12), .004), mar_c=(.12, (.88, .98, 1.14), .005), bainha_c=(.11, (.9, 1, 1.1), .004), largo_s=(.135, (1.07, 1, .90), .004), perto_s=(.135, (1.07, 1, .90), .004), topo_s=(.2, (1.04, 1, .94), .002), mar_s=(.2, (1.05, 1, .93), .002), bainha_s=(.28, (1.03, 1, .95), .004), barco=(.2, (1.04, 1, .95), .003), quarto=(.13, (1.06, 1, .90), 0), sala=(.19, (1.02, 1, .96), 0))
 for n in sys.argv[1:]:
-    J = json.load(open(f"{O}/{n}.json")); al, wb, nev = P.get(n, (.28, (1, 1, 1), 0)); eye = np.array(J["eye"]); ex = None
+    J = json.load(open(f"{O}/{n}.json")); al, wb, nev = P.get(n, (.28, (1, 1, 1), 0)); faz = n[:5] in ("volta", "arma_", "carro", "campo") or n == "mira"; eye = np.array(J["eye"]); ex = None
     for k in range(J["camadas"]):
         C, Q, I = le(f"{O}/{n}_{k}.exr"); A = np.clip(C[..., 3:], 0, 1); X = C[..., :3]; pos = np.stack([Q[..., 0], Q[..., 2], -Q[..., 1]], -1); ceu = (abs(Q).sum(-1) < 1e-6); D = np.linalg.norm(pos-eye, axis=-1); D[ceu] = 900
-        if ex is None: l = X@np.array([.2126, .7152, .0722]); m = l[~ceu]; ex = al/np.exp(np.log(m+1e-3).mean())
+        if ex is None: l = X@np.array([.2126, .7152, .0722]); m = l[~ceu]; ex = float(os.environ.get("EXF", 2.7)) if faz else al/np.exp(np.log(m+1e-3).mean())
         X = X*ex*np.array(wb)
         if nev and k == 0: f = 1-np.exp(-np.clip(D-9, 0, None)*nev); f[ceu] = (.55 if n.endswith("_c") else .06)*(f[ceu] > 0); cn = X[ceu].mean(0) if ceu.sum() > 5000 else X[D > np.percentile(D, 97)].mean(0); X[ceu] *= .62 if n.endswith("_c") else 1; cn = cn*(.55 if n.endswith("_c") else 1); f = nd.gaussian_filter(f, 1.2); X = X*(1-f[..., None]*.86)+cn*f[..., None]*.86
         if k: X = X/np.maximum(A, 1e-3)
         Y = np.clip(filme(X*.82), 0, 1)**(1/2.2); L = Y@np.array([.3, .59, .11]); Y = np.clip(L[..., None]+(Y-L[..., None])*1.16, 0, 1); im = (np.concatenate([Y, A], -1)*255+.5).astype(np.uint8)
         if k: Image.fromarray(im, "RGBA").save(f"{W}/{n}_{k}.png")
         else: Image.fromarray(im[..., :3]).save(f"{W}/{n}_{k}.jpg", quality=95, subsampling=0)
+        if faz: Y0 = Y; Y = np.clip(Y+(Y-nd.gaussian_filter(Y, (1.1, 1.1, 0)))*.55, 0, 1); im = (np.concatenate([Y, A], -1)*255+.5).astype(np.uint8); Image.fromarray(im[..., :3]).save(f"{W}/{n}_{k}.jpg", quality=93, subsampling=0); Image.fromarray((np.clip(3/np.clip(D, 1, 900), 0, 1)*255+.5).astype(np.uint8)).save(f"{W}/{n}_{k}d.png")   # d: 3/distância, para o cenário tapar quem está atrás
         # malha: distância suave por vértice (mediana), água/planta/pano em máscara
         gx, gy = 145, 257; h, w = D.shape; d = nd.median_filter(np.asarray(Image.fromarray(D.astype(np.float32)).resize((gx*4, gy*4), Image.NEAREST)), 5)
         if k: a = np.asarray(Image.fromarray(A[..., 0]).resize((gx*4, gy*4), Image.NEAREST)); idx = nd.distance_transform_edt(a < .5, return_distances=False, return_indices=True); d = d[tuple(idx)]

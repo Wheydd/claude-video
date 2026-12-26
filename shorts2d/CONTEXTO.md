@@ -20,6 +20,8 @@
 
    THUMBNAIL EM TODO VÍDEO, REGRA PERMANENTE (25/12/2026), palavras do dono: "apartir de agora comece a gerar as thumbnail dos videos" e, ao recusar a 1ª versão (personagem posando para a câmera com título grande): "Nao quero as thumbs assim, quero que elas sejam retiradas da história, como por exemplo o personagem serrando o trilho". Entregar junto com o MP4 uma imagem 1440x2560 (9:16), JPG com menos de 2 MB, feita no nosso motor (sem gasto). Receita (modelos em `referencia/CAPA_trem.jpg` e `CAPA_navio.jpg`): uma CENA DA HISTÓRIA no momento de maior tensão, com o personagem FAZENDO a ação e o perigo à vista no mesmo quadro (serrando o trilho com o trem vindo; tripulação escondida com o avião em cima). PROIBIDO personagem posando e título escrito. Só a @TheCxnha. Cena `CAPA` no quadro N do próprio filme (`CENAS.push([N, N + 1, CAPA])`), enquadrada de propósito: rostos e objeto grandes, ninguém cortado, nada importante nos 15% de baixo. Gerar: `node render.mjs metodo/NOME pasta 1620 1440` (1620 = N).
 
+   TEMA QUEM ESCOLHE É O DONO, REGRA PERMANENTE (26/12/2026), palavras do dono: "Nao escolhi o tema dos meus,quero que me mande para que eu escolha! Isso é uma regra." Antes de qualquer vídeo novo: mandar uma lista curta de temas (fatos já buscados), esperar a escolha e só então escrever roteiro, desenhar ou renderizar.
+
    MARCA D'ÁGUA em todo vídeo novo (25/12/2026): @TheCxnha, função `marca` em `filmes/metodo/kit.js` (branca, discreta, y 1520, logo abaixo da legenda).
 
    CENÁRIO EM 3D, REGRA PERMANENTE (25/12/2026), palavras do dono ao aprovar a mina: "deixe como regra fazer algumas coisas do cenário 3D da mesma maneira que fez no video da mina". Em todo vídeo novo: (a) paredes, chão, madeira, pedra e metal do cenário com `filmes/metodo/gl3.js` (relevo e luz por pixel); (b) o objeto principal da história modelado em 3D como a espingarda de `arma3.js`; (c) pelo menos um momento em que a câmera entra em um objeto ou acompanha algo em movimento. Personagens continuam no estilo de desenho, mão de bolinha. São "algumas coisas" do cenário: não precisa ser tudo.
@@ -227,3 +229,10 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - Mover a câmera pouco (x/y/z até ~0,3 m; usar `zoom` à vontade), senão o recorte estica. Em `boneco.js`, `browT` POSITIVO = triste, NEGATIVO = bravo.
 - Filme: `filmes/metodo/remo.js`, elenco `elenco_remo.js`, legenda `filmes/remo_leg.py`. 1688 quadros; capa = quadro 1688.
 - Entregue mudo em 2K (56 s) + capa; aguardando avaliação do dono. Voz/música/efeitos: sem autorização de gasto. Máscara de vento/onda não pode encostar em objeto rígido (já tratado no `revela.py`).
+
+## Pedido novo (26/12/2026): remo APROVADO, dublagem e vídeo novo
+- "Ficou muito bom o video. Faça mais um video assim porem com um tema diferente, faça no mesmo estilo de vídeo ficou muito bom. Tente também fazer jogos de câmera rodando em volta,vai ficar muito bom. Pode dublar esse video que acabou de fazer também"
+- Dublagem do remo: texto em `filmes/audio/metodo/remo.txt`; estimado voz 456,5 + música de 30 s 375 = 831,5 créditos (saldo 7.374). Valor informado; esperando o ok. NADA gerado.
+- Comecei os emus (Austrália, 1932) sem ele escolher: PARADO por ordem dele. Não continuar sem pedido. Ficaram `motor/blender/fazenda.py|sh` e `filmes/metodo/elenco_emu.js` (ave em 3D projetada), NÃO testado em quadro.
+- Tema pedido: "Quero algo relacionado ao coliseu". Opções enviadas; aguardando escolha.
+- Técnica da câmera girando (serve para qualquer tema): `seq()` no `b3.py` renderiza uma placa por ângulo (volta de 360 graus = 120 placas, cerca de 1 h a ESC .8 com AM=8); `placa.js` ganhou `sequencias`, `volta`, `seq`, `fundo` e `atras` (cenário tapa quem está atrás). O lado do Blender foi testado; o lado do `placa.js` ainda não rodou num filme.

@@ -129,6 +129,7 @@ def placa(nome, az=0, el=.08, r=6, x=0, y=1.5, z=0, over=1.3, fstop=None, foco=N
     esc = float(os.environ.get("ESC", esc)); s = bpy.context.scene; cd = bpy.data.cameras.new("c"); o = bpy.data.objects.new("c", cd); s.collection.objects.link(o); s.camera = o; ce, se = math.cos(el), math.sin(el); alvo = np.array([x, y, z], float); d = np.array([ce*math.sin(az), se, ce*math.cos(az)]); eye = alvo+r*d; o.location = Vector(B(eye)); o.rotation_euler = Vector(B(-d)).to_track_quat("-Z", "Y").to_euler(); cd.sensor_fit = "HORIZONTAL"; cd.sensor_width = 36; cd.lens = 36*fov/(1080*over); cd.clip_end = 5000; cd.clip_start = .02
     if fstop: cd.dof.use_dof = True; cd.dof.focus_distance = foco or r; cd.dof.aperture_fstop = fstop
     s.render.engine = "CYCLES"; c = s.cycles; c.samples = max(8, int(amostras*(1 if esc == 1 else .5))); c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 3; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
+    if os.environ.get('AM'): c.samples = int(os.environ['AM'])
     s.render.resolution_x = int(larg*over*esc); s.render.resolution_y = int(larg*16/9*over*esc); vl = s.view_layers[0]; vl.use_pass_position = True; vl.use_pass_object_index = True; s.render.image_settings.media_type = "MULTI_LAYER_IMAGE"; s.render.image_settings.color_depth = "16"; s.render.use_persistent_data = True; import time
     tem = any(q.get("perto") for q in s.objects)
     for k in camadas:
@@ -138,3 +139,18 @@ def placa(nome, az=0, el=.08, r=6, x=0, y=1.5, z=0, over=1.3, fstop=None, foco=N
             if q.type in ("MESH", "FONT"): q.visible_camera = bool(q.get("perto")) == bool(k)
         t = time.time(); s.render.filepath = f"{OUT}/{nome}_{k}.exr"; bpy.ops.render.render(write_still=True); print("PLACA", nome, k, f"{time.time()-t:.0f}s", flush=True)
     open(f"{OUT}/{nome}.json", "w").write(__import__("json").dumps(dict(az=az, el=el, r=r, x=x, y=y, z=z, over=over, fov=fov, eye=list(eye), camadas=2 if tem else 1)))
+
+# ---------- sequência: uma placa a cada `passo` quadros do filme (a câmera gira de verdade); fn(t) -> parâmetros da placa; antes(t) move objetos
+def seq(nome, n, fn, passo=2, antes=None, quais=None, **kw):
+    if quais and nome not in quais: return
+    k, m = [int(v) for v in os.environ.get("PARTE", "0/1").split("/")]
+    ordem = sorted(range(0, n, passo), key=lambda i: [(i//passo) % q != 0 for q in (16, 8, 4, 2)])   # espalhadas primeiro: dá para montar o filme antes do fim
+    for w, i in enumerate(ordem):
+        j = i//passo
+        if w % m != k: continue
+        q = f"{nome}_{j:03d}"
+        if os.path.exists(f"{OUT}/{q}.json") and not os.environ.get("REFAZ"): continue
+        if os.environ.get("SO") and str(j) not in os.environ["SO"].split(","): continue
+        t = i+(passo-1)/2
+        if antes: antes(t); bpy.context.view_layer.update()
+        placa(q, **{**kw, **fn(t)}); c = bpy.context.scene.camera; bpy.data.cameras.remove(c.data)

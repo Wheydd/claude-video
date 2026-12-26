@@ -1,0 +1,2 @@
+# placas do filme dos emus (câmera dá a volta). PY=python com bpy; continua de onde parou
+cd "$(dirname "$0")"; export AM=8; for k in 0/2 1/2; do (ESC=.8 PARTE=$k $PY fazenda.py volta; ESC=.65 PARTE=$k $PY fazenda.py carro; ESC=.8 PARTE=$k $PY fazenda.py arma; [ $k = 0/2 ] && ESC=.9 $PY fazenda.py campo || ESC=.9 $PY fazenda.py mira) 2>&1 | grep --line-buffered -E "PLACA|rror |line [0-9]" | grep --line-buffered -v CUEW & done; wait
