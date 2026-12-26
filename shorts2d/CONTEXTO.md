@@ -219,3 +219,10 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - `gl3.js` ganhou `tela()`, neon e filtro; conferido: filmes antigos saem idênticos.
 - Nada gasto. Voz do Paulo + música + efeitos: teto 1.329 créditos, só com autorização explícita.
 - Entregue mudo em 2K (62 s) + capa; aguardando avaliação do dono e autorização de gasto.
+
+## Filme do remo (teste no estilo do vídeo do samurai na chuva)
+- Pedido do dono: "Faça outro video exatamente nesse mesmo estilo, quero realizar outro teste". História nossa: o samurai que foi pro duelo com um REMO (Japão, 1612, contada como lenda, sem nomes). 56 s, mudo. NADA gasto.
+- Cenários realistas = Blender (grátis, `pip install bpy` num venv; Cycles na CPU), tudo procedural: `motor/blender/` (`b3.py` utilidades; `praia.py chuva|sol`, `barco.py`, `quarto.py`, `sala.py` cenas; `revela.py` trata a cor e gera a malha; `tudo.sh` roda tudo, `ESC` = tamanho). Saída em `~/canal/web3/web/placas` (não vai para o git: refazer com `PY=<python com bpy> bash motor/blender/tudo.sh`).
+- `filmes/metodo/placa.js`: reprojeta a placa com câmera móvel (paralaxe, mar/folha/pano mexendo), camada da frente (borda do barco, coberta, carteira), sombra do sol com a silhueta do boneco, chuva e pingos. Transição "chicote" no `kit.js`.
+- Mover a câmera pouco (x/y/z até ~0,3 m; usar `zoom` à vontade), senão o recorte estica. Em `boneco.js`, `browT` POSITIVO = triste, NEGATIVO = bravo.
+- Filme: `filmes/metodo/remo.js`, elenco `elenco_remo.js`, legenda `filmes/remo_leg.py`. 1688 quadros; capa = quadro 1688.
