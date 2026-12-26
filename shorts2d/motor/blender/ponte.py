@@ -104,7 +104,7 @@ if modo == "espadas":
     HC = lambda x, z: 1.15*np.exp(-((x/8.5)**2+((z+7.5)/6.5)**2))+.10*fbm(x*.5, z*.5, 4)*np.clip(np.hypot(x, z)/2, .1, 1)+np.clip(np.hypot(x, z)-26, 0, None)*.03; xs, zs = esp(-240, 240, 420, 0, 3.4), esp(-240, 240, 420, -3, 3.4); V, F = grade(xs, zs, HC); malha("chao", V, F, terra); ES = [[fora(o) for o in espada(i)] for i in range(5)]; n = 0
     while n < 999:
         a, r = g.uniform(0, 6.283), 1.7+13*g.random()**.75; x, z = r*math.cos(a), r*math.sin(a)-1.6
-        if math.hypot(x, z) < 1.6 or (z > 1.2 and math.hypot(x, z) < 6.4 and g.random() < .8): continue
+        if math.hypot(x, z) < 1.6 or (z > .9 and math.hypot(x, z) < 7.2): continue
         y = float(HC(np.array(x), np.array(z)))-.10; e = g.uniform(1.15, 1.6); ry = g.uniform(0, 6.28); ax, az_ = g.normal(0, .16, 2)
         for o in ES[int(g.integers(5))]: q = copia(o, [x, y, z], e, ry); q.hide_render = False; q.rotation_euler = (ax, az_, q.rotation_euler[2])
         n += 1
