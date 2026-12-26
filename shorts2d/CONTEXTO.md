@@ -212,3 +212,9 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - Fatos (Wikipedia lida; Vice, SBS, LADbible, dmarge pelo resumo da busca): Austrália, 2011, garçom de bar, 3 dólares de saldo, pediu 100 e saiu; 4 meses e meio; hotéis, jatinho para ilha perto de Bali, faculdade de amigos; avisou o banco; cerca de dois anos sem resposta; foi à TV; 111 acusações três anos depois; um ano de prisão; voltou ao bar.
 - Divergências: 1,6 milhão é o valor famoso, o banco registrou cerca de 354 mil em dinheiro vivo (por isso "dizem que"). Uma fonte diz que ele se entregou à polícia. NÃO explicar como o truque funcionava. Sem nome dele nem do banco.
 - Pedido literal da produção: "Aprovado,porem nao gaste os créditos do elevenlabs ainda,faça o video todo nesse estilo em 3D do mesmo jeito que te mandei antes. Cenario 3D e personagens 2D da mesma maneira,quero que continue com um nível gráfico absurdo de bonito,mas sem perder a essência do canal,que são personagens com cabeça grande,branca e contorno preto. Quero que obtenha muita qualidade no video,com movimentos suaves e limpos. Deixe o video polido sem audio para teste". Filme: `filmes/metodo/caixa.js`, mudo.
+
+## Filme do caixa (mudo, para teste)
+- Dono mandou 4 prints de referência com "Esse estilo": neon na rua molhada, cenário 3D cheio de detalhe, luz colorida no rosto, personagem grande. Motor ORIGINAL (gl3.js), pessoas e lugares só nossos.
+- Arquivos: `filmes/metodo/caixa.js` (25 cenas, 1860 quadros = 62 s), `caixa3.js` (rua, caixa, dinheiro), `caixa3b.js` (hotel, jantar, formatura, jatinho, banco, quarto, estúdio, cela, bar), `boneco.js` (boneco novo, cotovelo automático), `elenco_caixa.js`, `filmes/caixa_leg.py` (tempos ESTIMADOS: refazer com a voz).
+- `gl3.js` ganhou `tela()`, neon e filtro; conferido: filmes antigos saem idênticos.
+- Nada gasto. Voz do Paulo + música + efeitos: teto 1.329 créditos, só com autorização explícita.
