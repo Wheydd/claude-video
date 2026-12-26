@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:AB;src:url(/ArchivoBlack.ttf)}body{margin:0}</style>
+<script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type=module>
+const q=new URLSearchParams(location.search);await document.fonts.load('40px AB');
+const m=await import('/'+q.get('ep')+'.js');await m.init(+q.get('w'));
+window.frameJpeg=f=>{m.quadro(f);return m.tela.toDataURL('image/jpeg',.95)};window.done=1;
+</script>

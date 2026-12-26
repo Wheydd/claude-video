@@ -1,0 +1,8 @@
+# Mil dragões em chamas (China, 279 a.C.): tempos da voz final
+N = 1560; CY = 1345
+SEG = [(.08, 1.5, "No meio / da noite,"), (1.52, 2.55, "mil / *DRAGÕES*"), (2.6, 3.5, "saíram da / muralha…"), (3.54, 4.7, "pegando / *FOGO!*"), (5.32, 8.0, "*China,* mais de / *dois mil anos* atrás."), (8.28, 10.9, "Um reino perdeu mais / de *setenta* *cidades.*"), (11.0, 12.3, "Só sobraram / *duas!*"), (12.6, 13.95, "Numa delas, / *cercado,*"), (14.12, 15.15, "um / *comandante*"), (15.2, 16.5, "teve uma / ideia *maluca.*"),
+ (16.57, 18.3, "Primeiro, *escondeu* / os soldados…"), (18.4, 20.36, "e avisou: / “A gente se *rende!*”"), (20.44, 22.36, "O inimigo fez / até *festa.*"), (22.44, 24.6, "Aí, ele juntou / *mil* *bois…*"), (24.72, 26.2, "vestiu todos / de *vermelho,*"), (26.24, 27.8, "pintou / *DRAGÕES* neles,"), (27.92, 29.56, "amarrou *lâminas* / nos chifres…"), (29.6, 31.48, "e acendeu *palha* / nos rabos!"), (31.64, 33.1, "Os bois / *DISPARARAM!*"),
+ (33.14, 35.5, "E, atrás deles, / *cinco* *mil* guerreiros,"), (35.55, 37.15, "em *silêncio* / total."), (37.32, 38.38, "Imagina / acordar…"), (38.42, 39.5, "e ver / *ISSO!*"), (39.58, 41.82, "O exército inteiro / saiu *correndo!*"), (41.88, 42.85, "E o / *comandante?*"), (42.94, 46.54, "*Recuperou* as mais de / setenta cidades, // *uma* *por* *uma.*"),
+ (46.62, 48.35, "Dizem que, / depois disso,"), (48.42, 49.82, "todo vigia / *tremia…*"), (49.86, 51.66, "quando via uma / *luzinha* no escuro.")]
+_f = ((1.03, 1.0, .95), (16, 5, 16), 1.07); _d = ((1.0, 1.0, 1.02), (8, 6, 22), 1.06); _n = ((.99, 1.0, 1.05), (6, 8, 26), 1.04)
+ACT = [(0, *_f), (155, *_d), (246, *_f), (378, *_n), (612, *_f), (672, *_d), (888, *_f), (992, *_n), (1120, *_n), (1160, *_f), (1404, *_n), (1544, *_f)]
