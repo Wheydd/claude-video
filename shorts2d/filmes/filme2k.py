@@ -18,7 +18,7 @@ def cartelas():
         for tk in txt.split():
             if tk == "//": C.append(card); card = [[]]; continue
             if tk == "/": card.append([]); continue
-            d = (b-a)*peso(tk.split("|")[-1])/tot; w = tk.split("|")[0]; ouro = "*" in w; card[-1].append((w.replace("*", "").replace("_", " "), GOLD if ouro else WH, t)); t += d
+            d = getattr(M, "RITMO", 1)*(b-a)*peso(tk.split("|")[-1])/tot; w = tk.split("|")[0]; ouro = "*" in w; card[-1].append((w.replace("*", "").replace("_", " "), GOLD if ouro else WH, t)); t += d
         C.append(card)
     out = []
     for i, c in enumerate(C):

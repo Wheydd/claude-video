@@ -10,3 +10,4 @@ SEG = [
 ]
 _d = ((1.0, 1.0, 1.0), (4, 3, 10), 1.06)
 ACT = [(0, *_d), (N, *_d)]
+RITMO = .4  # sem voz: as palavras entram mais rápido que a duração da cartela
