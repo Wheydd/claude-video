@@ -1,6 +1,6 @@
 # legenda do filme do viking, nos tempos da voz do Paulo
 N = 1650
-def CY(t, n): return 1440 if n == 1 else 1467
+def CY(t, n): return (1440 if n == 1 else 1467) + (150 if 47.8 <= t < 49.95 else 0)  # no close do susto a boca fica na altura da legenda
 SEG = [
  (0.0, 1.95, 'Esse viking / está *MORTO.*'), (2.03, 3.05, 'Ou pelo *MENOS…*'), (3.12, 5.2, 'é isso que ele quer / que *TODO MUNDO* pense.'),
  (5.4, 7.75, 'O sonho dele era conquistar / a cidade mais *RICA*'), (7.8, 9.1, 'do mundo: *ROMA!*'), (9.28, 10.8, 'Ele cruzou / o *MAR* inteiro…'), (10.86, 12.85, 'até ver, no alto / da colina *VERDE,*'), (12.96, 15.3, 'uma cidade de *MÁRMORE* / brilhando no sol.'), (15.45, 16.3, '“É *ELA!”*'),
