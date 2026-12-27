@@ -1,8 +1,8 @@
 # legenda do filme dos 33 mineiros, nos tempos da voz do Paulo
 N = 1722
-def CY(t, n): return (1440 if n == 1 else 1467) + (90 if t < 2.2 or 36.0 <= t < 38.4 or 56.0 <= t else 0)
+def CY(t, n): return (330 if n == 1 else 357) if t < 2.7 or t >= 55.15 else (1440 if n == 1 else 1467) + (90 if 36.0 <= t < 38.4 else 0) # no bilhete a legenda fica no céu, longe do rosto
 SEG = [
- (0.0, 1.16, 'Esse pedacinho / de *PAPEL…*'), (1.2, 3.8, 'fez um país inteiro / *CHORAR!*'), (3.96, 5.55, '*CHILE,* / dois mil e dez.'), (5.68, 6.4, 'A mina *DESABA…*'), (6.44, 8.62, 'e trinta e três homens / ficam *PRESOS…*'), (8.68, 10.5, 'a *SETECENTOS* metros / de fundo!'),
+ (0.0, 1.16, 'Esse pedacinho / de *PAPEL…*'), (1.2, 2.68, 'fez um país / *INTEIRO…*'), (2.72, 3.8, '*CHORAR!*'), (3.96, 5.55, '*CHILE,* / dois mil e dez.'), (5.68, 6.4, 'A mina *DESABA…*'), (6.44, 8.62, 'e trinta e três homens / ficam *PRESOS…*'), (8.68, 10.5, 'a *SETECENTOS* metros / de fundo!'),
  (10.7, 12.6, 'Eles correm pra saída / de *EMERGÊNCIA…*'), (12.74, 14.1, 'e a *ESCADA* / não está lá!'), (14.28, 16.52, 'No abrigo, a comida / dá pra uns *DOIS* dias.'), (16.58, 17.1, '*SÓ!*'), (17.24, 19.62, 'Então eles dividem: / duas *COLHERINHAS* de atum…'), (19.7, 21.0, 'a cada / *DOIS* dias!'),
  (21.18, 22.3, 'Lá em cima, / as *MÁQUINAS* furam…'), (22.36, 22.4, ''), (23.22, 23.85, 'e *ERRAM.*'), (23.9, 24.9, 'Furam de *NOVO…*'), (24.94, 25.6, 'e *ERRAM!*'), (25.7, 26.9, 'O mapa da mina / era *VELHO!*'), (26.96, 28.05, '*DEZ* dias.'), (28.14, 29.35, '*QUINZE* dias.'), (29.42, 30.1, 'E *NADA…*'),
  (30.24, 32.1, 'Até que, / no dia *DEZESSETE…*'), (32.16, 33.35, 'a broca *SOBE…*'), (33.4, 34.9, 'com uma *COISA* / presa na ponta.'), (35.0, 35.9, 'Um *BILHETE!*'), (36.0, 37.4, 'Estamos bem, / no *REFÚGIO…*'), (37.46, 38.35, 'os *TRINTA E TRÊS!*'), (38.44, 39.45, 'Todos *VIVOS!*'),
