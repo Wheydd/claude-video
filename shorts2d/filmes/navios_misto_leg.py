@@ -1,0 +1,8 @@
+# Treze navios contra mais de cem (Coreia, 1597): tempos já da voz final
+N = 1500; CY = 1345
+SEG = [(.2, 1.22, "*Treze* / navios"), (1.28, 2.95, "contra mais / de *CEM!*"), (3.2, 5.0, "Coreia, / *1597.|mil-quinhentos-e-noventa-e-sete*"), (5.84, 7.7, "A *marinha* tinha / sido *destruída…*"), (7.92, 10.3, "e só *um* *homem* / podia salvar o país:"), (10.4, 11.5, "o *almirante*"), (11.55, 13.05, "que o próprio rei / mandou *PRENDER!*"),
+ (13.25, 15.4, "Devolveram o posto / dele às *pressas,*"), (15.48, 16.18, "com o que / *sobrou:*"), (16.24, 17.4, "*treze* / *barcos!*"), (17.65, 20.2, "Então ele escolheu / um lugar *bem* / *apertado,*"), (20.25, 21.6, "onde o mar / *muda* de lado."), (21.7, 22.95, "Os *inimigos* / *chegaram.*"), (23.04, 24.4, "E os *outros* / capitães?"), (24.57, 25.9, "Ficaram / *lá* *atrás,*"), (26.0, 26.7, "com *medo!*"), (26.9, 28.2, "Ele foi / *SOZINHO!*"),
+ (28.37, 29.0, "*Flechas,*"), (29.1, 29.65, "*lanças,*"), (29.73, 30.4, "*canhões…*"), (30.5, 32.6, "e o navio dele / *não* *saía* / do lugar!"), (32.76, 35.25, "Vendo aquilo, os outros / criaram *coragem.*"), (35.4, 36.3, "E *aí…*"), (36.35, 37.5, "o mar / *VIROU!*"), (37.65, 39.9, "A *correnteza* empurrou / os inimigos pra *trás,*"), (39.95, 41.2, "um *batendo* / no outro!"), (41.3, 43.15, "Uns *trinta* navios / se *perderam.*"),
+ (43.3, 44.0, "E *ele?*"), (44.1, 45.85, "Não perdeu / *NENHUM!*"), (46.0, 48.0, "No fim do dia, / ele *contou* de novo:"), (48.16, 48.95, "*onze…*"), (49.1, 49.9, "*doze…*")]
+_d = ((1.0, 1.0, 1.02), (8, 6, 22), 1.05); _q = ((1.04, 1.0, .95), (14, 5, 14), 1.06)
+ACT = [(0, *_q), (235, *_d), (520, *_q), (648, *_d), (1238, *_q), (1374, *_d)]

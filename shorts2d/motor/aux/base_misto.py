@@ -15,4 +15,4 @@ j=open(b+'planador3.js').read(); assert 'import * as R from "./trem3.js"' in j; 
 gera('planador',extra=[('./planador3.js','./planador3_misto.js')])
 gera('coroa')
 k=open(b+'sabao3.js').read(); assert 'import * as R from "./trem3.js"' in k; open(b+'sabao3_misto.js','w').write('// GERADO por motor/aux/base_misto.py\n'+k.replace('import * as R from "./trem3.js"','import { R } from "./misto_kit.js"').replace(' PA.flores(P, -70, 70, -3.4, -6.6, 420, { seed: 4 });',''))
-gera('sabao',extra=[('...S.rua([], {}).map(','...foto(S.rua([], {}), 0).map('),('./sabao3.js','./sabao3_misto.js')])
+gera('sabao',extra=[('...S.rua([], {}).map(','...foto(S.rua([], {}), 0).map('),('./sabao3.js','./sabao3_misto.js'),('(f / 48) ** 1.25','Math.max(0, f / 48) ** 1.25')])
