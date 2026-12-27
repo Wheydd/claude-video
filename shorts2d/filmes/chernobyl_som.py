@@ -1,0 +1,29 @@
+# som do filme dos três de Chernobyl: voz do Paulo + música própria + efeitos feitos por código
+import viking_som as W; from viking_som import *; import natal_som as S
+import os; S.V=os.path.dirname(os.path.abspath(__file__))+"/audio/metodo/"
+def grave(f=52,d=1.2): x=T(d); return norm(np.sin(6.2832*np.cumsum(f*(1+1.1*np.exp(-x*28)))/SR)*np.exp(-x*4)+.2*filt(R(len(x)),120,900)*np.exp(-x*24))
+def gota(f=900): x=T(.28); return norm(np.sin(6.2832*np.cumsum(f*(1+.9*x/.28))/SR)*np.exp(-x*18))
+def pingos(d,v=2.4,s=0): o=np.zeros(int(SR*(d+.4))); [o.__setitem__(slice(i,i+int(.28*SR)),o[i:i+int(.28*SR)]+gota(700+230*((k*7+s)%5))) for k,i in enumerate(range(0,int(SR*d),int(SR/v)))]; return norm(o)
+def chapinha(d=.7): x=T(d); return fade(norm(filt(R(len(x)),300,4200)*(np.exp(-x*6)+.5*np.exp(-((x-.25)*14)**2))),.01,.15)
+def geiger(d,v=26): o=np.zeros(int(SR*d)); r=np.random.default_rng(4); [o.__setitem__(slice(i,i+90),o[i:i+90]+r.uniform(.5,1)*np.hanning(90)*np.sign(np.sin(np.arange(90)*.9))) for i in r.integers(0,len(o)-100,int(d*v))]; return norm(o)
+def bipa(f=1900,d=.09): x=T(d); return fade(np.sign(np.sin(6.2832*f*x))*.6,.004,.02)
+def explode(d=2.4): x=T(d); return fade(norm(filt(R(len(x)),40,700)*np.exp(-x*1.9)+.5*filt(R(len(x)),700,4000)*np.exp(-x*5)+.9*np.sin(6.2832*np.cumsum(38+60*np.exp(-x*9))/SR)*np.exp(-x*2.4)),.002,.3)
+def sirene(d): x=T(d); return fade(norm(np.sin(6.2832*np.cumsum(520+180*np.sin(6.2832*1.5*x))/SR)+.3*np.sin(6.2832*np.cumsum(1040+360*np.sin(6.2832*1.5*x))/SR)),.08,.2)
+def ralo(d=1.6): x=T(d); return fade(norm(filt(R(len(x)),150,1800)*(.5+.5*np.sin(6.2832*np.cumsum(3+9*x/d)/SR))*(.4+x/d)+.5*np.sin(6.2832*np.cumsum(180+260*x/d+90*np.sin(6.2832*8*x))/SR)*(x/d)),.05,.25)
+def lava(d): x=T(d); return fade(norm(filt(R(len(x)),50,420)*(.6+.4*np.sin(6.2832*3.1*x))),.1,.3)
+def chiar(d=.5): x=T(d); return fade(norm(np.sin(6.2832*np.cumsum(620+260*np.sin(6.2832*1.6*x)+60*R(len(x)))/SR)+.5*filt(R(len(x)),900,3000)),.03,.08)
+C=[t(83,"mergulho",.16),t(168,"tunel",.10,9),t(243,"mergulho",.17),t(300,"tunel",.14,20),t(378,"varre_papel",.13),t(420,"tunel",.10,9),t(505,"mergulho",.14),t(541,"tunel",.13,9),t(668,"varre_papel",.13),t(740,"tunel",.10,9),t(813,"varre_papel",.12),t(919,"mergulho",.15),t(1033,"tunel",.12,9),t(1163,"varre_papel",.12),t(1191,"mergulho",.16),t(1308,"varre_papel",.12),t(1374,"mergulho",.13),t(1421,"varre_papel",.10),t(1468,"varre_papel",.10),t(1540,"mergulho",.15)]
+X=[(2,pingos(1.6),.09,.4),(4,geiger(1.6,14),.07,-.4),(3,grave(),.20,0),(30,grave(62,.6),.18,0),(57,impacto_s(1.1),.36,0),(58,metal(1.2,420),.10,0),
+ (87,grave(48),.20,0),(90,grilos(2.),.04,.4),(112,grave(56),.24,0),(179,explode(),.46,0),(182,entulho(1.),.18,.2),(200,entulho(.6),.10,-.3),(212,lava(1.1),.18,0),(218,fogo(1.),.12,.2),(218,grave(44),.20,0),
+ (246,lava(1.4),.16,0),(290,ranger(.5),.10,0),(313,pingos(2.),.10,.3),(315,mar_s(2.) if "mar_s" in globals() else chapinha(),.08,0),(313,arpejo((62,65,69,74,77),.06),.10,0),(323,grave(50),.24,0),
+ (380,sirene(1.3),.05,.2),(384,zum(),.12,-.2),(422,lava(1.4),.14,0),(424,zum(),.10,0),(440,coracao(.8,2.4),.20,0),(472,explode(1.3),.44,0),(474,entulho(.6),.14,0),(483,impacto_s(.6),.20,0),
+ (508,zum(),.13,.3),(512,sirene(.9),.03,-.3),(545,pingos(3.0,1.8),.11,.3),(550,chapinha(.8),.06,-.3),(590,metal(1.6,260),.06,.4),(629,estalo(),.18,0),(633,estalo(),.16,.1),(641,batida(60,.5),.34,0),(644,metal(1.4,180),.09,0),(645,pingos(.7,3),.12,-.2)]
+X+=[(675+i*5,papel(.3),.12,(i-1)*.3) for i in range(3)]+[(686+i*5,estalo(),.18,(i-1)*.3) for i in range(3)]+[(698+i*5,ding(1500+i*140,.15),.08,(i-1)*.3) for i in range(3)]+[(708+i*7,batida(110,.2),.15,(-1)**i*.2) for i in range(4)]+[(732,chapinha(),.18,0)]
+X+=[(742+i*12,chapinha(.5),.15,(-1)**i*.25) for i in range(3)]+[(742,pingos(1.),.06,.4),(773,geiger(1.4,60),.16,.2)]+[(774+i*8,bipa(),.13,.3) for i in range(5)]+[(818,grave(58,.7),.20,0),(818,metal(.8,520),.09,-.3),(840,grave(50,.8),.24,0),(840,metal(.9,390),.11,.3),(822,geiger(1.8,12),.05,.3)]
+X+=[(882+i*5,ding(520-i*60,.3),.10,(i-1)*.4) for i in range(3)]+[(890,pingos(.9),.07,-.3),(921,interruptor() if "interruptor" in globals() else estalo(),.18,.2),(924,coracao(3.4,2.),.17,0)]+[(932+i*24,metal(.5,700+i*60),.06,(-1)**i*.3) for i in range(4)]+[(926,pingos(3.2,1.6,2),.07,.4),(930,geiger(3.2,16),.05,-.4)]
+X+=[(1034,bril(1.2),.13,0),(1035,arpejo((62,69,74,79,86),.05),.14,0),(1056,chiar(.5),.12,0),(1058,grave(60,.6),.22,0),(1074,chiar(.7),.15,0),(1075,grave(50,.8),.26,0),(1086,ranger(.4),.14,0),(1094,estalo(),.16,0),(1100,ralo(.8),.10,-.3),(1121,ralo(1.5),.28,0),(1131,grave(52,.8),.18,0),(1150,chapinha(.6),.12,.2),
+ (1165,arpejo((62,66,69,74,78,81),.05),.16,0),(1166,impacto_s(.7),.22,0),(1168,bril(1.4),.12,0),(1172,chapinha(.5),.10,.3),(1192,papel(.6),.18,0),(1205,batida(80,.4),.30,0),(1207,sino_s(220,2.2),.10,0),(1250,impacto_s(.9),.36,0),(1252,papel(.3),.10,0),
+ (1310,passaros(1.4),.06,.4),(1316,papel(.35),.14,0),(1348,impacto_s(.5),.22,0),(1349,arpejo((74,78,81,86),.05),.13,0),(1376,passaros(1.5),.07,-.4),(1378,passos(6,3.8),.12,0),(1394,arpejo((62,66,69,74,78,81,86),.05),.12,0),(1398,bril(1.3),.10,0),
+ (1424,gargalha(1.1,5.,120),.09,-.1),(1441,arpejo((74,78,81,86,90),.05),.13,0),(1444,bril(1.),.10,.2),(1472,passaros(1.4),.05,.3),(1492,madeira(.5),.16,.2),(1510,arpejo((74,78,81,86,90,93),.05),.14,0),(1512,gargalha(.9,5.4,135),.08,.2),
+ (1543,pingos(1.4),.08,.4),(1552,ding(1318,.4),.08,0),(1568,papel(.25),.12,0),(1573,papel(.25),.12,-.3),(1578,papel(.25),.12,.3),(1586,geiger(.5,14),.06,-.4)]
+if __name__=="__main__": monta("chernobyl",1602,C,X,lambda M,n: W.fim(M,n,49.6),[[0,1.8,2.0,2.9,5.6,6.1,8,10.2,12.6,14,15.5,16.9,21.4,22.2,24,24.8,27,29.2,30.6,34.3,34.5,36.4,36.6,37.3,37.6,38.8,39.7,41.6,43.6,44.9,45.8,50,53.4],[2,2,3,3,3,5,2,2,1,0,4,1,-5,1,3,1,0,1,-2,1,4,4,-7,-6,2,5,2,-2,-1,-4,4,4,2]],gm=-10,quadros=[0,83,168,243,378,466,541,668,740,813,919,1033,1095,1163,1191,1308,1374,1421,1468,1540,1602])
