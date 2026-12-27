@@ -1,6 +1,6 @@
 # legenda do filme dos 33 mineiros, nos tempos da voz do Paulo
 N = 1722
-def CY(t, n): return (330 if n == 1 else 357) if t < 2.7 or t >= 55.15 else (1440 if n == 1 else 1467) + (90 if 36.0 <= t < 38.4 else 0) # no bilhete a legenda fica no céu, longe do rosto
+def CY(t, n): return (330 if n == 1 else 357) if t < 2.7 or t >= 55.15 else (1440 if n == 1 else 1467) + (90 if 36.0 <= t < 38.4 else 210 if 21.1 <= t < 22.4 else 0) # no bilhete a legenda fica no céu, longe do rosto
 SEG = [
  (0.0, 1.16, 'Esse pedacinho / de *PAPEL…*'), (1.2, 2.68, 'fez um país / *INTEIRO…*'), (2.72, 3.8, '*CHORAR!*'), (3.96, 5.55, '*CHILE,* / dois mil e dez.'), (5.68, 6.4, 'A mina *DESABA…*'), (6.44, 8.62, 'e trinta e três homens / ficam *PRESOS…*'), (8.68, 10.5, 'a *SETECENTOS* metros / de fundo!'),
  (10.7, 12.6, 'Eles correm pra saída / de *EMERGÊNCIA…*'), (12.74, 14.1, 'e a *ESCADA* / não está lá!'), (14.28, 16.52, 'No abrigo, a comida / dá pra uns *DOIS* dias.'), (16.58, 17.1, '*SÓ!*'), (17.24, 19.62, 'Então eles dividem: / duas *COLHERINHAS* de atum…'), (19.7, 21.0, 'a cada / *DOIS* dias!'),
