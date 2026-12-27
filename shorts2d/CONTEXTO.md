@@ -302,5 +302,14 @@ Palavras dele: "depois vamos fazer uma pequena mudança,ao invés de o cenário 
 - `viking_som.fim(M, n)`: emenda o meio da música no fim, porque a música da ElevenLabs some depois de uns 51 s.
 - `corte.sh` agora serve para qualquer filme (medição dentro de `natal/vida.js`).
 - MEMÓRIA: com o render 2K rodando (4 processos), no máximo UMA prova de 4 processos por vez; duas juntas derrubaram um pedaço do render. Se um pedaço morrer: `PORT_OFF=90 RESUME=1 node render.mjs metodo/NOME f_NOME/frames 0-(N-1) 1440 K/4` na pasta `~/canal/web3`, apagando antes os dois últimos quadros dele.
-- ENTREGUES em 27/12/2026, aguardando a avaliação do dono: viking (55,0 s, -14,3 LUFS) e castelo (56,7 s, -13,9 LUFS). Em close de susto a legenda desce 150 px (`CY(t, n)` no `_leg.py`) para não cobrir a boca.
+- ENTREGUES e APROVADOS pelo dono ("Aprovados.") em 27/12/2026: viking (55,0 s, -14,3 LUFS) e castelo (56,7 s, -13,9 LUFS). Em close de susto a legenda desce 150 px (`CY(t, n)` no `_leg.py`) para não cobrir a boca.
 - Ciclo dia/noite: mistura contínua (`mk` e `sep` na luz, `campo.js`), nunca menos de uns 26 quadros por dia, senão pisca.
+
+## Temas oferecidos em 27/12/2026 à noite (histórias reais; o dono sugeriu Chernobyl; aguardando ESCOLHA; nada autorizado a gastar)
+Pedido: "vamos voltar aquele estilo de histórias reais que tem a maior probabilidade de viralizar. Pensei em chernobyl talvez". Em ordem de aposta:
+1. Os três homens da água de Chernobyl (1986): dizem que morreram, mas sobreviveram (Baranov viveu até 2005; os outros dois dados como vivos em 2024). Contestado: não eram voluntários (Ananenko estava de plantão), não mergulharam (água rasa), perigo exagerado pela lenda.
+2. O sapato que revelou Chernobyl (Forsmark, Suécia, 28/04/1986): alarme na usina sueca, sola contaminada, fila de gente apitando; a notícia sai à noite. Conferir de quem era o sapato (Robinson ou outro funcionário).
+3. Césio-137 (Goiânia, 1987): série da Netflix nº 1 global de língua não inglesa em 2026. Maria Gabriela entregou a cápsula na Vigilância. Houve mortes, uma delas de criança: só com muito respeito. Ônibus NÃO confirmado.
+4. O homem que não apertou o alarme (Petrov, 26/09/1983): 5 mísseis falsos, era sol nas nuvens. Já oferecido antes. Punição NÃO confirmada.
+5. Os 33 do Chile (2010): 17 dias sem notícia, bilhete na broca, 69 dias, cápsula Fénix.
+6. Garoto que pousou em Moscou (Rust, 28/05/1987): 18 anos, pousou na ponte ao lado da Praça Vermelha, ministro da Defesa caiu, pena de 4 anos, solto em 1988. Já oferecido antes.
