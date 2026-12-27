@@ -13,7 +13,7 @@ if modo == "salao":
     for i in range(1, 7, 2):
         R = rot([0, 1, 0], g.uniform(-.7, .7)); P = [-.72+g.uniform(-.1, .1), Y+.004+i*.004, .44+g.uniform(-.03, .03)]
         for o in cedula(w=.26, b=g.uniform(0, .05)): pose(o, R, P)
-    arco("salao", 24, -.52, .52, .07, 4.9, 1.28)
+    arco("salao", 47, -.52, .52, .07, 4.9, 1.28)
 else:       # copia: 0-38 a nota entra; 38-70 o botão gira; 70-107 saem duas
     E1, S1, S2 = cedula(w=.32, b=.10), cedula(w=.32, b=.12), cedula(w=.32, b=.05)
     def antes(t):
