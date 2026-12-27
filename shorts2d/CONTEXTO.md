@@ -285,3 +285,11 @@ Palavras dele: "depois vamos fazer uma pequena mudança,ao invés de o cenário 
 - Material de foto no `gl4.js`: `await D.carrega(["casca", ...])` e peça `mat: "foto:casca"` com `corte` (recorte da folha), `transl`, `vento`, `brilho`, `tinta`, `molh` (poça). Texturas em `motor/web/tex`, feitas no Blender por `motor/blender/tex_natureza.py` + `tex_revela.py`.
 - Bambu perto da câmera: o filtro é calculado UMA vez por cena (SONDA/FILT), senão bambus surgem no meio do movimento.
 - História inventada (não é lenda real): avisar o dono. Sem pedido de comentar/inscrever.
+
+## Temas oferecidos em 27/12/2026 (aguardando o dono ESCOLHER; nada autorizado a gastar)
+- Prévia do samurai APROVADA ("Perfeito!"): estilo oficial = natureza realista + personagens/objetos de desenho (gl4 + bambu.js), luz, texturas, reflexo, cores vivas, grama linda, céu azul.
+- Roteiros prontos em `filmes/audio/metodo/{viking,castelo,martelo}.txt`. Sem pedir comentário/inscrição.
+- viking: Hastein em Luna (Itália, séc. 9); história do caixão é LENDA (Dudo, escrito depois); a resposta do velhinho é dramatizada; houve massacre: não mostrar. Gancho: série Bloodaxe (Prime Video, 20/01/2027).
+- castelo: Ishigakiyama, 1590, cerco de Odawara; ~80 dias; aparição "da noite para o dia" é tradição. Gancho: Samurai de Olhos Azuis T2 (Netflix, 19/01/2027, uma fonte só).
+- martelo: Hoxne, 16/11/1992; quase 15 mil moedas (fontes divergem 14,8 a 15,2 mil); 1,75 milhão de libras dividido com o fazendeiro; martelo no Museu Britânico. Parente da mina (ouro). Falta conferir "maior tesouro romano do país" (a Smithsonian diz que sim).
+- Reservas: viking sozinho na ponte (Stamford Bridge, 1066, lenda); tulipa comida como cebola (Holanda; historiadores dizem que é falsa).
