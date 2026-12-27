@@ -30,7 +30,7 @@ for n in sys.argv[1:]:
         # malha: distância suave por vértice (mediana), água/planta/pano em máscara
         gx, gy = 145, 257; h, w = D.shape; d = nd.median_filter(np.asarray(Image.fromarray(D.astype(np.float32)).resize((gx*4, gy*4), Image.NEAREST)), 5)
         if k: a = np.asarray(Image.fromarray(A[..., 0]).resize((gx*4, gy*4), Image.NEAREST)); idx = nd.distance_transform_edt(a < .5, return_distances=False, return_indices=True); d = d[tuple(idx)]
-        solo = n.split('_')[0] in ('salao', 'copia', 'patio', 'gira', 'hoje', 'estou', 'tira', 'racha', 'antigo') and not k      # peça grande no centro: a frente manda na profundidade, senão a estátua dobra entre duas placas
+        solo = n.split('_')[0] in ('salao', 'copia', 'hotel', 'patio', 'gira', 'hoje', 'estou', 'tira', 'racha', 'antigo') and not k      # peça grande no centro: a frente manda na profundidade, senão a estátua dobra entre duas placas
         if solo: d = nd.minimum_filter(d, 13 if n[:5] == 'patio' else 21)
         lim = 140 if n[:4] in ('mar_', 'barc', 'bain') else 11 if n in ('quarto', 'sala') or n.split('_')[0] in ('hoje', 'partes', 'porco', 'sotao', 'chave') else 22; sg = 14 if k else (17 if n[:5] == 'patio' else 11) if solo else 30; pd = sg*3; i = np.pad(1/np.clip(d, .05, lim), pd, mode='reflect', reflect_type='odd'); d = 1/np.maximum(nd.gaussian_filter(i, sg)[pd:-pd, pd:-pd], 1/900);   # 1/profundidade borrada: o chão fica exato e nada entorta
         yy = np.clip(np.round(np.linspace(0, gy*4-1, gy)).astype(int), 0, gy*4-1); xx = np.round(np.linspace(0, gx*4-1, gx)).astype(int); d[yy][:, xx].astype("<f4").tofile(f"{W}/{n}_{k}.bin")
