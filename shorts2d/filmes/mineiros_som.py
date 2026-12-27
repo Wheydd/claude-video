@@ -1,0 +1,27 @@
+# som do filme dos 33 mineiros: voz do Paulo + música própria + efeitos feitos por código
+import viking_som as W; from viking_som import *; import natal_som as S
+import os; S.V=os.path.dirname(os.path.abspath(__file__))+"/audio/metodo/"
+from chernobyl_som import grave,explode,gota,pingos
+S.V=os.path.dirname(os.path.abspath(__file__))+"/audio/metodo/"
+def broca(d,f=46): x=T(d); return fade(norm(filt(R(len(x)),120,2600)*(.55+.45*np.sign(np.sin(6.2832*13*x)))*.7+.6*np.sin(6.2832*f*x+2*np.sin(6.2832*13*x))+.25*np.sin(6.2832*f*4.02*x)),.08,.15)
+def povo(d,v=1.): # torcida: muitas vozes de sopro com tom
+    x=T(d); r=np.random.default_rng(5); o=np.zeros(len(x))
+    for i in range(16):
+        f=r.uniform(190,520)*(1+.05*np.sin(6.2832*r.uniform(2,5)*x+i)+.12*np.minimum(1,x/.5)); o+=np.sin(6.2832*np.cumsum(f)/SR+2.2*np.sin(6.2832*np.cumsum(f)/SR))*(.5+.5*np.sin(6.2832*r.uniform(.6,1.8)*x+i*2))
+    return fade(norm(filt(norm(o)+.7*R(len(x)),420,3000)),.12,.35)
+def palmas(d,v=30): o=np.zeros(int(SR*(d+.1))); r=np.random.default_rng(9); [o.__setitem__(slice(i,i+900),o[i:i+900]+r.uniform(.4,1)*R(900)*np.exp(-np.arange(900)/140)) for i in r.integers(0,int(SR*d),int(d*v))]; return fade(norm(filt(o,700,5200)),.1,.3)
+def guincho(d,sobe=1): x=T(d); k=x/d if sobe else 1-x/d; return fade(norm(np.sin(6.2832*np.cumsum(90+130*k)/SR)+.4*np.sin(6.2832*np.cumsum(270+390*k)/SR)+.35*filt(R(len(x)),300,1800)*(.6+.4*np.sin(6.2832*9*x))),.1,.2)
+C=[t(118,"mergulho",.16),t(171,"tunel",.10,9),t(259,"mergulho",.18),t(264,"tunel",.18,46),t(320,"varre_papel",.13),t(383,"varre_papel",.12),t(428,"mergulho",.14),t(516,"varre_papel",.11),t(588,"varre_papel",.10),t(634,"mergulho",.15),t(671,"tunel",.10,9),t(773,"varre_papel",.13),t(806,"mergulho",.14),t(905,"tunel",.10,9),t(965,"tunel",.18,72),t(1048,"mergulho",.17),t(1080,"varre_papel",.12),t(1150,"mergulho",.12),t(1187,"mergulho",.13),t(1234,"varre_papel",.12),t(1300,"tunel",.17,32),t(1335,"tunel",.18,48),t(1385,"mergulho",.16),t(1424,"varre_papel",.10),t(1517,"mergulho",.14),t(1580,"varre_papel",.12),t(1652,"mergulho",.15)]
+X=[(2,bril(1.4),.13,0),(4,papel(.5),.12,0),(62,impacto_s(.6),.20,0),(82,impacto_s(1.),.32,0),(84,povo(1.1),.09,0),(120,vento_s(1.8),.10,.2),(120,impacto_s(.6),.20,0),(132,impacto_s(.6),.20,0),(124,passos(5,3.4),.10,0),
+ (172,explode(1.7),.44,0),(174,entulho(1.4),.28,.2),(186,entulho(1.1),.20,-.3),(176,passos(8,5.),.13,0),(222,impacto_s(1.),.36,0),(224,sino_s(196,1.6),.09,0),(244,batida(80,.4),.28,0),(224,pingos(1.,2),.05,.4)]
+X+=[(262+i*5,estalo(),.09+i*.005,(-1)**i*.2) for i in range(9)]+[(306,impacto_s(1.),.34,0),(322,passos(11,5.6),.17,0),(346,ding(880,.4),.12,0),(384,grave(44,1.1),.26,0),(386,vento_s(1.1),.13,0),(395,impacto_s(.6),.26,0),(412,zum(),.12,0),
+ (432,pingos(2.6,1.4),.06,.4),(446,metal(.6,620),.07,0),(478,batida(90,.4),.24,0),(485,impacto_s(.8),.30,0),(498,grave(40,.9),.20,0),(520,metal(.4,900),.08,.2),(530,batida(100,.3),.20,0),(544,metal(.4,1040),.08,-.2),(564,batida(100,.3),.22,0),(578,metal(.4,900),.06,.2),(591,batida(80,.4),.24,0),(602,impacto_s(.8),.28,0),
+ (636,broca(1.25),.20,0),(640,entulho(.9),.10,.3),(672,broca(.85),.20,-.3),(698,impacto_s(.8),.34,-.2),(699,grave(48),.20,-.2),(724,broca(.85,52),.20,.3),(749,impacto_s(.8),.36,.2),(750,grave(44),.22,.2),(776,papel(.6),.17,0),(787,batida(90,.4),.26,0)]
+X+=[(808+i*3,estalo(),.07,(-1)**i*.2) for i in range(9)]+[(835,sino_s(262,1.2),.10,0),(842,estalo(),.08,.2),(850,estalo(),.08,-.2),(862,sino_s(247,1.2),.10,0),(810,grilos(1.6),.04,.4),(860,grilos(1.4),.03,-.4),(882,grave(46,1.),.22,0),
+ (908,vento_s(.6),.04,0),(912,broca(1.4),.12,0),(925,explode(1.1),.30,0),(926,entulho(1.),.22,.2),(932,impacto_s(1.),.32,0),(938,povo(.9),.11,0),(968,guincho(2.6),.10,0),(1005,arpejo((62,65,69,74),.08),.11,0),(1040,vento_s(.5),.10,0),
+ (1050,papel(.6),.20,0),(1052,arpejo((62,66,69,74,78,81),.05),.17,0),(1053,impacto_s(.7),.24,0),(1086,impacto_s(.6),.18,0),(1110,impacto_s(.6),.20,0),(1130,impacto_s(1.),.34,0),(1131,bril(1.3),.13,0),(1152,povo(1.5),.17,0),(1152,palmas(1.3),.10,.2),(1156,impacto_s(.9),.28,0),(1158,arpejo((74,78,81,86,90),.05),.13,0),
+ (1190,pingos(1.4,1.6),.07,.4),(1190,grave(46,1.),.18,0),(1207,batida(80,.4),.18,0),(1236,vento_s(1.4),.07,-.3),(1238,guincho(.9,0),.06,0),(1268,ranger(.5),.13,-.2),(1282,metal(.7,480),.17,0),(1284,impacto_s(.5),.16,0),(1301,guincho(1.1,0),.11,0),(1337,guincho(1.6,1),.13,0),(1349,impacto_s(.7),.24,0),(1370,arpejo((62,66,69,74,78,81,86,90),.05),.15,0),
+ (1386,bril(1.5),.13,0),(1386,ranger(.4),.10,-.3),(1390,povo(1.1),.13,0),(1392,palmas(1.1),.09,.2),(1430,impacto_s(.9),.28,0),(1432,passaros(1.4),.04,.4),(1486,arpejo((62,69,74,78,81,86),.07),.16,0),(1488,bril(1.6),.11,0),(1520,povo(1.9),.13,0),(1527,batida(90,.3),.18,0),(1551,impacto_s(.9),.28,0),(1553,palmas(1.),.10,-.2),
+ (1582,impacto_s(.9),.32,0),(1590,batida(80,.4),.22,0),(1618,povo(1.7),.17,0),(1630,impacto_s(1.),.34,0),(1632,arpejo((62,66,69,74,78,81,86,90),.045),.16,0),(1634,palmas(1.2),.10,.2),(1662,bril(1.6),.11,0),(1690,papel(.4),.10,0),(1660,povo(1.4),.05,0)]
+def mus(M,n): return W.fim(M,n,53.2)
+if __name__=="__main__": monta("mineiros",1722,C,X,mus,[[0,2,3.9,5.6,5.9,7.3,8.6,10.6,12.7,14.2,16.5,17.2,21,22.4,25.6,26.9,30.2,32,34.9,35.2,38.2,38.5,39.5,41,43.3,46.1,47,49.3,50.5,52.6,54,55.2,57.4],[4,3,1,4,5,1,1,0,-3,-2,-4,-1,0,1,-1,-3,-2,2,3,4,1,5,-2,0,1,4,0,2,5,2,4,3,3]],gm=-10,quadros=[0,118,171,259,320,428,516,634,806,905,965,1048,1150,1187,1300,1385,1517,1580,1652,1722])

@@ -1,5 +1,5 @@
 # corte.sh filme fim "inicios das cenas": quem sai da borda em cada cena, em metros (esquerda negativa), do começo ao fim da cena
-F=$1; D=$(mktemp -d); A=$(cd "$(dirname "$0")" && pwd); cd ~/canal/web3; for k in 0 1 2 3; do timeout 100 node $A/corte.mjs metodo/$F $2 ${4:-6} $k/4 > $D/$k 2>&1 & done; wait
+cp /home/user/claude-video/shorts2d/filmes/metodo/*.js ~/canal/web3/web/metodo/; F=$1; D=$(mktemp -d); A=$(cd "$(dirname "$0")" && pwd); cd ~/canal/web3; for k in 0 1 2 3; do timeout 100 node $A/corte.mjs metodo/$F $2 ${4:-6} $k/4 > $D/$k 2>&1 & done; wait
 sort -n $D/* | python3 -c "
 import sys; I=[int(x) for x in '$3'.split(',')]; R={}
 for l in sys.stdin:
