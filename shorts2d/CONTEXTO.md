@@ -324,3 +324,15 @@ Pedido: "vamos voltar aquele estilo de histórias reais que tem a maior probabil
 - Técnicas novas: `gl4` água com `molh` espelha a cena de verdade; `molhado()` corta as pernas na linha da água e treme o reflexo; `J.terra` = corte da terra em camadas com caverna e poço, a câmera desce/sobe por ele; cápsula em duas metades (fundo, pessoa, frente com grade) para a pessoa ficar DENTRO; `turma()` monta os 33, cada um com cores, barba e corpo próprios; dia e noite por `mixL`.
 - Ferramentas: `corte.sh` agora copia os arquivos antes de medir (antes media a versão velha). `fecha.sh` só depois de acabar outro render 2K, senão passa de 10 minutos.
 - ENTREGUES em 27/12/2026: `~/canal/pronto/{chernobyl,mineiros}.mp4` com capas (2K; -14 LUFS), aguardando a opinião do dono.
+- Chernobyl e mineiros APROVADOS pelo dono em 27/12/2026 ("Aprovados.").
+
+## Análise da referência "This Tree Hates You" (canal de referência; gravação de tela em 2 partes, sem áudio, 27/12/2026)
+Pedido do dono: entender como é feito e "veja oque podemos fazer para que os nossos vídeos possam chegar nesse nivel" (gostou da câmera que mostra a ilha toda). Conclusões, vistas nos quadros:
+- Parece 2,5D: desenhos 2D recortados, em camadas, num espaço com câmera. A árvore mostra SEMPRE a mesma face, nunca gira; chão e mar são planos deitados (o horizonte sobe quando a câmera sobe).
+- Câmera da ilha: ~1,2 s, um só movimento para trás e para cima, do personagem caído até a árvore inteira, praia, mar claro e fundo, moita desfocada entrando na frente. É também o laço para o começo.
+- Desenho: folha por folha com contorno fino e dois ou três verdes; tronco com sombra lisa; areia pintada com grãos, folhas e frutas; céu pintado. Personagem com contorno grosso e filete de luz creme de um lado; muda de cor com a luz (azul à noite, laranja no fogo).
+- Primeiro plano sempre: moita, capim, galho; desfoque só no que está muito perto.
+- UMA locação e UM personagem no vídeo todo, em horas diferentes. ~19 planos em ~53 s (perto de 2,8 s cada; os nossos têm 27 a 29 planos, ~1,9 s). Trocas por fusão curta (~0,2 s).
+- Variedade vem de "visões": raio X, câmera térmica, dentro da pele, olhos do personagem, folha em corte.
+- Legenda de 1 ou 2 palavras no centro, sem títulos gigantes.
+- Plano proposto (aguarda o dono): prova curta com cenário pintado em camadas e a câmera de afastamento; nada copiado, sem gasto.
