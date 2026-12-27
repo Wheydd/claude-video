@@ -22,6 +22,7 @@ def mat(nome, cores=((0, (.5, .5, .5)), (1, (.6, .6, .6))), esc=4, det=8, bump=.
     if nome in M: return M[nome]
     m = bpy.data.materials.new(nome); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; b = N["Principled BSDF"]
     if emis: b.inputs["Emission Color"].default_value = (*emis, 1); b.inputs["Emission Strength"].default_value = forca
+    if emis and nome == "ourob": m.cycles.emission_sampling = "NONE"      # malha grande acesa rouba a amostragem do sol (cena saía preta)
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = estica; L.new(tc.outputs[coord], mp.inputs[0])
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = esc; nz.inputs["Detail"].default_value = det; nz.inputs["Roughness"].default_value = .62; L.new(mp.outputs[0], nz.inputs["Vector"]); fac = nz.outputs[0]
     if onda:
