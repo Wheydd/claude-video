@@ -25,4 +25,4 @@ def onde():
 capins(420, onde)
 ceu(elev=.80, rot=-.75, forca=.80, nuv=.42, topo=(.045, .20, .62), base=(.55, .74, .92), sol=(1, .88, .66), fsol=6.2, tam=.012, escn=1.9)
 if "ouro" in sys.argv: arco("patioo", 26, -.56, .56, .075, 6.2, 1.75, fstop=3.2)
-else: arco("patio", 26, -.56, .56, .075, 6.2, 1.75, fstop=3.2)
+else: arco("patio", 51, -.56, .56, .075, 6.2, 1.75, fstop=3.2)

@@ -74,4 +74,4 @@ elif modo == "dentro": uma("dentro", az=PI, el=.02, r=2.0, x=0, y=1.42, z=2.6)  
 else:       # gira: ouro limpo, lascas no chão, meia volta
     estatua(Y0, rot=caido); r = np.random.default_rng(9)
     for i, (o, c, n, m) in enumerate(gesso(Y0, rot=caido, n=120)): a = math.atan2(c[0], c[2])+r.uniform(-.5, .5); d = r.uniform(1.75, 2.6); ax = np.cross(n, [0, 1, 0]); sn = np.linalg.norm(ax); pose(o, rot([0, 1, 0], r.uniform(0, 6))@(rot(ax, math.atan2(sn, n[1])) if sn > 1e-4 else np.eye(3)), [math.sin(a)*d*1.15, .07, math.cos(a)*d])
-    luz([0, 2.4, 4.0], (1, .78, .36), 150, tam=(2, 2), alvo=[0, 1.4, 0]); arco("gira", 30, -.75, .75, .045, 5.7, 1.7)
+    luz([0, 2.4, 4.0], (1, .78, .36), 150, tam=(2, 2), alvo=[0, 1.4, 0]); arco("gira", 59, -.75, .75, .045, 5.7, 1.7)

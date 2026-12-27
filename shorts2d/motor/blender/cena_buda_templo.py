@@ -22,7 +22,7 @@ ceu(elev=.6, rot=0, forca=.10, fsol=0)
 for a in np.linspace(0, 2*PI, 5)[:-1]+.5: luz([math.sin(a)*4.4, 7.6, math.cos(a)*4.4], (1, .80, .52), 330, tam=(1.6, 1.6), alvo=[0, 1.6, 0])
 luz([-2.5, 5, 6], (1, .88, .68), 330, tam=(3, 3), alvo=[0, 2.0, 0]); luz([4, 2.5, -4.5], (1, .45, .18), 200, tam=(2, 2), alvo=[0, 2, 0]); luz([-4, 2.5, -4], (.35, .55, 1), 160, tam=(2, 2), alvo=[0, 2, 0])
 for a in range(4): luz([math.sin(a*1.57)*5, 5.6, math.cos(a*1.57)*5], (1, .70, .36), 420, tam=(2, 2), alvo=[0, 11, 0])
-if modo == "hoje": estatua(.96); arco("hoje", 24, -.60, .60, .04, 5.6, 2.15)
+if modo == "hoje": estatua(.96); arco("hoje", 47, -.60, .60, .04, 5.6, 2.15)
 else:       # 47,4 a 49,9: desmonta em 9 peças (corta por planos) e volta
     r = BU.tudo(); PC = []
     def corta(V, F, planos):   # separa os triângulos por função do centro
