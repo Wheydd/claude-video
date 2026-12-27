@@ -266,5 +266,5 @@ Gasto real 2.809 créditos ElevenLabs (vozes 1.459 + músicas 1.350); saldo conf
 - Pedido do dono: "ajudar também na velocidade de renderização dos videos,atualmente esta demorando muito". Causa: remo = ~12 placas paradas; Buda = 563 placas (~65 s cada, 2 por vez, ~5 h) por causa das voltas de câmera.
 - `b3.py` agora usa denoise FAST/BALANCED por padrão (25 s -> 20 s por placa sozinha, sem diferença visível; `PRE`/`QUA` mudam).
 - Com a profundidade "solo", arcos a ~.045 rad por placa bastam (salão com 24). NÃO dobrar ângulo antes de olhar a prova. Voltas só em 3 ou 4 cenários por filme, o resto placa parada com zoom e `cx`/`cy`.
-- Fazer a prova com placas de baixa resolução e só depois renderizar as finais: refazer placa boa foi metade do tempo perdido.
+- Fazer a prova com placas de baixa resolução e só depois renderizar as finais, para não refazer placa boa.
 - "Open Higgsfield" no GitHub (Anil-matcha, synvia-corp) é painel grátis: os modelos da nuvem cobram por chave de API; os locais (Wan 2.2, HunyuanVideo, LTX) exigem placa de vídeo, que esta máquina não tem.
