@@ -1,6 +1,7 @@
 # legenda do filme da estátua de ouro, nos tempos da voz do Paulo
 N = 1743
-CY = 1400
+# legenda abaixo dos rostos: linha única acima da marca (1530), linha dupla terminando nela; no templo a primeira linha fica em 1530
+def CY(t, n): return 1590 if 17.44 <= t < 19.46 else 1530+(n-1)*53 if 1422/30 <= t < 1572/30 else 1450 if n == 1 else 1477
 SEG = [
  (0.0, 1.55, 'Essa estátua *FEIA*'), (1.55, 3.72, 'passou *VINTE ANOS* / debaixo de um telhado…'), (3.80, 5.35, 'e valia uma *FORTUNA!*'),
  (5.59, 6.4, '*TAILÂNDIA.*'), (6.58, 8.45, 'Um buda enorme, / de *GESSO…*'), (8.54, 9.25, '*PESADÃO…*'), (9.40, 10.55, 'e *NINGUÉM* / dava bola.'),

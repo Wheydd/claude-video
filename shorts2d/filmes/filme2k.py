@@ -58,7 +58,7 @@ def comp(i):
         if sc < 1: lay = lay.resize((int(lay.width*sc), int(lay.height*sc)), Image.LANCZOS)
         out = 1 if any(abs(z-s2) < .1 for s2, _, _ in CAP) or z >= N/30-.01 else min(1, (z-T)*30/3)
         if out < 1: lay.putalpha(lay.getchannel("A").point(lambda v: int(v*out)))
-        cx = (lay.width-W)//2; lay = lay.crop((cx, 0, cx+W, lay.height)); a.alpha_composite(lay, (0, px(M.CY)-lay.height//2))
+        cx = (lay.width-W)//2; lay = lay.crop((cx, 0, cx+W, lay.height)); a.alpha_composite(lay, (0, px(M.CY(T, len(L)) if callable(M.CY) else M.CY)-lay.height//2))
     return a.convert("RGB")
 P = 4
 def part(k):
