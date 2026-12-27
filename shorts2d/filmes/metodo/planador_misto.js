@@ -1,6 +1,6 @@
 // planador_misto.js GERADO por motor/aux/base_misto.py (não editar à mão). Original: planador.js
 // planador.js: "O avião ficou sem combustível no ar" (Canadá, 1983; história real, sem nomes nem marcas). 1680 quadros presos à voz.
-import * as C from "../natal/cine.js"; import * as K from "../natal/kit.js"; import * as O from "../oriente/ori.js"; import * as G2 from "../guerra/kit.js"; import * as T from "./kit.js"; import * as Q from "./minak.js"; import * as D from "./gl4.js"; import * as B from "./base3_misto.js"; import { R, V, banho, atorV } from "./misto_kit.js"; import * as J from "./planador3_misto.js";
+import * as C from "../natal/cine.js"; import * as K from "../natal/kit.js"; import * as O from "../oriente/ori.js"; import * as G2 from "../guerra/kit.js"; import * as T from "./kit.js"; import * as Q from "./minak.js"; import * as D from "./gl4.js"; import * as B from "./base3_misto.js"; import { R, V, banho, atorV, foto } from "./misto_kit.js"; import * as J from "./planador3_misto.js";
 const { TAU, BK, ss, cl, lerp, mix, hs, line, dot, shape, glow, box, oval, actor: actor0, lit } = C, { ex } = K, { gente, anda } = V, { brilho } = T, { alcanca } = G2, { mul, mv, rx, ry, rz, esc } = D, { kc, sen, mola, CEUS, cena, sala, luzes, nuvens, M4 } = B, cam = O.cam, N = 1680, PI = Math.PI;
 const actor = atorV(actor0);
 // ---------- gente ----------

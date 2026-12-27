@@ -1,6 +1,6 @@
 // coroa_misto.js GERADO por motor/aux/base_misto.py (não editar à mão). Original: coroa.js
 // coroa.js: "Ele roubou a coroa do rei… e ganhou um PRÊMIO" (Londres, 1671; história real, sem nomes). 1728 quadros presos à voz.
-import * as C from "../natal/cine.js"; import * as K from "../natal/kit.js"; import * as O from "../oriente/ori.js"; import * as G2 from "../guerra/kit.js"; import * as T from "./kit.js"; import * as Q from "./minak.js"; import * as D from "./gl4.js"; import * as B from "./base3_misto.js"; import { R, V, banho, atorV } from "./misto_kit.js"; import * as J from "./coroa3.js";
+import * as C from "../natal/cine.js"; import * as K from "../natal/kit.js"; import * as O from "../oriente/ori.js"; import * as G2 from "../guerra/kit.js"; import * as T from "./kit.js"; import * as Q from "./minak.js"; import * as D from "./gl4.js"; import * as B from "./base3_misto.js"; import { R, V, banho, atorV, foto } from "./misto_kit.js"; import * as J from "./coroa3.js";
 const { TAU, BK, ss, cl, lerp, mix, hs, line, dot, shape, glow, box, oval } = C, { ex } = K, { gente } = V, { brilho } = T, { mul, mv, rx, ry, rz, esc } = D, { kc, sen, mola, CEUS, cena, sala, luzes, M4 } = B, cam = O.cam, N = 1728, PI = Math.PI, DIA = CEUS.dia, TAR = CEUS.tarde, NOI = CEUS.noite, LG = { n0: 80, n1: 320, serras: 14, nAlt: 24 };
 const txt = (g, s, x, y, t, cor, o = {}) => { if (t > 26) C.text(g, s, x, y, t, cor, { ...o, stroke: Math.min(o.stroke ?? 99, t * .24) }); };
 // ---------- gente ----------
