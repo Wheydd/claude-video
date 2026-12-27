@@ -302,3 +302,5 @@ Palavras dele: "depois vamos fazer uma pequena mudança,ao invés de o cenário 
 - `viking_som.fim(M, n)`: emenda o meio da música no fim, porque a música da ElevenLabs some depois de uns 51 s.
 - `corte.sh` agora serve para qualquer filme (medição dentro de `natal/vida.js`).
 - MEMÓRIA: com o render 2K rodando (4 processos), no máximo UMA prova de 4 processos por vez; duas juntas derrubaram um pedaço do render. Se um pedaço morrer: `PORT_OFF=90 RESUME=1 node render.mjs metodo/NOME f_NOME/frames 0-(N-1) 1440 K/4` na pasta `~/canal/web3`, apagando antes os dois últimos quadros dele.
+- ENTREGUES em 27/12/2026, aguardando a avaliação do dono: viking (55,0 s, -14,3 LUFS) e castelo (56,7 s, -13,9 LUFS). Em close de susto a legenda desce 150 px (`CY(t, n)` no `_leg.py`) para não cobrir a boca.
+- Ciclo dia/noite: mistura contínua (`mk` e `sep` na luz, `campo.js`), nunca menos de uns 26 quadros por dia, senão pisca.
