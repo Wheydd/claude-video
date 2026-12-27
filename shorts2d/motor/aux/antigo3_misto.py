@@ -13,6 +13,7 @@ for n,ks in [('tunel3',['tunel3_kit','tunel3_a','tunel3_b']),('senna3',['senna3_
             s=sub1(s,'"#8a6a94", "#55446e", 9)','"#8b8790", "#57545f", 9)').replace('chao: "#8a5a7c"','chao: "#6f8f58"').replace('import { T3 }','import { T3, arv }')
             i=s.index('dot(g, p[0], p[1] - k * 1.5, k * .72 + 5'); a=s.rindex('line(g, [[p[0], p[1]], [p[0], p[1] - k * 1.0]], 20)',0,i); b=s.index('});',i); s=s[:a]+'arv(g, F, p[0], p[1], k * 3, i); '+s[b:]
         if k=='tunel3_kit': s=sub1(s,'chao: "#574577", nuvem: "#f29a92"','chao: "#6f8a58"')
+        if k==n: s=sub1(s,'reset(); vin(g); }','reset(); vin(g); marca(g); }'); s='import { marca } from "./kit.js"; '+s
         d=n+'_misto' if k==n else k.replace(n,n+'_m')
         open(f+'metodo/'+d+'.js','w').write(f'// GERADO por motor/aux/antigo3_misto.py (não editar à mão). Original: {k}.js\n'+s)
 for k in ['tunel_kit','senna_kit']:
