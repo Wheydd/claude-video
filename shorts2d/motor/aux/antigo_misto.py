@@ -29,4 +29,4 @@ def natal(n, linhas, extra=()):
     t=open(f+'metodo/_tmp_misto.js').read().replace('_tmp',n).replace('banho }','banho, cena, ceuP, pisoP, arvM, pinhR }',1); t=re.sub(r'import \{ cena \} from "[^"]*kit3d.js";','',t); open(f+'metodo/'+n+'_misto.js','w').write(t); os.remove(f+'metodo/_tmp_misto.js'); os.remove(f+'natal/_tmp.js')
 natal('noel',[42,65,69,93],[('K.pinheiro(g, p[0], p[1], p[3] * (3.4 + hs(i) * 2) / 600, F, { enfeite: 0, est: 0 })','pinhR(g, p[0], p[1], p[3] * (3.4 + hs(i) * 2) / 600, F, i)')])
 natal('selva',[15,53,70],[('tronco(g, h || 11, l, s)','arvM(g, F, h || 11, l, s)')])
-natal('espaco',[35])
+natal('espaco',[35]); e=f+'metodo/espaco_misto.js'; t=open(e).read().replace('K.globo(','globoR(').replace('K.lua(','luaR(').replace('\nimport ','\nimport { globoR, luaR } from "./terra_misto.js"; import ',1); open(e,'w').write(t)
