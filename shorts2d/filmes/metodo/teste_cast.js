@@ -1,0 +1,11 @@
+import * as C from "../natal/cine.js"; import * as T from "./kit.js"; import * as D from "./gl4.js"; import * as O from "../oriente/ori.js"; import * as Q from "./campo.js"; import * as J from "./castelo3.js";
+await Q.carrega(["pedraj", "telhaj", "pinho", "cedro"]); const { mv, mul, ry } = D, L = Q.DIA;
+const cena = (c, fn, LL = L, o = {}) => (g, f, F) => { const M = O.cam({ cy: 960, ...c }, F, 0), P = []; Q.ceu(g, M, F, LL); J.montes(g, M); fn(P, M, F); Q.luzes(g, M, F, P, LL, { n0: 160, n1: 900, ...o }); M.flush(g); };
+const W = [
+ cena({ az: 0, el: .02, r: 10, y: 30, z: 95 }, (P, M) => { J.planicie(P); J.morro(P); J.floresta(P, M); }, L, { foco: [0, 25, 10], raio: 60 }),
+ cena({ az: .08, el: -.02, r: 10, y: 32, z: 85 }, (P, M) => { J.planicie(P); J.morro(P); J.castelo(P, mv(0, 23.8, 0)); J.muros(P, mv(0, 24, 0), { a: 46, p: 36 }); }, Q.AURORA, { foco: [0, 34, 10], raio: 46 }),
+ cena({ az: .5, el: .12, r: 10, y: 14, z: 60 }, (P, M, F) => { J.planicie(P); J.castelo(P, mv(0, 3, -10), { cor: "negro", n: 4 }); J.muros(P, mv(0, 0, -10), { cor: "negro" }); for (let i = 0; i < 6; i++) { J.barraca(P, i * 6 - 12, 32 + (i % 2) * 4, 0, i % 2 ? J.VERM : ["#0c3a5a", "#2080c8", "#80d0ff"]); J.bandeira(P, F, i * 5 - 14, 37 + (i % 3), { cs: i % 2 ? "#c8202c" : "#e8a020" }); } }, L, { foco: [0, 4, 20], raio: 40 }),
+ cena({ az: .3, el: .10, r: 10, y: 34, z: 45 }, (P, M) => { J.morro(P); J.castelo(P, mv(0, 23.8, 0), { n: 2.5 }); J.andaime(P, mv(0, 24, 0)); J.toras(P, 6, 20); for (let i = 0; i < 3; i++) J.pedrona(P, mv(-8 + i * 2, 24, 20), i); J.floresta(P, M, 0, 0, { cai: (i, x, z) => z > 20 ? 1 : 0, tela: 0 }); }, L, { foco: [0, 30, 10], raio: 34 }),
+ cena({ az: .15, el: .06, r: 4.4, y: 1.55, z: .6 }, (P, M) => { J.planicie(P, -30); J.morro(P, 0, -170); J.floresta(P, M, 0, -170); J.sala(P, { abre: 1 }); J.biombo(P, mul(mv(-2.6, 0, 1.2), ry(.9))); J.almofada(P, .6, 1.6); }, L, { foco: [0, 1, 0], raio: 7, n0: 200 }),
+ cena({ az: Math.PI - .25, el: -.02, r: 4.6, y: 1.6, z: -.2 }, (P, M) => { J.planicie(P, -30); J.sala(P, { abre: .8 }); J.biombo(P, mul(mv(0, 0, 3.4), ry(Math.PI))); }, L, { foco: [0, 1, 0], raio: 7, sol: [.4, .7, -.6] })];
+T.hub(W.length * 10, W.map((f, i) => [i * 10, i * 10 + 10, f]), [], { bloom: .2 });
