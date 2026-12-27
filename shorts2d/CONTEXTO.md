@@ -293,3 +293,12 @@ Palavras dele: "depois vamos fazer uma pequena mudança,ao invés de o cenário 
 - castelo: Ishigakiyama, 1590, cerco de Odawara; ~80 dias; aparição "da noite para o dia" é tradição. Gancho: Samurai de Olhos Azuis T2 (Netflix, 19/01/2027, uma fonte só).
 - martelo: Hoxne, 16/11/1992; quase 15 mil moedas (fontes divergem 14,8 a 15,2 mil); 1,75 milhão de libras dividido com o fazendeiro; martelo no Museu Britânico. Parente da mina (ouro). Falta conferir "maior tesouro romano do país" (a Smithsonian diz que sim).
 - Reservas: viking sozinho na ponte (Stamford Bridge, 1066, lenda); tulipa comida como cebola (Holanda; historiadores dizem que é falsa).
+
+## Viking e Castelo (chat 6, 27/12/2026): ESCOLHIDOS ("Pode fazer os dois primeiros roteiros."), voz e música AUTORIZADAS (teto 2.422)
+- Gasto real: cerca de 1.866 créditos (vozes 518,5 + 523; músicas 412,5 + 412,5). A autorização valia só para estes dois; nada mais pago sem perguntar.
+- Prévia do samurai APROVADA ("Perfeito!"): natureza realista + personagem e objeto desenhados é o ESTILO OFICIAL.
+- Viking: `filmes/metodo/{viking,viking3,elenco_viking}.js`, `viking_leg.py`, `viking_som.py`, N 1650. Castelo: `filmes/metodo/{castelo,castelo3,elenco_castelo}.js`, `castelo_leg.py`, `castelo_som.py`, N 1700. Capa é o quadro N dos dois.
+- Laço perfeito: a última cena usa `F = F0 - N`. `castelo3.move(P, m, fn)` desloca tudo que `fn` empilha (vista da janela com o morro mais baixo). Objeto que cobre personagem vai em `frente` (segunda passada).
+- `viking_som.fim(M, n)`: emenda o meio da música no fim, porque a música da ElevenLabs some depois de uns 51 s.
+- `corte.sh` agora serve para qualquer filme (medição dentro de `natal/vida.js`).
+- MEMÓRIA: com o render 2K rodando (4 processos), no máximo UMA prova de 4 processos por vez; duas juntas derrubaram um pedaço do render. Se um pedaço morrer: `PORT_OFF=90 RESUME=1 node render.mjs metodo/NOME f_NOME/frames 0-(N-1) 1440 K/4` na pasta `~/canal/web3`, apagando antes os dois últimos quadros dele.
