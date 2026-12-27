@@ -11,4 +11,5 @@ s=s[:i]+'const cena = (g, M, F, c, P, o = {}) => cenaN(g, M, F, P, { hora: c ===
 r('PA.fileiras(P, -40, 40, -20, -44, { cs: ["#2a5a2a", "#7ac04a", "#f0f08a"] });',''); r('PA.flores(P, -6, 6, -5, -1.2, 160, { seed: 21 });','')
 r('// ================= 1a/1b','MR.forEach((m, i) => { MR[i] = veste(m, "cetim", ["#8c98bc", "#dfe6f6", "#ffffff", "#ffffff"]); }); Object.assign(CAP, veste({ ...CAP }, "veludo", ["#101c40", "#24386c", "#4a68ac", "#a8c4ff"], { ouro: 1 }));\n// ================= 1a/1b')
 r('const Z = "zoom"','for (const c of CENAS) c[2] = banho(c[2], .3);\nconst Z = "zoom"')
+r('[12, -15, 1.2, 1]], { y: 0 })','[12, -15, 1.2, 1]], { y: 0, mata: 1 })')
 open(b+'navio_misto.js','w').write(s)
