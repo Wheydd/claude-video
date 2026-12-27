@@ -1,6 +1,7 @@
 # legenda do filme da máquina de dinheiro, nos tempos da voz do Paulo
 N = 1632
-CY = 1400
+# legenda abaixo dos rostos
+def CY(t, n): return 1450 if n == 1 else 1477
 SEG = [
  (0.0, 2.55, 'Ele vendia uma máquina / que *FABRICAVA* dinheiro!'), (2.76, 3.85, 'Estados *UNIDOS,*'), (3.91, 5.4, 'quase *CEM ANOS* atrás.'), (5.53, 6.78, 'Você colocava / uma *NOTA…*'), (6.84, 7.85, 'girava o *BOTÃO…*'), (7.92, 9.2, 'e saíam *DUAS!*'),
  (9.32, 10.08, 'Funcionava?'), (10.15, 10.86, '*CLARO!*'), (10.92, 13.15, 'Ele escondia *NOTAS* / *DE* *VERDADE* lá dentro!'), (13.25, 14.55, 'Só tinha / um *DETALHE:*'), (14.73, 16.9, 'cada cópia demorava / *SEIS* horas.'), (17.03, 17.98, 'Tempo de sobra…'), (17.98, 18.9, 'pra ele *FUGIR!*'),
