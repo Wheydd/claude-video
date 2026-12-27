@@ -1,6 +1,6 @@
 # legenda do filme do castelo de uma noite, nos tempos da voz do Paulo
 N = 1700
-def CY(t, n): return 1440 if n == 1 else 1467
+def CY(t, n): return (1440 if n == 1 else 1467) + (150 if 41.5 <= t < 43.79 else 0)  # close do susto: boca livre
 SEG = [
  (0.0, 2.3, 'Ontem, esse morro / estava *VAZIO.*'), (2.44, 4.15, 'Hoje… tem / um *CASTELO!*'), (4.29, 6.3, 'Japão, / mil quinhentos e *NOVENTA.*'), (6.47, 9.2, 'Um general *CERCA* / a fortaleza mais *FORTE* do país.'),
  (9.39, 11.0, 'Lá de dentro, / o inimigo *RI:*'), (11.15, 12.25, '“Pode esperar / *SENTADO!*'), (12.36, 13.6, 'Aqui *NINGUÉM* / entra!”'), (13.77, 14.6, 'Passa um *DIA.*'), (14.7, 15.55, 'Passa um *MÊS.*'), (15.64, 16.15, 'Passam *DOIS!*'), (16.22, 17.9, 'E *NADA* / acontece…'),
