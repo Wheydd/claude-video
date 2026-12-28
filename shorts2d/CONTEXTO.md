@@ -367,3 +367,12 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - 27/12/2026: ENTREGUES mina, navio, lago, planador, coroa, fogo, cesar, navios, dragoes. Na fila: sabao (corrigido `(f/48) ** 1.25` com f negativo = NaN na passagem de cena), inflaveis, corda, leque, noel, selva, espaco, senna3, tunel3, voo2k, torre2k, mona2k. Capa dos navios no quadro 872 (no 857 uma flecha cobre o rosto).
 - Trocar poucos quadros num MP4 já pronto, sem renderizar tudo: `python3 motor/aux/troca.py FILME_misto TITULO q1,q2` (gera em pasta temporária, confere contagem, erros e PSNR). Usado para tirar o quadro com duas legendas (mina 893/1195, lago 603, planador 66, coroa 285/1422, trem 217/841/1036/1555); o motor de legenda (`filme2k.py`) já não faz mais isso.
 - Terra e Lua reais no espaço: `filmes/metodo/terra_misto.js` (`globoR`, `luaR`: mesmos argumentos de `K.globo` e `K.lua`; shader com mar, relevo, gelo e nuvens, costa contornada). Usado no `espaco_misto`.
+
+## Passagem para o chat 7 (28/12/2026)
+- REMAKES NA MISTURA ENTREGUES (MP4 2K + capa, zero crédito): mina, navio, lago, planador, coroa, fogo, cesar, navios, dragoes, inflaveis, sabao, corda, leque, noel, selva, senna, espaco (Terra e Lua reais), tunel, aviao que sumiu, torre. A MONA LISA (o último) estava renderizando no chat 6 em 28/12/2026 e é entregue LÁ; se ele disser que não recebeu, refazer com `S=pasta bash motor/aux/fila.sh mona2k 1478 mona_novo_estilo 480`. Mais o trem (aprovado antes). Mina, lago, planador, coroa e trem reenviados sem o quadro de legenda dupla. O dono ainda NÃO avaliou os remakes um a um.
+- Não refeitos: viking, castelo, chernobyl, mineiros, samurai (já no estilo), maquina (3D desenhado aprovado), gigante (cancelado); caixa, remo e buda só se ele pedir.
+- Detalhe conhecido: em `navios` uma flecha cruza o rosto por uma fração de segundo (quadro ~857); foi oferecido tirar, sem resposta.
+- REGRA NOVA (27/12/2026): NÃO pedir comentário nem inscrição nos vídeos ("isso se torna chato"). Vale por cima do "Comenta aí!" da regra 7.
+- NADA PAGO autorizado. Último saldo medido no ElevenLabs: 1.352 créditos, renova em 05/01/2027. Higgsfield e outras gerações pagas: não usar.
+- Espera de um filme da fila (medidas, folha de saltos, capa pequena): `S=pasta bash motor/aux/espera.sh NOME LOG [PREFIXO_DO_TITULO]`.
+- PRÓXIMO PASSO: quando ele pedir vídeo novo, mandar temas para ELE escolher (já pesquisados acima: pepita de 1869, diamante Cullinan, capitão de Köpenick, guerra dos emus, martelo de Hoxne). Oferecer título, descrição e hashtags dos remakes.
