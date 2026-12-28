@@ -376,3 +376,4 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - NADA PAGO autorizado. Último saldo medido no ElevenLabs: 1.352 créditos, renova em 05/01/2027. Higgsfield e outras gerações pagas: não usar.
 - Espera de um filme da fila (medidas, folha de saltos, capa pequena): `S=pasta bash motor/aux/espera.sh NOME LOG [PREFIXO_DO_TITULO]`.
 - PRÓXIMO PASSO: quando ele pedir vídeo novo, mandar temas para ELE escolher (já pesquisados acima: pepita de 1869, diamante Cullinan, capitão de Köpenick, guerra dos emus, martelo de Hoxne). Oferecer título, descrição e hashtags dos remakes.
+- Chat 7 aberto em 28/12/2026. `instalar.sh` corrigido (parava na pasta `motor/web/tex`; agora copia com `cp -r`) e testado em máquina nova.
