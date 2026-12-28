@@ -405,3 +405,10 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - Legenda de duas linhas: `CY` 1396, para não passar por cima da marca @TheCxnha.
 - Remontar só a legenda ou o som: `python3 filmes/filme2k.py NOME saida.mp4`, sem refazer os quadros.
 - `titulo` (em `ouro3.js`) agora limita a largura a 1036: o letreiro não passa da borda nem no "pulo" da entrada. Depois de mudar pouca coisa, dá para refazer só os quadros diferentes: `node render.mjs metodo/NOME f_NOME/frames 118-122,904-905 1440 k/4` em `~/canal/web3` (o `r2k.sh` apaga tudo e recomeça).
+- ENTREGUES em 28/12/2026: `pepita.mp4` (corrigida) e `diamante.mp4` + capas. AGUARDAM avaliação do dono.
+
+### CENÁRIO DESENHADO 2.5D (28/12/2026): amostra feita, AGUARDA o ok do dono
+- Palavras do dono: "Acha que é possivel realizar os cenários em 2.5D ou numa perspectiva 3D. Desenhado,lindo,bem feito,da maneira que te mandei,onde os cenariso são desenhados e poucas coisas em 3D. São feitos iguais aos personagens sao sempre redesenhados dando a perspectiva de movimento. Faça com cores vivas que chamem a atenção do publico". Vale por cima do "realismo na natureza" do RUMO OFICIAL.
+- Kit: `filmes/metodo/desenho.js` (tábuas, caixas, barraca, morro, serra, nuvem, árvore, capim, potes, barril, saco, monte, lanterna, céu, `banho`). Peças retas = polígonos no mundo; natureza = desenhos em camadas. Só o objeto principal é 3D (gl4).
+- Amostra: `filmes/metodo/pintado.js` (376 quadros, começo da pepita + "é ouro!"), `pintado_leg.py`, som cortado do filme da pepita. Zero crédito. 2K em cerca de 40 s (antes, o filme levava cerca de 1,5 s por quadro em cada processo).
+- Se aprovar: oferecer refazer pepita e diamante inteiros assim, sem crédito.
