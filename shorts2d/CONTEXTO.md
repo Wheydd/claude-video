@@ -438,3 +438,4 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - `previa.sh NOME a b audio.wav saida.mp4`: trecho rápido com som. `palco.js`: `ceu()` ganhou `nb`, `nh`, `claro` (altura das nuvens e brilho).
 - Som: `mina_som.py` (criar antes `~/canal/web3/f_mina`), depois +1,2 dB com limitador: −14 LUFS.
 - Ao montar, usar só 1.620 quadros (0 a 1619), para a capa não aparecer no fim e quebrar o laço.
+- ENTREGUE em 28/12/2026 (`mina_novo_estilo.mp4`, 54 s, 2K, com capa). AGUARDA avaliação do dono. Nunca rodar duas montagens gravando no mesmo arquivo (saiu corrompido uma vez); sempre conferir com `ffmpeg -xerror`.
