@@ -396,3 +396,11 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - CORPO REALISTA RECUSADO (28/12/2026), palavras do dono: "Não, perdeu totalmente a essência do canal. Deixe eles mais parecidos com essa referência" (3 prints: cassino, ferreiro de vela, rei com lança). REGRA: braço e perna NUNCA com volume, manga ou coxa. A descrição de "CORPO NOVO" acima não vale mais.
 - TRAÇO DO CANAL, em `corpo.js` (refeito): cabeça branca redonda e grande (cerca de 1/4 da altura), corpo em cápsula mais larga embaixo com a roupa desenhada em cima, braço e perna de linha fina na cor do contorno (marrom escuro #35211f, curva macia, sem cotovelo marcado), mão de bolinha pequena escura, pé em L, rosto simples (olho oval escuro com pálpebra reta, sobrancelha curta, boca pequena; olho de arco quando ri), filete de luz creme. Barba só no queixo (subindo no rosto parece máscara de bandido). Personagens e roupas são nossos; da referência vem só o traço. Objeto na mão não passa na frente do rosto.
 - Teste refeito (`teste_corpo.js`, mesmas 5 cenas) ENVIADO; AGUARDA o ok do dono para montar pepita e diamante.
+
+### Pepita e diamante MONTADOS (28/12/2026)
+- O dono aprovou o traço novo e mandou montar: "Pode montar os dois filmes". Zero crédito gasto na montagem.
+- Pepita (`pepita`, 1.972 quadros) e diamante (`diamante`, 2.124 quadros). Cenas em `filmes/metodo/{pepita,diamante}.js`, lugares em `ouro3.js` e `diamante3.js`, elenco em `elenco_{pepita,diamante}.js`; legenda `{nome}_leg.py`; som `{nome}_som.py`.
+- Trilhas REAPROVEITADAS (já pagas), emendadas onde a batida combina: pepita usa a do sabão, diamante a da coroa. Música própria (cerca de 412 créditos cada) só com autorização, depois de 05/01/2027.
+- O `_som.py` sai entre -15 e -17 LUFS; antes do `fecha.sh`, subir para -14 LUFS com `volume` + `alimiter=limit=0.82:level=false`.
+- Legenda de duas linhas: `CY` 1396, para não passar por cima da marca @TheCxnha.
+- Remontar só a legenda ou o som: `python3 filmes/filme2k.py NOME saida.mp4`, sem refazer os quadros.

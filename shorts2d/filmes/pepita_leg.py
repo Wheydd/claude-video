@@ -1,6 +1,6 @@
 # legenda do filme da pepita de 1869, nos tempos da voz do Paulo
 N = 1972
-def CY(t, n): return 1440 if n == 1 else 1467
+def CY(t, n): return 1440 if n == 1 else 1396
 SEG = [
  (0.0, 2.42, 'Negaram pra esse homem / um saco de farinha…'), (2.46, 3.5, '*FIADO!*'), (3.68, 4.55, '*AUSTRÁLIA,*'), (4.58, 6.5, 'mil oitocentos / e *SESSENTA E NOVE.*'), (6.64, 7.8, 'Dois *GARIMPEIROS,*'), (7.88, 10.3, '*SETE ANOS* cavando / no mesmo lugar…'), (10.44, 12.0, 'e os bolsos / *VAZIOS.*'),
  (12.14, 13.05, 'Na *VÉSPERA,*'), (13.12, 15.45, 'ainda vem um comerciante / cobrar a *DÍVIDA!*'), (15.6, 16.6, 'De manhã, ele bate / a *PICARETA*'), (16.64, 18.45, 'perto de uma / *ÁRVORE.*'), (18.5, 19.0, '*TÁC!*'), (19.06, 19.9, '*PEDRA?*'), (20.02, 20.92, 'Bate de *NOVO.*'), (20.98, 21.6, '*TÁC!*'),

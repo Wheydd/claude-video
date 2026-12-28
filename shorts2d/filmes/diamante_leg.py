@@ -1,6 +1,6 @@
 # legenda do filme do diamante, nos tempos da voz do Paulo
 N = 2124
-def CY(t, n): return 1440 if n == 1 else 1467
+def CY(t, n): return 1440 if n == 1 else 1396
 SEG = [
  (0.0, 2.14, 'O *MAIOR* diamante / do mundo viajou…'), (2.18, 3.9, 'pelo *CORREIO!*'), (4.1, 5.1, 'África do *SUL,*'), (5.14, 6.65, 'mil novecentos / e *CINCO.*'), (6.8, 7.7, 'O gerente / de uma *MINA*'), (7.74, 9.2, 'vê um *BRILHO* / na parede.'), (9.32, 11.15, 'Só pode ser *VIDRO…* / né?'),
  (11.3, 12.62, 'Ele cava / com um *CANIVETE…*'), (12.66, 13.75, 'e tira um / *DIAMANTE*'), (13.78, 15.25, 'do tamanho / de um *PUNHO!*'), (15.32, 16.8, 'Mais de / *MEIO* quilo!'), (16.96, 18.02, 'Só que agora / ele precisa'), (18.06, 19.5, 'atravessar / o *OCEANO.*'), (19.6, 21.8, 'E todo mundo já / ouviu falar *DELE!*'),
