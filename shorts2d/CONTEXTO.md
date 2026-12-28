@@ -431,3 +431,10 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - Motor novo dos personagens: `filmes/palco/gente.js` (mesma interface de `boneco.js`), elenco em `elenco_pepita.js`, folha de avaliação `ficha_pepita.js`, amostra de 12 s `venda_b.js`.
 - Medidas tiradas da referência: cabeça 208 x 186, corpo em cápsula 134 embaixo e 92 em cima, pernas longas; braço e perna de UM traço escuro só; SEM bota (pé = dobrinha); olho preto sem brilho, pálpebra reta; sobrancelha curta solta; boca = mancha preta; sombra lilás suave e fio de luz fino; óculos grossos cor da tinta.
 - Prévias enviadas: ficha, quadros no cenário, vídeo de 12 s. Próximo passo se aprovado: refazer a pepita inteira nesse motor, com a voz já paga.
+
+## MINA inteira no estilo novo (28/12/2026, chat 7)
+- Dono, depois das prévias dos personagens: "Refaça aquele nosso video da mina dessa maneira,porem continue com aquela parte que a câmera entra dentro da arma,continua tudo do mesmo jeito,so que nesse novo estilo para eu ver como irá ficar". Zero crédito: voz e música já pagas, mesmos tempos de cena.
+- Em `filmes/palco/`: `mina_p.js` (1.620 quadros, 54 s; o quadro 1620 é a CAPA e não entra no vídeo), `espingarda.js` (arma e interior do cano), `pecas.js` (rocha, galeria, trilhos, placas, morro, pinho, vagonete e partículas), `elenco_mina.js`, `ficha_mina.js`.
+- `previa.sh NOME a b audio.wav saida.mp4`: trecho rápido com som. `palco.js`: `ceu()` ganhou `nb`, `nh`, `claro` (altura das nuvens e brilho).
+- Som: `mina_som.py` (criar antes `~/canal/web3/f_mina`), depois +1,2 dB com limitador: −14 LUFS.
+- Ao montar, usar só 1.620 quadros (0 a 1619), para a capa não aparecer no fim e quebrar o laço.
