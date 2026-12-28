@@ -1,0 +1,2 @@
+# prova.sh NOME quadros saida.jpg [largura] [colunas]: quadros do estilo novo numa folha
+R=/home/user/claude-video/shorts2d/filmes/palco; mkdir -p ~/canal/web3/web/palco; cp $R/*.js $R/*.ttf ~/canal/web3/web/palco/; cd ~/canal/web3; d=$(mktemp -d); P=$((RANDOM%1500+3000)); for k in 0 1; do PORT_OFF=$P timeout 400 node render.mjs palco/$1 $d $2 ${4:-540} $k/2 2>&1 | grep -iE "err|fim|warn" | sort | uniq -c | cut -c1-900 | head -6 & done; wait; montage $d/*.jpg -tile ${5:-7}x -geometry +4+4 -quality 90 $3
