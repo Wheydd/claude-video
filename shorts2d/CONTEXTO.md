@@ -425,3 +425,9 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - Cuidados: ferramenta na mão usa `fundoMao` (desenha atrás do corpo, nunca na frente do rosto); rosto sempre acima da legenda (y 1262).
 - AGUARDA o ok do dono. Se aprovar, este passa a ser o padrão dos próximos filmes.
 - `_d` ENTREGUES em 28/12/2026 (pepita 65,7 s, diamante 70,8 s, 2K, com capa), junto com a amostra do estilo novo. AGUARDAM avaliação do dono.
+
+## Personagens polidos (28/12/2026, chat 7): AGUARDAM avaliação
+- Dono, sobre a amostra: "O cenario desenhado ficou perfeito,a camera,a luz. Mas agora quero que [...] replique exatamente o mesmo estilo do personagem [...] Você ja fez esse modelo de personagens uma vez,o video era do ladrão que roubava chinelos [...] Va me mandando prévias". Ou seja: cenário, câmera e luz do motor `palco/` APROVADOS; e o visual do ladrão de `tinta/` (antes cancelado) voltou a valer como modelo de personagem.
+- Motor novo dos personagens: `filmes/palco/gente.js` (mesma interface de `boneco.js`), elenco em `elenco_pepita.js`, folha de avaliação `ficha_pepita.js`, amostra de 12 s `venda_b.js`.
+- Medidas tiradas da referência: cabeça 208 x 186, corpo em cápsula 134 embaixo e 92 em cima, pernas longas; braço e perna de UM traço escuro só; SEM bota (pé = dobrinha); olho preto sem brilho, pálpebra reta; sobrancelha curta solta; boca = mancha preta; sombra lilás suave e fio de luz fino; óculos grossos cor da tinta.
+- Prévias enviadas: ficha, quadros no cenário, vídeo de 12 s. Próximo passo se aprovado: refazer a pepita inteira nesse motor, com a voz já paga.
