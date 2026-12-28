@@ -7,6 +7,14 @@
 - Ele autorizou usar agentes nas tarefas pesadas de animação destes filmes.
 
 ## Regras fixas
+>>> DUAS REGRAS MAIS NOVAS DO DONO (28/12/2026), valem POR CIMA de qualquer padrão anterior escrito abaixo:
+A. SEM ANIMAIS. Palavras dele: "nao procure histórias mais que onvolva animais, eles nao saem muito bem animados nos videos e ficas estranhos demais". Não propor tema que dependa de animal (nem montaria, nem carga, nem bicho de fundo). Se a história real tiver animal, trocar de história ou contar sem ele.
+B. VÍDEO DE REFERÊNCIA = `cadeira` (o homem da cadeira com balões; `filmes/palco/cadeira_p.js`, `elenco_cadeira.js`). Palavras dele: "agora voce deve usar como referência o nosso video da cadeira e balões para os proximos videos". Antes de propor tema, escrever roteiro ou animar, comparar com ela. O que copiar:
+   - história: pessoa comum + ideia absurda + objeto simples e colorido que aparece o vídeo todo; uma encrenca maior que a outra; gente reagindo (piloto, vizinha, polícia); final com surpresa e laço;
+   - cenário: muda bastante (quintal, céu, cabine, rua, sala, museu), cores vivas e bem diferentes entre si; nunca o vídeo inteiro numa cor só;
+   - personagem: roupa marcante, rosto grande e limpo, em primeiro plano, uma expressão clara por cena; vários personagens diferentes;
+   - ritmo: cerca de 60 s e 21 cenas (uma a cada ~3 s), ações completas sem corte, câmera que gira, dá zoom e vai do detalhe ao plano aberto.
+
 1. ANTES de roteiro: mandar 10 histórias REAIS com resumo rápido, em ordem de aposta. Ele escolhe. Depois: roteiro em tabela (tempo, tela, legenda), com o que é real e o que é dramatização, fontes e título. Só produzir depois da aprovação.
 2. Não repetir as histórias da lista abaixo. Checar os fatos em busca antes de escrever; se um detalhe real contradiz a legenda, trocar a legenda.
 3. MÃO DE BOLINHA, SEM DEDOS. Mesmo assim os personagens seguram, puxam e ajeitam objetos.
