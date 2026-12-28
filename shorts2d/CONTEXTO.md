@@ -369,7 +369,7 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - Terra e Lua reais no espaço: `filmes/metodo/terra_misto.js` (`globoR`, `luaR`: mesmos argumentos de `K.globo` e `K.lua`; shader com mar, relevo, gelo e nuvens, costa contornada). Usado no `espaco_misto`.
 
 ## Passagem para o chat 7 (28/12/2026)
-- REMAKES NA MISTURA ENTREGUES (MP4 2K + capa, zero crédito): mina, navio, lago, planador, coroa, fogo, cesar, navios, dragoes, inflaveis, sabao, corda, leque, noel, selva, senna, espaco (Terra e Lua reais), tunel, aviao que sumiu, torre. A MONA LISA (o último) estava renderizando no chat 6 em 28/12/2026 e é entregue LÁ; se ele disser que não recebeu, refazer com `S=pasta bash motor/aux/fila.sh mona2k 1478 mona_novo_estilo 480`. Mais o trem (aprovado antes). Mina, lago, planador, coroa e trem reenviados sem o quadro de legenda dupla. O dono ainda NÃO avaliou os remakes um a um.
+- REMAKES NA MISTURA ENTREGUES (MP4 2K + capa, zero crédito): mina, navio, lago, planador, coroa, fogo, cesar, navios, dragoes, inflaveis, sabao, corda, leque, noel, selva, senna, espaco (Terra e Lua reais), tunel, aviao que sumiu, torre, mona. Mais o trem (aprovado antes). Mina, lago, planador, coroa e trem reenviados sem o quadro de legenda dupla. O dono ainda NÃO avaliou os remakes um a um.
 - Não refeitos: viking, castelo, chernobyl, mineiros, samurai (já no estilo), maquina (3D desenhado aprovado), gigante (cancelado); caixa, remo e buda só se ele pedir.
 - Detalhe conhecido: em `navios` uma flecha cruza o rosto por uma fração de segundo (quadro ~857); foi oferecido tirar, sem resposta.
 - REGRA NOVA (27/12/2026): NÃO pedir comentário nem inscrição nos vídeos ("isso se torna chato"). Vale por cima do "Comenta aí!" da regra 7.
