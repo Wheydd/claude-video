@@ -404,3 +404,4 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - O `_som.py` sai entre -15 e -17 LUFS; antes do `fecha.sh`, subir para -14 LUFS com `volume` + `alimiter=limit=0.82:level=false`.
 - Legenda de duas linhas: `CY` 1396, para não passar por cima da marca @TheCxnha.
 - Remontar só a legenda ou o som: `python3 filmes/filme2k.py NOME saida.mp4`, sem refazer os quadros.
+- `titulo` (em `ouro3.js`) agora limita a largura a 1036: o letreiro não passa da borda nem no "pulo" da entrada. Depois de mudar pouca coisa, dá para refazer só os quadros diferentes: `node render.mjs metodo/NOME f_NOME/frames 118-122,904-905 1440 k/4` em `~/canal/web3` (o `r2k.sh` apaga tudo e recomeça).
