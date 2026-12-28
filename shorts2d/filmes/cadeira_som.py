@@ -1,7 +1,7 @@
-# som da PRÉVIA da cadeira: SEM voz; trilha já paga do `maquina` + efeitos feitos por código. 0 crédito
+# som da cadeira (filme inteiro): SEM voz; trilha já paga do `maquina` + efeitos feitos por código. 0 crédito
 from mina_som import *
 from remo_som import vento_s, splash
-N=600; n=int(SR*N/30)
+N=1782; n=int(SR*N/30)
 def tecla(): x=T(.05); return norm(filt(R(len(x)),1500,6000)*np.exp(-x*110))
 def frita(d): x=T(d); return fade(norm(filt(R(len(x)),2500,8000)*(.6+.4*(rng.random(len(x))>.6))),.1,.3)
 def motor(d,f=62): x=T(d); fr=f*(1+.5*np.clip(x/d*1.6,0,1)+.03*np.sin(6.2832*5*x)); ph=6.2832*np.cumsum(fr)/SR; return fade(norm(filt(sum(np.sin(h*ph)/h**.6 for h in range(1,12)),70,1400)*(.75+.25*np.sin(ph/2))+.15*filt(R(len(x)),300,2500)),.15,.2)
@@ -13,7 +13,21 @@ def jatao(d): x=T(d); return fade(norm(filt(R(len(x)),90,1100)*np.sin(np.pi*x/d)
 def grito_(d): x=T(d); ph=6.2832*np.cumsum(430+240*np.exp(-x*2)+26*np.sin(6.2832*8*x))/SR; return fade(norm(filt(sum(np.sin(h*ph)/h for h in range(1,9)),500,2600)),.03,.3)
 X=[(0,arpejo((84,88,91,96),.06),.11,0),(0,vento_s(4.4),.07,0),(28,voo(.5),.12,0),(52,range_b(.35),.06,.1),(58,jatao(3.0),.26,0),(74,ding(700,.5),.08,0),(138,voo(.35),.11,0),(190,voo(.35),.11,0),(196,range_b(.3),.06,-.2),(214,range_b(.3),.05,0),(229,range_b(.3),.06,0),(230,voo(.6),.09,0),(244,ding(1760,.9),.08,.1),(260,range_(.45,170),.15,0),(263,impacto_s(.3),.16,0),(279,estalo(),.10,.2),(281,metal(.35,900),.12,.2),(297,metal(.3,1200),.12,.2),(300,clique(),.22,.2),(317,estalo(),.26,.2),(332,estalo(),.26,.2),(342,ding(1400,.6),.06,0),(356,voo(.3),.10,0),(391,ding(1980,.9),.12,0),(393,arpejo((79,84,88),.06),.08,0),(406,voo(.35),.10,0),(414,corda_s(1.55),.16,-.1),(420,range_(1.3,120),.12,-.1),(462,estalo(),.42,-.1),(462,impacto_s(.5),.34,0),(464,voo(.5),.16,-.3),(484,ding(560,.6),.08,0),(495,impacto_s(.6),.32,0),(495,voo(1.5),.26,0),(497,grito_(1.3),.09,0),(538,voo(.9),.18,0),(538,vento_s(2.0),.18,0),(566,ding(900,.6),.06,0),(580,ding(700,.6),.07,0)]
 X+=[(q,passo_s(),.13 if i%2 else .10,(-1)**i*.1) for i,q in enumerate([142,150,158,166,174,182,192,200,208,216,223,236,243,250,358,366,374,382,498,503,508,513,518])]
-m=mus(load(S.V+"maquina_mus.mp3"),n); a=np.abs(m[:,0])>.02; m*=.12/np.sqrt((m[a]**2).mean()); fx=np.zeros((n,2))
+def helice(d): x=T(d); return fade(norm(filt(R(len(x)),120,900)*(.55+.45*np.sin(6.2832*24*x))),.15,.25)
+def dentes(d): o=np.zeros(int(SR*(d+.1))); s=tecla(); [o.__setitem__(slice(int(k/13*SR),int(k/13*SR)+len(s)),o[int(k/13*SR):int(k/13*SR)+len(s)]+s*(.6+.4*(k%2))) for k in range(int(d*13))]; return norm(o)
+def tiro(): x=T(.35); return norm(filt(R(len(x)),300,5200)*np.exp(-x*32)+.8*np.sin(6.2832*np.cumsum(70+240*np.exp(-x*40))/SR)*np.exp(-x*14))
+def cai_s(d): x=T(d); return fade(norm(np.sin(6.2832*np.cumsum(1500*np.exp(-x*1.5)+18*np.sin(6.2832*7*x))/SR)),.03,.35)
+def choque(d): x=T(d); return fade(norm(filt(np.sign(np.sin(6.2832*60*x))+.9*R(len(x))*(np.random.default_rng(5).random(len(x)//400+1).repeat(400)[:len(x)]>.45),180,6500)*np.exp(-x*1.7)),.003,.2)
+def apaga(): x=T(.9); return fade(norm(filt(np.sign(np.sin(6.2832*np.cumsum(220*np.exp(-x*3.2))/SR)),60,1200)*np.exp(-x*2)),.004,.2)
+def sirene_(d): x=T(d); return fade(norm(filt(np.sin(6.2832*np.cumsum(760+230*np.sin(6.2832*1.3*x))/SR)+.3*np.sin(6.2832*np.cumsum(1520+460*np.sin(6.2832*1.3*x))/SR),400,2600)),.1,.3)
+X+=[(603,voo(1.2),.16,0),(603,vento_s(5.4),.17,0),(626,ding(1760,1),.09,0),(672,voo(.35),.10,0),(674,dentes(2.7),.13,0),(684,arpejo((100,96,93),.09),.05,.2),(730,ding(520,.6),.07,0),(768,helice(2.7),.13,0),(802,ding(1400,.6),.06,-.2),(822,ding(620,.6),.10,-.2),(842,voo(.8),.14,.1),(842,vento_s(2.2),.12,0),(873,arpejo((79,84),.11),.08,.1),(909,vento_s(3.4),.09,0),(921,clique(),.24,.2),(924,voo(.4),.12,0),(949,tiro(),.34,.1),(951,estalo(),.34,0),(983,tiro(),.34,.1),(985,estalo(),.34,0),(999,ding(1980,.7),.08,0),(1014,vento_s(5.6),.15,0),(1014,voo(1.),.12,0),(1066,range_b(.3),.08,.1),(1068,ding(500,.5),.08,0),(1070,cai_s(1.5),.12,.1),(1104,ding(420,.7),.08,0),(1131,voo(.3),.09,0),(1138,dentes(.8),.07,0),(1180,voo(1.7),.18,0),(1184,cai_s(1.5),.06,0),(1234,impacto_s(.6),.32,0),(1234,choque(1.2),.24,0),(1236,range_(1.,150),.10,0),(1268,voo(.2),.07,0),(1284,clique(),.26,0),(1284,apaga(),.22,0),(1302,ding(480,.6),.07,0),(1326,range_(.4,170),.13,0),(1344,ding(1980,.8),.08,0),(1362,sirene_(1.6),.08,.3),(1368,ding(560,.6),.09,-.1),(1417,voo(.35),.10,0),(1424,range_b(.2),.03,.2),(1455,ding(1200,.6),.06,0),(1476,voo(.5),.12,0),(1523,voo(.4),.12,0),(1526,arpejo((79,84,88),.07),.09,0),(1552,voo(.3),.08,0),(1574,range_b(.25),.06,.1),(1576,impacto_s(.4),.18,0),(1581,range_b(.4),.07,.1),(1594,ding(480,.7),.08,0),(1624,voo(.5),.14,0),(1626,arpejo((84,88,91,96,100),.06),.12,0),(1664,voo(1.2),.17,0),(1674,arpejo((60,67,72,76,79,84),.08),.14,0),(1694,ding(2100,1),.08,0),(1733,voo(1.4),.20,0),(1733,vento_s(1.6),.07,0)]
+X+=[(q,passo_s(),.13 if i%2 else .10,(-1)**i*.1) for i,q in enumerate([1343,1350,1357,1364]+list(range(1642,1690,8)))]
+M=load(S.V+"maquina_mus.mp3"); print("trilha",len(M)/SR); c=int(44*SR); w_=int(3*SR); mo=lambda i:M[i:i+w_].mean(1) if M.ndim>1 else M[i:i+w_]
+# a trilha tem 55 s: repete um trecho no ponto que mais combina com ela mesma (emenda no compasso, aos 44 s)
+cor=lambda d:np.dot(mo(c),mo(c-d))/(np.linalg.norm(mo(c))*np.linalg.norm(mo(c-d))+1e-9)
+D=max(range(int(4.6*SR),int(14*SR),40),key=cor); D=max(range(D-40,D+41),key=cor); print("emenda",D/SR,cor(D)); q_=int(.25*SR); k_=np.sin(np.linspace(0,np.pi/2,q_))**2; k_=k_[:,None] if M.ndim>1 else k_
+M=np.concatenate([M[:c],M[c:c+q_]*(1-k_)+M[c-D:c-D+q_]*k_,M[c-D+q_:]]); m=mus(M,n); a=np.abs(m[:,0])>.02; m*=.12/np.sqrt((m[a]**2).mean()); fx=np.zeros((n,2))
+assert len(m)==n
 for q,s,g,p in X: i=int(q/30*SR); s=s[:n-i]; fx[i:i+len(s),0]+=s*g*min(1,1-p); fx[i:i+len(s),1]+=s*g*min(1,1+p)
 x=m+fx*.75; x/=max(1,np.abs(x).max()/.97); B=os.path.expanduser("~/canal/web3/f_cadeira/"); w=wave.open(B+"raw.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype("<i2").tobytes()); w.close()
 r=lambda f:subprocess.run(f"ffmpeg -hide_banner -i {B}{f} -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E ' I:|Peak:'",shell=True,capture_output=True,text=True).stdout
