@@ -447,3 +447,11 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - Curtida por view quase não separa os vídeos (1,4% a 3,7%).
 - FALTA: retenção, "assistiram x deslizaram" e origem do tráfego (só no YouTube Studio; pedir prints ao dono).
 - Para refazer: páginas `www.youtube.com/@TheCxnha/shorts` e `/shorts/ID` (host liberado), uma de cada vez: muitas juntas o YouTube barra.
+
+## 5 temas na fórmula trem/mina (28/12/2026): AGUARDA escolha; nada autorizado a gastar
+O dono disse "Sim" para receber 5 temas. Fatos só pelo resumo da busca: ler as fontes antes do roteiro.
+1. Avião na porta do bar (Nova York, 30/09/1956, St. Nicholas Ave., aposta de 15 min; de novo em 04 ou 05/10/1958 porque um cliente duvidou; avião pego sem permissão; seis meses de prisão segundo uma fonte). Não mostrar bebida como graça. Snopes, Wikipedia.
+2. Cadeira de jardim com balões (Califórnia, 02/07/1982; 42 ou 43 balões; cerca de 4.900 m estimados; espingarda de chumbinho; corda soltou antes; rede elétrica, bairro sem luz; multa final US$ 1.500). Já estava numa lista antiga. Não citar a morte.
+3. Clipe vermelho que virou casa (Canadá, 14/07/2005; 14 trocas em um ano; caneta de peixe, maçaneta, fogareiro, moto de neve, globo de neve, papel em filme; casa em Kipling, hoje café).
+4. Restaurante falso nº 1 de Londres (2017; galpão no quintal; fotos com espuma de barbear e o próprio pé; abriu uma noite para 10 pessoas). Sem citar o site nem nomes.
+5. Placa falsa na estrada (Los Angeles, 05/08/2001; cerca de 9 meses sem ninguém notar; ficou uns 8 anos; o governo pôs outra igual).
