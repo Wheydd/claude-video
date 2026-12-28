@@ -499,3 +499,10 @@ Descartado: homem que comeu um avião (a checagem do Snopes não conseguiu confi
 - Pedidos dele na prévia: zoom na dinamite na MÃO e ele encaixando na rocha (S6c); corrida refeita (S7): `correndo(u, d)` = ciclo de verdade visto de lado, pé de apoio parado no chão, calcanhar sobe, joelho passa, câmera corre junto. **Corrida frontal ele achou "dura": usar sempre `correndo`, de lado.**
 - TOM: 0,124,250,388,445,544,569,593,723,823,973,1073,1148,1263,1328,1364,1400,1472,1580,1640,1718,1820,1880,1940,2035 (os últimos 45 quadros voltam ao quadro 0: laço).
 - Falta: voz do Paulo (~900 créditos, só com autorização), reajustar SEG/TOM à voz, thumbnail, descrição e hashtags.
+
+### Ajustes do túnel pedidos pelo dono (28/12, 0 crédito)
+- **Burros removidos** do filme, do elenco e do som: agora ele empurra um **carrinho de mão** com ouro (`carreta`, `empurra`, `larga` em `montanha_p.js`; no fim o carrinho volta vazio). Legenda e roteiro: "um carrinho".
+- **Golpe de picareta novo** (`GP`, `golpe`, `cavando`): u=0 é a batida; fica cravada, arranca, sobe por cima do ombro ATRÁS da cabeça, segura e desce rápido; corpo, joelhos, cabeça e pé acompanham; rachaduras (`racha`) abrem na pedra. Ele não larga mais a picareta do nada. Ferramenta parada: longe do rosto (ângulo .98).
+- **Mão na dinamite**: bolinha simples embaixo do rótulo, sem dedos, "BUM!" inteiro à vista.
+- **Rio no abismo**: a câmera passa da beirada e mostra o que ELE vê; rio com margem verde, espuma e água correndo (`fita`, `agua`, `rx` em `abiC`).
+- Batidas (quadros, para o som): 17, 553, 1081+15i, 1408+15i, 1484, 1504, 1524, 2049, 2073; martelo 575 e 588.
