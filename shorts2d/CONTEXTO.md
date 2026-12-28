@@ -452,6 +452,11 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 O dono disse "Sim" para receber 5 temas. Fatos só pelo resumo da busca: ler as fontes antes do roteiro.
 1. Avião na porta do bar (Nova York, 30/09/1956, St. Nicholas Ave., aposta de 15 min; de novo em 04 ou 05/10/1958 porque um cliente duvidou; avião pego sem permissão; seis meses de prisão segundo uma fonte). Não mostrar bebida como graça. Snopes, Wikipedia.
 2. Cadeira de jardim com balões (Califórnia, 02/07/1982; 42 ou 43 balões; cerca de 4.900 m estimados; espingarda de chumbinho; corda soltou antes; rede elétrica, bairro sem luz; multa final US$ 1.500). Já estava numa lista antiga. Não citar a morte.
-3. Clipe vermelho que virou casa (Canadá, 14/07/2005; 14 trocas em um ano; caneta de peixe, maçaneta, fogareiro, moto de neve, globo de neve, papel em filme; casa em Kipling, hoje café).
+3. Clipe vermelho que virou casa (Canadá, 14/07/2005; 14 trocas em um ano; caneta de peixe, maçaneta, fogareiro, moto de neve, globo de neve, papel em filme; casa em Kipling; virou café em 2010 e JÁ FECHOU, não dizer "hoje é café").
 4. Restaurante falso nº 1 de Londres (2017; galpão no quintal; fotos com espuma de barbear e o próprio pé; abriu uma noite para 10 pessoas). Sem citar o site nem nomes.
 5. Placa falsa na estrada (Los Angeles, 05/08/2001; cerca de 9 meses sem ninguém notar; ficou uns 8 anos; o governo pôs outra igual).
+
+### CLIPE QUE VIROU CASA (escolhido pelo dono em 28/12/2026: "faça apenas uma prévia para eu ver")
+- PRÉVIA de 20 s (600 quadros), estilo novo, sem voz, 0 crédito: `filmes/palco/clipe_p.js` + `elenco_clipe.js`; som `filmes/clipe_som.py` (trilha já paga do `sabao` + efeitos por código). Roteiro completo em `filmes/audio/metodo/clipe.txt`. Falta a aprovação dele para o resto e para a voz/música (dizer créditos antes).
+- `filmes/palco/base.js`: ajudantes comuns (câmera, cenas, bonecos, legenda, fusões, `filme({TOM,FUS,SEG,N})`). Usar nos próximos filmes em vez de copiar a mina.
+- Fatos (Wikipedia, "One red paperclip"): 14/07/2005 a 12/07/2006, 14 trocas: caneta de peixe, maçaneta esculpida, fogareiro, gerador, "festa instantânea" (barril vazio + letreiro de neon), moto de neve, viagem para dois, caminhão-baú, contrato de gravação, um ano de aluguel em Phoenix, tarde com um roqueiro, globo de neve motorizado, papel num filme (o ator tem mais de 8 mil globos), casa de dois andares dos anos 1920 em Kipling. Em 2007 a cidade ergueu um clipe gigante. Sem nomes nem marcas.
