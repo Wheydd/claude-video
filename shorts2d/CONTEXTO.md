@@ -424,3 +424,4 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - Amostra: `venda_teste.js` (360 quadros, 12 s, voz já paga da pepita). Prova: `bash filmes/palco/prova.sh venda_teste QUADROS saida.jpg [largura] [colunas]`; final: `bash filmes/palco/render2k.sh venda_teste 359 som.wav saida.mp4`. `three.module.js` 0.170 (npm) fica em `~/canal/web3/web/`, fora do repositório.
 - Cuidados: ferramenta na mão usa `fundoMao` (desenha atrás do corpo, nunca na frente do rosto); rosto sempre acima da legenda (y 1262).
 - AGUARDA o ok do dono. Se aprovar, este passa a ser o padrão dos próximos filmes.
+- `_d` ENTREGUES em 28/12/2026 (pepita 65,7 s, diamante 70,8 s, 2K, com capa), junto com a amostra do estilo novo. AGUARDAM avaliação do dono.
