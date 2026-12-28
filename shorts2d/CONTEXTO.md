@@ -439,3 +439,11 @@ Palavras do dono, com a thumb da mina e os vídeos do trem, do samurai do remo e
 - Som: `mina_som.py` (criar antes `~/canal/web3/f_mina`), depois +1,2 dB com limitador: −14 LUFS.
 - Ao montar, usar só 1.620 quadros (0 a 1619), para a capa não aparecer no fim e quebrar o laço.
 - ENTREGUE em 28/12/2026 (`mina_novo_estilo.mp4`, 54 s, 2K, com capa). AGUARDA avaliação do dono. Nunca rodar duas montagens gravando no mesmo arquivo (saiu corrompido uma vez); sempre conferir com `ffmpeg -xerror`.
+
+## ANÁLISE DO CANAL (28/12/2026, dados públicos do YouTube; canal criado em 22/12)
+- 75 inscritos, 13 vídeos, 66,5 mil views. Trem, mina e sabão = 74% de tudo.
+- Views | curtidas | data: trem 24.621 | 381 | 26/12; mina 17.657 | 250 | 25/12; sabão 6.912 | 115 | 26/12; marcha 4.205 | 80 | 23/12; torre 3.082 | 44 (57 comentários) | 23/12; avião 2.361 | 35 | 24/12; Mona Lisa 2.289 | 34 | 24/12; piratas 1.940 | 37 | 25/12; remo 1.867 | 43 | 27/12; árvore de Natal 1.669 | 28 | 25/12; máquina 1.376 | 51 | 27/12; navios 1.222 | 20 | 25/12; fogo 535 | 15 | 28/12 (cedo demais).
+- Em comum nos 3 melhores: "Ele" + ação física + objeto visível + resultado absurdo, já na 1ª frase; ninguém famoso no título; motor original desenhado; sem pedido de comentar/inscrever. Remo e máquina: cenário realista e pedido no fim, os dois abaixo de 2 mil (só 1 dia no ar: pista, não prova).
+- Curtida por view quase não separa os vídeos (1,4% a 3,7%).
+- FALTA: retenção, "assistiram x deslizaram" e origem do tráfego (só no YouTube Studio; pedir prints ao dono).
+- Para refazer: páginas `www.youtube.com/@TheCxnha/shorts` e `/shorts/ID` (host liberado), uma de cada vez: muitas juntas o YouTube barra.
