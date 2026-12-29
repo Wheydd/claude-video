@@ -552,3 +552,4 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - **Ação com ferramenta**: policial com rolo de cabo comprido deixa a faixa de tinta na parede; cozinheiro inclina a panela e o óleo escorre em fio contínuo até o mar; a mão sempre toca a ferramenta.
 - **Cenário**: céu azul saturado que escurece no alto, feixe de luz da janela, sombra longa e azulada no chão, muito detalhe pequeno (placa, parafuso, etiqueta), corte de terra com camadas.
 - Números sorteados do filme `bilhetes` CONFERIDOS em jornal da época: 8, 11, 13, 15, 19 e 20.
+- **Barba** (o dono reprovou a faixa lisa de borda reta, "parece colada na cara"): nasce das costeletas embaixo do chapéu/cabelo, contorna a bochecha, junta no bigode, tem fios e tufos e PASSA do queixo com pontas. Modelo: `amigo` em `elenco_lencol.js` (gancho `barba`, desenhado por cima do contorno da cabeça).
