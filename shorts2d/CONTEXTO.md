@@ -529,3 +529,8 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 8. `barril`: 24/10/1901, 63 anos. NÃO contar nem mostrar o teste feito com animal. Dizer que ela mesma desaconselhou repetir.
 9. `cortador`: 1994; 386 km; 8 km/h; 6 semanas. O irmão teve AVC. DRAMATIZADO: fila de carros buzinando.
 10. `bilhetes`: Virgínia, 1992; fontes DIVERGEM (5 milhões comprados ou todos os 7.059.052); usada a versão dos 5 milhões. Conferir em jornal da época antes de produzir. DRAMATIZADO: fila, procura do bilhete.
+
+### ESCOLHIDOS em 29/12/2026: "10 e 3" = `bilhetes` e `lencol` (balão). AGUARDA autorização da VOZ; ainda nada gasto
+- bilhetes, conferido por resumos de busca de jornais de 1992 (Washington Post, UPI, Baltimore Sun, Tampa Bay; páginas não abrem daqui): 5 milhões de 7,1 milhões; venda fechou 23h15, cinco minutos antes do sorteio de 15/02; 2.500 investidores; placa de "com defeito" numa loja; prêmio quase negado e liberado em 9 e 10/03 pelo benefício da dúvida; regras apertadas. DRAMATIZADO: contagem no relógio, procura do bilhete, falas. O prêmio foi pago em 20 parcelas anuais.
+- Roteiro de bilhetes ATUALIZADO com isso. Saldo ElevenLabs real: 23.115.
+- Estimativas das vozes: lencol 569 + bilhetes 584,5 = 1.153,5 créditos (1 geração cada, voz Paulo). Trilha: reaproveitar as já pagas, sem custo.
