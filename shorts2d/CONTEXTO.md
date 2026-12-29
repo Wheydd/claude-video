@@ -588,3 +588,4 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - Fluxo: `prova.sh` (folha de teste) → render mudo → aprovação do dono → autorização da voz → transcrição por palavra (`motor/transcreve.py`, faster-whisper) → `dubla.py` → `NOME_som.py` → `render2k.sh` → capa (quadro 100000+q) → título, descrição e hashtags, sem pedir comentário nem inscrição.
 - Não usar agentes sem ele pedir. Não abrir pull request. Trabalhar só na branch `claude/tender-planck-q9uv6s`.
 - PRÓXIMO PASSO: perguntar se conseguiu ativar os recursos avançados. Para vídeo novo, mandar temas para ELE escolher (ainda livres em `filmes/roteiros_10.md`: 1, 2, 4, 5, 6, 7, 8 e 9).
+- Chat 8 aberto em 29/12/2026. `instalar.sh` agora também baixa o `three.module.js` 0.170 (faltava em máquina nova e o motor `palco/` não rodava); testado com quadros do duelo.

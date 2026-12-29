@@ -14,3 +14,6 @@ mkdir -p $C/web3/web/natal $C/web3/f_noel/frames $C/web3/f_selva/frames $C/web3/
 mkdir -p $C/web3/web/oriente $C/web3/f_navios/frames $C/web3/f_leque/frames $C/web3/f_dragoes/frames; cp "$D"/filmes/oriente/*.js $C/web3/web/oriente/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/oriente/
 mkdir -p $C/web3/web/guerra $C/web3/web/metodo $C/web3/f_fogo/frames $C/web3/f_corda/frames; cp "$D"/filmes/guerra/*.js $C/web3/web/guerra/; cp "$D"/filmes/metodo/*.js $C/web3/web/metodo/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/guerra/; cp $C/web3/web/ArchivoBlack.ttf $C/web3/web/metodo/
 mkdir -p $C/web3/web/placas $C/web3/f_remo/frames $C/web3/f_gigante/frames $C/web3/f_buda/frames $C/web3/f_maquina/frames; cp -n "$D"/filmes/placas/* $C/web3/web/placas/; [ "$C" = "$HOME/canal" ] && bash "$D"/motor/aux/lista.sh
+# three.js 0.170 (npm), usado pelo motor atual (filmes/palco)
+[ -s $C/web3/web/three.module.js ] || { t=$(mktemp -d); (cd $t && npm pack three@0.170.0 --silent >/dev/null && tar xzf three-0.170.0.tgz package/build/three.module.js) && cp $t/package/build/three.module.js $C/web3/web/; rm -rf $t; }
+echo "palco pronto"
