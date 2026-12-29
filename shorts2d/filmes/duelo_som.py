@@ -1,4 +1,4 @@
-# som da PRÉVIA do duelo (sem voz): trilha antiga já paga da `mina` + efeitos por código. 0 crédito
+# som do duelo com a voz do Paulo (duelo_raw.mp3, 554 créditos): trilha antiga já paga da `mina` + efeitos por código. 0 crédito
 from mina_som import *
 from remo_som import vento_s
 from lencol_som import passo_s, tensao, grilo
@@ -34,13 +34,5 @@ X+=[(2012,voo(.35),.14,0),(2021,madeira(.6),.12,0),(2024,chama_s(2.0),.26,0),(20
 X+=[(2080,chama_s(.6),.10,0),(2100,ding(2200,.25),.06,0),(2106,ding(1700,.25),.05,0),(2112,ding(1200,.4),.05,0),(2104,EN[:int(.12*SR)],.20,-.1),(2113,EN[:int(.12*SR)],.20,-.1),(2122,EN[:int(.12*SR)],.20,-.1),(2126,tensao(1.7,52),.18,0)]+[(2130+i*13,batida(),.30,0) for i in range(4)]
 X+=[(2180,TR,1.0,.1),(2184,voo(.9),.12,-.1),(2222,madeira(.6),.20,-.2),(2248,tensao(2.8,48),.16,0),(2268,madeira(.6),.26,.1),(2276,sino(),.26,0),(2314,chama_s(.8),.26,0)]+[(2282+i*14,batida(),.26,0) for i in range(4)]
 if __name__=="__main__":
-    N=2338; n=int(SR*N/30); M=load(S.V+"mina_mus.mp3") if hasattr(S,"V") else load("audio/metodo/mina_mus.mp3"); print("trilha",len(M)/SR,"s de",n/SR)
-    c=int(51.9*SR); k_=int(.5*SR); u=(np.sin(np.linspace(0,np.pi/2,k_))**2)[:,None]; M=np.concatenate([M[:c],M[c:c+k_]*(1-u)+M[:k_]*u,M[k_:30*SR]]) # a trilha tem 54 s: volta ao começo na parede dos chapéus (e ajuda o laço)
-    m=mus(M,n)
-    if len(m)<n: m=np.concatenate([m,np.zeros((n-len(m),2))])
-    a=np.abs(m[:,0])>.02; m*=.12/np.sqrt((m[a]**2).mean()); q_=np.arange(n)/SR*30; m*=np.interp(q_,[0, 248, 260, 316, 326, 394, 402, 462, 472, 512, 518, 580, 588, 838, 846, 932, 1072, 1078, 1196, 1294, 1298, 1414, 1420, 1490, 1492, 1496, 1570, 1610, 1616, 1654, 1670, 1678, 1706, 1754, 1760, 1784, 1790, 1840, 1846, 1900, 1906, 1990, 2012, 2030, 2090, 2122, 2172, 2216, 2242, 2316, 2338],[1, 1, 0.7, 0.7, 0.45, 0.45, 0.7, 0.35, 0.2, 0.6, 1, 1, 0.22, 0.22, 1, 1, 1, 0.28, 0.35, 0.35, 0.8, 0.8, 0.5, 0.8, 0.5, 0.95, 0.95, 0.8, 0.35, 0.15, 0.1, 0.2, 0.6, 0.6, 0.2, 0.3, 0.4, 0.4, 0.8, 0.8, 0.55, 0.5, 0.25, 0.12, 0.12, 0.05, 0, 0, 0.18, 0.35, 0.7])[:,None]; m[:200]*=np.linspace(0,1,200)[:,None]; fx=np.zeros((n,2))
-    for q,s,g,p in X: i=int(q/30*SR); s=s[:n-i]; fx[i:i+len(s),0]+=s*g*min(1,1-p); fx[i:i+len(s),1]+=s*g*min(1,1+p)
-    x=m+fx*.75; x/=max(1,np.abs(x).max()/.97); B=os.path.expanduser("~/canal/web3/f_duelo/"); os.makedirs(B,exist_ok=True); w=wave.open(B+"raw.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype("<i2").tobytes()); w.close()
-    r=lambda f:subprocess.run(f"ffmpeg -hide_banner -i {B}{f} -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E ' I:|Peak:'",shell=True,capture_output=True,text=True).stdout
-    g=-14-float(r("raw.wav").split("I:")[1].split()[0])+.4; subprocess.run(["ffmpeg","-y","-v","error","-i",B+"raw.wav","-af",f"volume={g}dB,alimiter=limit=0.84:level=false","-ar",str(SR),B+"mix.wav"],check=True); print(g,r("mix.wav"))
-    l=lambda y,t:20*np.log10(np.sqrt((y[t*SR*4:(t+1)*SR*4]**2).mean())+1e-9); print("trilha/efeitos por 4 s:"," ".join(f"{l(m,t):.0f}/{l(fx,t):.0f}" for t in range(15)))
+    from dubla_som import fecha
+    fecha("duelo",X,"mina",([0, 248, 260, 316, 326, 394, 402, 462, 472, 512, 518, 580, 588, 838, 846, 932, 1072, 1078, 1196, 1294, 1298, 1414, 1420, 1490, 1492, 1496, 1570, 1610, 1616, 1654, 1670, 1678, 1706, 1754, 1760, 1784, 1790, 1840, 1846, 1900, 1906, 1990, 2012, 2030, 2090, 2122, 2172, 2216, 2242, 2316, 2338],[1, 1, 0.7, 0.7, 0.45, 0.45, 0.7, 0.35, 0.2, 0.6, 1, 1, 0.22, 0.22, 1, 1, 1, 0.28, 0.35, 0.35, 0.8, 0.8, 0.5, 0.8, 0.5, 0.95, 0.95, 0.8, 0.35, 0.15, 0.1, 0.2, 0.6, 0.6, 0.2, 0.3, 0.4, 0.4, 0.8, 0.8, 0.55, 0.5, 0.25, 0.12, 0.12, 0.05, 0, 0, 0.18, 0.35, 0.7]))

@@ -27,3 +27,8 @@ Descrição: Em 1979, duas famílias da Alemanha Oriental costuraram um balão e
 Título: Ele comprou MILHÕES de bilhetes pra GANHAR na loteria 🎟️💰
 Descrição: Em 1992, um grupo de 2.500 sócios tentou comprar todas as combinações de uma loteria nos Estados Unidos. O tempo acabou e faltaram 2 milhões de bilhetes. História real, com cenas dramatizadas.
 #shorts #curiosidades #historiareal #loteria #bilhetes #matematica #dinheiro #fatosreais #animacao #historia
+
+# Duelo do velho oeste (história INVENTADA: não dizer "história real")
+Título: Ele desafiou o homem MAIS RÁPIDO do velho oeste 🤠🔫
+Descrição: A bala voou direto na cara dele… e ficou lenta. Ninguém nunca tinha vencido esse homem. Só que alguém no bar viu tudo. Repare em quem serve o café. História de ficção.
+#shorts #velhooeste #faroeste #duelo #cowboy #pistoleiro #animacao #historia #plottwist #ficcao
