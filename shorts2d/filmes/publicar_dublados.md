@@ -17,3 +17,13 @@ Descrição: Em 1906, um minerador da Califórnia começou a furar uma montanha 
 Título: Ele trocou um CLIPE de papel por uma CASA 📎🏠
 Descrição: Em 2005, ele tinha só um clipe vermelho na mesa. Catorze trocas depois, ganhou a chave de uma casa de dois andares. Sem gastar nada. História real.
 #shorts #curiosidades #historiareal #trocas #clipe #casa #desafio #fatosreais #animacao #historia
+
+# Balão de retalhos (Alemanha Oriental)
+Título: Eles COSTURARAM um BALÃO em casa pra FUGIR do país 🎈🪡
+Descrição: Em 1979, duas famílias da Alemanha Oriental costuraram um balão escondidas e atravessaram a fronteira pelo céu. O pano pegou fogo, o balão rasgou e o gás acabou no caminho. História real, com cenas dramatizadas.
+#shorts #curiosidades #historiareal #balao #fuga #alemanha #murodeberlim #fatosreais #animacao #historia
+
+# Bilhetes de loteria
+Título: Ele comprou MILHÕES de bilhetes pra GANHAR na loteria 🎟️💰
+Descrição: Em 1992, um grupo de 2.500 sócios tentou comprar todas as combinações de uma loteria nos Estados Unidos. O tempo acabou e faltaram 2 milhões de bilhetes. História real, com cenas dramatizadas.
+#shorts #curiosidades #historiareal #loteria #bilhetes #matematica #dinheiro #fatosreais #animacao #historia

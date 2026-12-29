@@ -534,3 +534,21 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - bilhetes, conferido por resumos de busca de jornais de 1992 (Washington Post, UPI, Baltimore Sun, Tampa Bay; páginas não abrem daqui): 5 milhões de 7,1 milhões; venda fechou 23h15, cinco minutos antes do sorteio de 15/02; 2.500 investidores; placa de "com defeito" numa loja; prêmio quase negado e liberado em 9 e 10/03 pelo benefício da dúvida; regras apertadas. DRAMATIZADO: contagem no relógio, procura do bilhete, falas. O prêmio foi pago em 20 parcelas anuais.
 - Roteiro de bilhetes ATUALIZADO com isso. Saldo ElevenLabs real: 23.115.
 - Estimativas das vozes: lencol 569 + bilhetes 584,5 = 1.153,5 créditos (1 geração cada, voz Paulo). Trilha: reaproveitar as já pagas, sem custo.
+
+### FEITOS em 29/12/2026: `lencol` (balão) e `bilhetes`, a pedido "Pode gerar, usa algumas músicas antigas"
+- VOZES GERADAS E PAGAS (569 + 584,5 = 1.153,5 créditos; saldo ~21.961): `filmes/audio/metodo/{lencol,bilhetes}_raw.mp3` + `_tempos.txt`. NÃO gerar de novo.
+- REGRA DO DONO: não repetir sempre as mesmas músicas; variar com as trilhas antigas já pagas. Usadas: lencol = `mineiros`, bilhetes = `diamante`. Já usadas nos 4 anteriores: maquina, serrou, trilho, sabao. Livres: buda, castelo, chernobyl, corda, coroa, fogo, lago, mina, navio, pepita, planador, remo, trem, viking.
+- Arquivos: `palco/{lencol,bilhetes}_p.js`, `elenco_*.js`, `pecas_balao.js` (balão, cesto, chama, carrinho, `correndo`), `pecas_loteria.js` (bilhete, monte, chuva, fita, terminal, bolas, relógio, figurantes), `{lencol,bilhetes}_som.py`. Voz: `dubla.py lencol 1.06`, `dubla.py bilhetes 1.08`.
+- Últimos quadros: lencol 1913, bilhetes 1926. Capas: lencol 201345, bilhetes 201524.
+- Em `bilhetes_p.js`, `cena` local esconde os bonecos da tomada anterior (cenário fica guardado entre tomadas): usar isso nos próximos.
+- Bilhetes: DRAMATIZADO relógio, corrida, parede de 7 milhões, procura do bilhete, falas, carimbo. Números sorteados mostrados: 8, 11, 13, 15, 19, 20 (de memória, conferidos depois).
+
+## REFERÊNCIAS NOVAS do dono (29/12/2026, 19 prints): o que copiar SEMPRE
+- **Cabelo**: massa com volume, contorno em tufos, mechas escuras e claras pinceladas, brilho; cachos com arcos. Já automático em `gente.js` (`pelo`: 1 tufos, 2 liso, 3 grisalho em tufos, 4 grisalho liso; personagem de boné/chapéu leva `chapeu: 1`).
+- **Roupa**: tecido de verdade (trama, xadrez, listra), costura pontilhada, barra, bolso, botão, cordão, suspensório, fivela. Trama e barra automáticas (`tec: "terno"` = risca).
+- **Rosto**: branco LIMPO com sombra lilás embaixo; bravo/desconfiado = pálpebra reta e pesada; medo = olho de aro; dentes em grade; gota de suor grande. Sem borda clara em volta do boneco.
+- **Objetos** (revólver, espingarda, panela, cano, cofre): 3D com reflexo, volume e parafuso, contorno escuro por cima; ficam na frente, grandes, em perspectiva. Cor lisa em `mat()` já tem brilho.
+- **Carro por dentro**: câmera na altura do banco do carona; banco de couro com gomos e costura, encosto de cabeça, cinto cruzando o peito com fivela, mãos NO volante, coluna do volante, painel com dois mostradores acesos, rádio, pedais com o pé em cima, para-sol e espelho, janela com céu/rua passando. Personagem ENCOSTADO no banco, perna dobrada. Por fora: lataria com reflexo, vidro transparente com o motorista visível dentro.
+- **Ação com ferramenta**: policial com rolo de cabo comprido deixa a faixa de tinta na parede; cozinheiro inclina a panela e o óleo escorre em fio contínuo até o mar; a mão sempre toca a ferramenta.
+- **Cenário**: céu azul saturado que escurece no alto, feixe de luz da janela, sombra longa e azulada no chão, muito detalhe pequeno (placa, parafuso, etiqueta), corte de terra com camadas.
+- Números sorteados do filme `bilhetes` CONFERIDOS em jornal da época: 8, 11, 13, 15, 19 e 20.
