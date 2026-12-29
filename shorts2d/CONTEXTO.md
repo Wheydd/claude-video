@@ -569,3 +569,9 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - `aura.js`: `aura(v, id, pé, altura, força, F, FOGO|AZUL)`, `olhoFogo(k, F)` em `over`.
 - Bravo refeito: chapéu preto de copa reta, camisa vermelha de franja, bigode virado, SEM barba. Abre o filme mirando a arma.
 - Final novo: o Rápido só encosta a mão na arma, ela brilha e o tiro já saiu do coldre; a arma do Bravo voa. A COLHER saiu da história. 1794 quadros (59,8 s).
+
+### REGRAS NOVAS do dono (29/12/2026, valem para todos os filmes)
+- **A narração NUNCA imita som** ("bum", "pam", "bang", "tic-tac"...). Fica feio. O som vem do efeito, não da voz.
+- **Som de arma vem do ElevenLabs** (efeito sonoro, `eleven_text_to_sound_v3`, uns 4 créditos cada). Prontos em `filmes/audio/arma/`: `tiro1` (Bravo), `tiro2` (Rápido), `tiro_bar` (abafado, de dentro do bar), `engatilha`. Reaproveitar antes de gerar outro.
+- **Final não pode ser "feliz":** nada de vencedor sorrindo e bandeirinha. Final com virada, tenso, que emende no começo.
+- DUELO, 3ª prévia (2094 quadros, 69,8 s): cena de dentro do bar pela janela (`barC`, `S11c`, `S17`); saiu a bandeirinha TCHAU!; final: a arma do Rápido não brilha, o outro já atirou, o chapéu dele vai para o pino vazio (que aparece desde o começo), placar 101, e a última fala emenda em "Esse cara desafiou o homem mais rápido".
