@@ -562,3 +562,10 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - Arquivos: `palco/duelo_p.js` (1700 quadros, 56,7 s), `elenco_duelo.js`, `pecas_duelo.js` (`revolver` 3D com cão/tambor/gatilho por `gat(k)`, `bala`, `fachada`, `chapeu3`, `feno`, `caneca`), `duelo_som.py` (trilha antiga `mina`, emendada aos 51,9 s), texto em `audio/metodo/duelo.txt`.
 - Título: "Ele desafiou o MAIS RÁPIDO do velho oeste... e se deu MAL 🤠🔫".
 - Falta: aprovação, voz do Paulo (só com autorização), encaixe com `dubla.py`, render 2K, capa.
+
+### DUELO, 2ª prévia (pedidos do dono com vídeo e foto de referência)
+- **PROPORÇÃO NOVA (vale para os próximos filmes):** o dono notou que os personagens da referência parecem mais altos e anatômicos. Medido: cabeça menor (~32% da altura), tronco mais esticado, pernas compridas e finas (~40%). Em `gente.js` são campos do personagem: `longo: 62, estica: 18, cab: .93` (os antigos não mudam). Usar `alt` ~11% menor e descontar `LG` em `mundo`/`mao` (ver `duelo_p.js`).
+- **SOMBRA AZUL no chão** com o desenho do personagem: `v.luz.chao = { dir, cor, k, len }` (base.js/aura.js). Faixa de sombra da aba do chapéu: `aba()`.
+- `aura.js`: `aura(v, id, pé, altura, força, F, FOGO|AZUL)`, `olhoFogo(k, F)` em `over`.
+- Bravo refeito: chapéu preto de copa reta, camisa vermelha de franja, bigode virado, SEM barba. Abre o filme mirando a arma.
+- Final novo: o Rápido só encosta a mão na arma, ela brilha e o tiro já saiu do coldre; a arma do Bravo voa. A COLHER saiu da história. 1794 quadros (59,8 s).
