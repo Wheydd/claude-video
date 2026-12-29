@@ -1,4 +1,4 @@
-# som do FILME da ilha: SEM voz; trilha já paga do `serrou` + efeitos feitos por código. 0 crédito
+# som do FILME da ilha: voz do Paulo (dubla.py); trilha já paga do `serrou` + efeitos feitos por código. 0 crédito
 from mina_som import *
 from remo_som import vento_s, splash, chuva_s
 N=1910; n=int(SR*N/30)
@@ -28,13 +28,5 @@ X+=[(1465+7+i*9+15,plast(430+60*(i%5)),.22,.25) for i in range(5)]+[(1465+i*9+3,
 X+=[(1525,fundo(.9),.16,0),(1525,bolha_s(.8,10,5),.11,0),(1547,splash(.7),.26,0),(1548,arpejo((72,76,79,84,88,91),.07),.12,0),(1565,ding(1980,1.2),.11,0),(1570,voo(1),.16,0),(1550,ondas(11),.05,0)]
 X+=[(1600,lavar(3.3),.13,.15),(1600,bolha_s(3.2,5,6),.05,.2),(1630,ding(1760,.6),.07,0),(1668,splash(.5),.13,.3),(1700,motor_b(1.6),.10,.2),(1700,splash(.8),.12,.2),(1724,cam_s(),.20,-.3),(1742,cam_s(),.20,.3),(1738,arpejo((79,83,86,91),.07),.09,0),(1762,voo(.5),.09,0),(1768,ding(990,.4),.06,0),(1778,ding(990,.4),.06,0),(1788,ding(880,.4),.06,0),(1792,V(1.6),.18,0),(1795,chuva_s(1.5),.13,0),(1808,trovao(1.8),.32,0),(1824,trovao(1.2),.24,.2),(1818,onda_g(.7),.30,0),(1836,splash(1),.32,0),(1846,ondas(1.6),.05,0),(1852,arpejo((72,76,79,84),.1),.09,0),(1874,voo(.7),.16,0),(1890,splash(.5),.20,0),(1892,fundo(.6),.20,0),(1892,bolha_s(.5,12,7),.13,0)]
 X+=[(q,passo_s(),.10,(-1)**i*.1) for i,q in enumerate(range(1387,1424,9))]
-M=load(S.V+"serrou_mus.mp3"); print("trilha",len(M)/SR); c=int(44*SR); w_=int(3*SR); mo=lambda i:M[i:i+w_].mean(1) if M.ndim>1 else M[i:i+w_]
-# a trilha tem 55 s: repete um trecho no ponto que mais combina com ela mesma (emenda no compasso, aos 44 s)
-cor=lambda d:np.dot(mo(c),mo(c-d))/(np.linalg.norm(mo(c))*np.linalg.norm(mo(c-d))+1e-9)
-D=max(range(int(9.9*SR),int(20*SR),40),key=cor); D=max(range(D-40,D+41),key=cor); print("emenda",D/SR,cor(D)); q_=int(.25*SR); k_=np.sin(np.linspace(0,np.pi/2,q_))**2; k_=k_[:,None] if M.ndim>1 else k_
-M=np.concatenate([M[:c],M[c:c+q_]*(1-k_)+M[c-D:c-D+q_]*k_,M[c-D+q_:]]); m=mus(M,n); a=np.abs(m[:,0])>.02; m*=.12/np.sqrt((m[a]**2).mean()); fx=np.zeros((n,2)); q_=np.arange(n)/SR*30; m*=np.interp(q_,[1140,1180,1300,1330,1385,1430,1785,1800,1836,1850],[1,.5,.5,.7,.7,1,1,.6,.6,1])[:,None] # a trilha recua na tempestade
-assert len(m)==n
-for q,s,g,p in X: i=int(q/30*SR); s=s[:n-i]; fx[i:i+len(s),0]+=s*g*min(1,1-p); fx[i:i+len(s),1]+=s*g*min(1,1+p)
-x=m+fx*.75; x/=max(1,np.abs(x).max()/.97); B=os.path.expanduser("~/canal/web3/f_ilha/"); w=wave.open(B+"raw.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype("<i2").tobytes()); w.close()
-r=lambda f:subprocess.run(f"ffmpeg -hide_banner -i {B}{f} -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E ' I:|Peak:'",shell=True,capture_output=True,text=True).stdout
-g=-14-float(r("raw.wav").split("I:")[1].split()[0]); subprocess.run(["ffmpeg","-y","-v","error","-i",B+"raw.wav","-af",f"volume={g}dB,alimiter=limit=0.84:level=false","-ar",str(SR),B+"mix.wav"],check=True); print(g,r("mix.wav"))
+from dubla_som import fecha
+if __name__=="__main__": fecha("ilha",X,"serrou",[[1140,1180,1300,1330,1385,1430,1785,1800,1836,1850],[1,.5,.5,.7,.7,1,1,.6,.6,1]])

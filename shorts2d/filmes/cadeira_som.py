@@ -1,4 +1,4 @@
-# som da cadeira (filme inteiro): SEM voz; trilha já paga do `maquina` + efeitos feitos por código. 0 crédito
+# som da cadeira (filme inteiro): voz do Paulo (dubla.py); trilha já paga do `maquina` + efeitos feitos por código. 0 crédito
 from mina_som import *
 from remo_som import vento_s, splash
 N=1782; n=int(SR*N/30)
@@ -22,13 +22,5 @@ def apaga(): x=T(.9); return fade(norm(filt(np.sign(np.sin(6.2832*np.cumsum(220*
 def sirene_(d): x=T(d); return fade(norm(filt(np.sin(6.2832*np.cumsum(760+230*np.sin(6.2832*1.3*x))/SR)+.3*np.sin(6.2832*np.cumsum(1520+460*np.sin(6.2832*1.3*x))/SR),400,2600)),.1,.3)
 X+=[(603,voo(1.2),.16,0),(603,vento_s(5.4),.17,0),(626,ding(1760,1),.09,0),(672,voo(.35),.10,0),(674,dentes(2.7),.13,0),(684,arpejo((100,96,93),.09),.05,.2),(730,ding(520,.6),.07,0),(768,helice(2.7),.13,0),(802,ding(1400,.6),.06,-.2),(822,ding(620,.6),.10,-.2),(842,voo(.8),.14,.1),(842,vento_s(2.2),.12,0),(873,arpejo((79,84),.11),.08,.1),(909,vento_s(3.4),.09,0),(921,clique(),.24,.2),(924,voo(.4),.12,0),(949,tiro(),.34,.1),(951,estalo(),.34,0),(983,tiro(),.34,.1),(985,estalo(),.34,0),(999,ding(1980,.7),.08,0),(1014,vento_s(5.6),.15,0),(1014,voo(1.),.12,0),(1066,range_b(.3),.08,.1),(1068,ding(500,.5),.08,0),(1070,cai_s(1.5),.12,.1),(1104,ding(420,.7),.08,0),(1131,voo(.3),.09,0),(1138,dentes(.8),.07,0),(1180,voo(1.7),.18,0),(1184,cai_s(1.5),.06,0),(1234,impacto_s(.6),.32,0),(1234,choque(1.2),.24,0),(1236,range_(1.,150),.10,0),(1268,voo(.2),.07,0),(1284,clique(),.26,0),(1284,apaga(),.22,0),(1302,ding(480,.6),.07,0),(1326,range_(.4,170),.13,0),(1344,ding(1980,.8),.08,0),(1362,sirene_(1.6),.08,.3),(1368,ding(560,.6),.09,-.1),(1417,voo(.35),.10,0),(1424,range_b(.2),.03,.2),(1455,ding(1200,.6),.06,0),(1476,voo(.5),.12,0),(1523,voo(.4),.12,0),(1526,arpejo((79,84,88),.07),.09,0),(1552,voo(.3),.08,0),(1574,range_b(.25),.06,.1),(1576,impacto_s(.4),.18,0),(1581,range_b(.4),.07,.1),(1594,ding(480,.7),.08,0),(1624,voo(.5),.14,0),(1626,arpejo((84,88,91,96,100),.06),.12,0),(1664,voo(1.2),.17,0),(1674,arpejo((60,67,72,76,79,84),.08),.14,0),(1694,ding(2100,1),.08,0),(1733,voo(1.4),.20,0),(1733,vento_s(1.6),.07,0)]
 X+=[(q,passo_s(),.13 if i%2 else .10,(-1)**i*.1) for i,q in enumerate([1343,1350,1357,1364]+list(range(1642,1690,8)))]
-M=load(S.V+"maquina_mus.mp3"); print("trilha",len(M)/SR); c=int(44*SR); w_=int(3*SR); mo=lambda i:M[i:i+w_].mean(1) if M.ndim>1 else M[i:i+w_]
-# a trilha tem 55 s: repete um trecho no ponto que mais combina com ela mesma (emenda no compasso, aos 44 s)
-cor=lambda d:np.dot(mo(c),mo(c-d))/(np.linalg.norm(mo(c))*np.linalg.norm(mo(c-d))+1e-9)
-D=max(range(int(4.6*SR),int(14*SR),40),key=cor); D=max(range(D-40,D+41),key=cor); print("emenda",D/SR,cor(D)); q_=int(.25*SR); k_=np.sin(np.linspace(0,np.pi/2,q_))**2; k_=k_[:,None] if M.ndim>1 else k_
-M=np.concatenate([M[:c],M[c:c+q_]*(1-k_)+M[c-D:c-D+q_]*k_,M[c-D+q_:]]); m=mus(M,n); a=np.abs(m[:,0])>.02; m*=.12/np.sqrt((m[a]**2).mean()); fx=np.zeros((n,2))
-assert len(m)==n
-for q,s,g,p in X: i=int(q/30*SR); s=s[:n-i]; fx[i:i+len(s),0]+=s*g*min(1,1-p); fx[i:i+len(s),1]+=s*g*min(1,1+p)
-x=m+fx*.75; x/=max(1,np.abs(x).max()/.97); B=os.path.expanduser("~/canal/web3/f_cadeira/"); w=wave.open(B+"raw.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype("<i2").tobytes()); w.close()
-r=lambda f:subprocess.run(f"ffmpeg -hide_banner -i {B}{f} -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E ' I:|Peak:'",shell=True,capture_output=True,text=True).stdout
-g=-14-float(r("raw.wav").split("I:")[1].split()[0]); subprocess.run(["ffmpeg","-y","-v","error","-i",B+"raw.wav","-af",f"volume={g}dB,alimiter=limit=0.84:level=false","-ar",str(SR),B+"mix.wav"],check=True); print(g,r("mix.wav"))
+from dubla_som import fecha
+if __name__=="__main__": fecha("cadeira",X,"maquina",None)

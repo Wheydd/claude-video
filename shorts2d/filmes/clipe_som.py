@@ -1,4 +1,4 @@
-# som do clipe (filme inteiro): SEM voz; trilha já paga do `sabao` + efeitos feitos por código. 0 crédito
+# som do clipe (filme inteiro): voz do Paulo (dubla.py); trilha já paga do `sabao` + efeitos feitos por código. 0 crédito
 from mina_som import *
 from remo_som import vento_s, splash
 N=1680; n=int(SR*N/30)
@@ -18,8 +18,7 @@ X+=[(600,voo(.6),.14,0),(600,helice(1.75),.15,0),(638,ding(1400,.6),.07,0),(654,
  (1246,voo(.3),.10,0),(1262,estalo(),.22,0),(1264,ding(1760,1),.13,0),(1281,arpejo((91,88,84,81),.12),.07,.2),(1314,ding(2100,.8),.09,-.1),(1330,vento_s(2.5),.16,0),(1380,vento_s(.7),.08,.1),(1398,voo(.35),.12,0),(1414,estalo(),.22,0),(1416,ding(1980,1.2),.14,0),(1435,arpejo((79,84,88),.06),.09,-.1),(1456,voo(1.0),.18,0),(1470,arpejo((72,76,79,84,88,91,96),.06),.13,0),(1471,impacto_s(.6),.24,0),(1494,voo(.35),.12,0)]
 X+=[(1504+int(i*5.6),ding(880*2**(k/12),.45),.085,-.2+.03*i) for i,k in enumerate((0,2,4,5,7,9,11,12,14,16,17,19,21,23))]
 X+=[(1580,impacto_s(.7),.28,0),(1581,arpejo((84,88,91,96,100),.05),.13,0),(1604,voo(.5),.14,0),(1650,voo(.6),.12,0),(1660,clique(),.10,0)]
-m=mus(load(S.V+"sabao_mus.mp3"),n); a=np.abs(m[:,0])>.02; m*=.12/np.sqrt((m[a]**2).mean()); fx=np.zeros((n,2))
-for q,s,g,p in X: i=int(q/30*SR); s=s[:n-i]; fx[i:i+len(s),0]+=s*g*min(1,1-p); fx[i:i+len(s),1]+=s*g*min(1,1+p)
-x=m+fx*.75; x/=max(1,np.abs(x).max()/.97); B=os.path.expanduser("~/canal/web3/f_clipe/"); w=wave.open(B+"raw.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype("<i2").tobytes()); w.close()
-r=lambda f:subprocess.run(f"ffmpeg -hide_banner -i {B}{f} -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E ' I:|Peak:'",shell=True,capture_output=True,text=True).stdout
-g=-14-float(r("raw.wav").split("I:")[1].split()[0]); subprocess.run(["ffmpeg","-y","-v","error","-i",B+"raw.wav","-af",f"volume={g}dB,alimiter=limit=0.84:level=false","-ar",str(SR),B+"mix.wav"],check=True); print(g,r("mix.wav"))
+def passo_s(): x=T(.09); return norm(filt(R(len(x)),180,1400)*np.exp(-x*60))
+X+=[(q,passo_s(),.13 if i%2 else .10,(-1)**i*.1) for i,q in enumerate([292,298,304,441,447,452,1248,1254,1259,1332,1340,1348,1356,1363,1400,1406,1411])]
+from dubla_som import fecha
+if __name__=="__main__": fecha("clipe",X,"sabao",None)

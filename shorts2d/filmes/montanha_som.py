@@ -1,4 +1,4 @@
-# som da FILME do túnel na montanha: SEM voz; trilha já paga do `trilho` + efeitos feitos por código. 0 crédito
+# som da FILME do túnel na montanha: voz do Paulo (dubla.py); trilha já paga do `trilho` + efeitos feitos por código. 0 crédito
 from mina_som import *
 from remo_som import vento_s
 N=2080; n=int(SR*N/30)
@@ -31,14 +31,5 @@ X+=[(1838,range_b(.5),.09,-.2),(1853,impacto_s(.35),.26,-.2),(1854,arpejo((76,79
 X+=[(q,passo_s(),.11 if i%2 else .08,(-1)**i*.1) for i,q in enumerate(list(range(975,995,8))+list(range(1040,1073,8))+list(range(1150,1182,8))+list(range(1583,1614,8))+list(range(1882,1940,9)))]
 # batidas do laço final
 X+=[(q,eco(pica(),.18,.35,3),.28,.2) for q in (2049,2073)]
-if __name__=="__main__":
-    M=load(S.V+"trilho_mus.mp3"); print("trilha",len(M)/SR); c=int(44*SR); w_=int(3*SR); mo=lambda i:M[i:i+w_].mean(1)
-    # a trilha tem menos de 69 s: repete um trecho no ponto que mais combina com ela mesma
-    cor=lambda d:np.dot(mo(c),mo(c-d))/(np.linalg.norm(mo(c))*np.linalg.norm(mo(c-d))+1e-9)
-    D=max(range(int(N/30*SR)+SR-len(M),int(32*SR),40),key=cor); D=max(range(D-40,D+41),key=cor); print("emenda",D/SR,cor(D)); q_=int(.25*SR); k_=(np.sin(np.linspace(0,np.pi/2,q_))**2)[:,None]
-    M=np.concatenate([M[:c],M[c:c+q_]*(1-k_)+M[c-D:c-D+q_]*k_,M[c-D+q_:]])
-    m=mus(M,n); a=np.abs(m[:,0])>.02; m*=.12/np.sqrt((m[a]**2).mean()); q_=np.arange(n)/SR*30; m*=np.interp(q_,[690,705,758,767,790,805,835,850,935,945,968,980,1500,1523,1545,1560],[1,.6,.6,.12,.12,.9,.9,.45,.45,.10,.10,1,1,.35,.6,1])[:,None]; m[:200]*=np.linspace(0,1,200)[:,None]; assert len(m)==n; fx=np.zeros((n,2))
-    for q,s,g,p in X: i=int(q/30*SR); s=s[:n-i]; fx[i:i+len(s),0]+=s*g*min(1,1-p); fx[i:i+len(s),1]+=s*g*min(1,1+p)
-    x=m+fx*.75; x/=max(1,np.abs(x).max()/.97); B=os.path.expanduser("~/canal/web3/f_montanha/"); os.makedirs(B,exist_ok=True); w=wave.open(B+"raw.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype("<i2").tobytes()); w.close()
-    r=lambda f:subprocess.run(f"ffmpeg -hide_banner -i {B}{f} -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E ' I:|Peak:'",shell=True,capture_output=True,text=True).stdout
-    g=-14-float(r("raw.wav").split("I:")[1].split()[0])+.4; subprocess.run(["ffmpeg","-y","-v","error","-i",B+"raw.wav","-af",f"volume={g}dB,alimiter=limit=0.84:level=false","-ar",str(SR),B+"mix.wav"],check=True); print(g,r("mix.wav"))
+from dubla_som import fecha
+if __name__=="__main__": fecha("montanha",X,"trilho",[[690,705,758,767,790,805,835,850,935,945,968,980,1500,1523,1545,1560],[1,.6,.6,.12,.12,.9,.9,.45,.45,.10,.10,1,1,.35,.6,1]])

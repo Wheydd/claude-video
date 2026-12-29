@@ -506,3 +506,12 @@ Descartado: homem que comeu um avião (a checagem do Snopes não conseguiu confi
 - **Mão na dinamite**: bolinha simples embaixo do rótulo, sem dedos, "BUM!" inteiro à vista.
 - **Rio no abismo**: a câmera passa da beirada e mostra o que ELE vê; rio com margem verde, espuma e água correndo (`fita`, `agua`, `rx` em `abiC`).
 - Batidas (quadros, para o som): 17, 553, 1081+15i, 1408+15i, 1484, 1504, 1524, 2049, 2073; martelo 575 e 588.
+
+## DUBLAGEM dos 4 filmes (29/12/2026): cadeira, ilha, montanha, clipe
+- O dono escolheu os quatro. Vozes do Paulo JÁ GERADAS E PAGAS (2.100 créditos; saldo estimado ~23.115): `filmes/audio/metodo/{cadeira,ilha,montanha,clipe}_raw.mp3` + `_tempos.txt`. NÃO gerar de novo.
+- `filmes/dubla.py NOME [velocidade] [idx:segundos]`: casa a voz com o filme já animado (o filme estica/encolhe suavemente; grava `NOME_voz.js`). Usados: `cadeira 1.06`, `ilha 1.04`, `montanha 1.0 36:.45 38:.25`, `clipe 1.0`. Depois rodar `python3 NOME_som.py` (voz + trilha + efeitos, −14 LUFS).
+- Últimos quadros: cadeira 1905, ilha 1902, montanha 1979, clipe 1737. Render: `render2k.sh NOME_p ULTIMO ~/canal/web3/f_NOME/mix.wav saida.mp4`, um filme por vez.
+- Em `prova.sh`/render: quadro `100000+q` = quadro q do filme mudo sem legenda; `200000+q` = o mesmo com a câmera de CAPA (`capa` em `filme({...})`). Capas: cadeira 200951, ilha 201280, montanha 200768, clipe 201097 (`referencia/CAPA_*.jpg`).
+- Clipe: chegadas ANDANDO feitas (`chega` em `clipe_p.js`): moça no parque, ele no acampamento, na sala dos globos e na casa, prefeito na cidade.
+- Títulos, descrições e hashtags: `filmes/publicar_dublados.md`.
+- O filme antigo do ladrão poeta continua sem voz (ele não escolheu).
