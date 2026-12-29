@@ -516,3 +516,16 @@ Descartado: homem que comeu um avião (a checagem do Snopes não conseguiu confi
 - Títulos, descrições e hashtags: `filmes/publicar_dublados.md`.
 - O filme antigo do ladrão poeta continua sem voz (ele não escolheu).
 - AJUSTE DO DONO no túnel dublado (29/12): carro refeito e motorista dirigindo ("o personagem esta voando dentro do carro"). Novo `filmes/palco/carro.js` (`calhambeque(S)`: devolve `G, r` rodas, `aro` volante, `vento` cachecol, `vol(a)` ponto do aro para `maoEm`). REGRA: quem está num veículo fica ATRÁS da lataria (quadril escondido pela porta), balança junto com o carro e tem a mão no volante. Refeitos só os quadros 1100-1254 (`RESUME=1`); entrega `montanha_v2`.
+
+## 10 ROTEIROS NOVOS (29/12/2026): AGUARDAM escolha do dono; nada autorizado a gastar
+Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as regras que te mandei". Tudo junto em `filmes/roteiros_10.md`; textos em `filmes/audio/metodo/`. Ordem de aposta e cuidados:
+1. `bar`: 30/09/1956 e 04/10/1958; multa de 100 dólares; seis meses (juiz) no segundo. DRAMATIZADO: falas, vizinhança na janela. Omitido: ele tinha bebido (dizer ao dono).
+2. `porao`: Derinkuyu, 1963; ~85 m; até 20 mil pessoas é ESTIMATIVA; túnel de 8 a 9 km até Kaymakli; mais de 600 entradas; abandonada em 1923. DRAMATIZADO: lampião, ordem das salas.
+3. `lencol`: 16/09/1979; 850 m de algodão ("clube de acampamento"); queda a 180 m da fronteira em 03/07; terceiro balão; fogo, rasgo e gás acabando são reais; um quebrou a perna no pouso (não citado). Guardas olhando o pano no fim: DRAMATIZADO.
+4. `onibus`: 28/03/1947; Casa Branca, banho de mar e telegrama de 50 dólares constam nas matérias; versões divergem sobre o motivo (rotina, dívida de jogo) e sobre quem pagou fiança/advogado. Só resumo de busca: LER fonte antes de produzir.
+5. `galpao`: 2017; fotos com espuma de barbear e o pé; nº 1; uma noite, dez clientes vendados, comida pronta de 1 libra; alguns quiseram voltar. Números do ranking no meio: DRAMATIZADOS.
+6. `placa`: 05/08/2001, 9 meses; três equipes, cada uma achou que foi a outra; trocada em 2009 com a melhoria. Uma fonte diz que a descoberta foi anos depois. Tema já oferecido em 28/12.
+7. `pudim`: 12.150 potes, 25 centavos, 10 lojas, 3.140 dólares, 1.253.000 milhas (outra fonte: uns 2.500 dólares). DRAMATIZADO: pudim até o teto.
+8. `barril`: 24/10/1901, 63 anos. NÃO contar nem mostrar o teste feito com animal. Dizer que ela mesma desaconselhou repetir.
+9. `cortador`: 1994; 386 km; 8 km/h; 6 semanas. O irmão teve AVC. DRAMATIZADO: fila de carros buzinando.
+10. `bilhetes`: Virgínia, 1992; fontes DIVERGEM (5 milhões comprados ou todos os 7.059.052); usada a versão dos 5 milhões. Conferir em jornal da época antes de produzir. DRAMATIZADO: fila, procura do bilhete.
