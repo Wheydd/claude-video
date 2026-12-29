@@ -515,3 +515,4 @@ Descartado: homem que comeu um avião (a checagem do Snopes não conseguiu confi
 - Clipe: chegadas ANDANDO feitas (`chega` em `clipe_p.js`): moça no parque, ele no acampamento, na sala dos globos e na casa, prefeito na cidade.
 - Títulos, descrições e hashtags: `filmes/publicar_dublados.md`.
 - O filme antigo do ladrão poeta continua sem voz (ele não escolheu).
+- AJUSTE DO DONO no túnel dublado (29/12): carro refeito e motorista dirigindo ("o personagem esta voando dentro do carro"). Novo `filmes/palco/carro.js` (`calhambeque(S)`: devolve `G, r` rodas, `aro` volante, `vento` cachecol, `vol(a)` ponto do aro para `maoEm`). REGRA: quem está num veículo fica ATRÁS da lataria (quadril escondido pela porta), balança junto com o carro e tem a mão no volante. Refeitos só os quadros 1100-1254 (`RESUME=1`); entrega `montanha_v2`.

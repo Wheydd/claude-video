@@ -13,4 +13,4 @@ export const tunel = { vivo: 1, w: 1.04, roupa: "#f2b43c", sob: INK, olhoY: 0, b
 // motorista da estrada nova: touca de couro, óculos de dirigir, cachecol verde
 export const motorista = { vivo: 1, w: 1, roupa: "#e8e0d0", sob: INK, olhoY: 0, bocaY: 42, lz: "#fff0c8", oculos: "#c88a3c",
   cabelo: (g, fx) => { forma(g, [[-108, -14], [-112, -60], [-84, -104], [-34, -122], [34, -122], [84, -104], [112, -60], [108, -14], [70, -50], [0, -60], [-70, -50]], "#7a4632", 11, (g) => luzP(g, [[-90, -66], [-50, -100], [10, -108]], .5, 9)); },
-  sobre: (g, o) => forma(g, [[-66, -156], [66, -156], [70, -122], [-70, -122]], "#2fb47c", 8) };
+  sobre: (g, o) => forma(g, [[-66, -156], [66, -156], [70, -122], [-70, -122]], "#ff4a3c", 8) };
