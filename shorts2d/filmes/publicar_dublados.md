@@ -32,3 +32,8 @@ Descrição: Em 1992, um grupo de 2.500 sócios tentou comprar todas as combina�
 Título: Ele desafiou o homem MAIS RÁPIDO do velho oeste 🤠🔫
 Descrição: A bala voou direto na cara dele… e ficou lenta. Ninguém nunca tinha vencido esse homem. Só que alguém no bar viu tudo. Repare em quem serve o café. História de ficção.
 #shorts #velhooeste #faroeste #duelo #cowboy #pistoleiro #animacao #historia #plottwist #ficcao
+
+# A mosca no mictório (história INVENTADA, ideia real: não dizer "história real")
+Título: Ele pintou uma MOSCA no mictório… e o chefe SURTOU 🪰🚽
+Descrição: Mil homens por dia, e nenhum com mira. Placa não resolveu, seta não resolveu, cartaz não resolveu. Aí ele pegou um pincel. História inventada, inspirada em um fato real: um aeroporto da Holanda usou mesmo moscas desenhadas nos mictórios.
+#shorts #curiosidades #mosca #aeroporto #holanda #psicologia #ideiagenial #animacao #historia #plottwist
