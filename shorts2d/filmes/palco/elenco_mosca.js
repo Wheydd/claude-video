@@ -1,6 +1,6 @@
 // elenco_mosca.js: o faxineiro, o chefe do aeroporto e os viajantes de A MOSCA NO MICTÓRIO. Únicos deste vídeo; ninguém é retrato de gente real.
 import { INK, forma, fio, pena, grad } from "./gente.js"; import { TAU, hs } from "./palco.js"; import { luzP } from "./elenco_mina.js";
-const B0 = { longo: 62, estica: 18, cab: .93, vivo: 1 };
+const B0 = { pernaT: "#3a2e54", longo: 62, estica: 18, cab: .93, vivo: 1 };
 const bola = (g, x, y, r, c, w = 7) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); if (w) { g.lineWidth = w; g.strokeStyle = INK; g.stroke(); } };
 const mechas = (g, L, c, w = 7) => { for (const P of L) pena(g, P, w, c); };
 const nuca = (g, c, l = "rgba(255,235,200,.22)") => forma(g, [[-104, -50], [-107, 6], [-92, 52], [-54, 78], [0, 84], [54, 78], [92, 52], [107, 6], [104, -50]], c, 8, (g) => { for (let i = -5; i < 6; i++) pena(g, [[i * 19, -40], [i * 18, 10], [i * 15, 72 - Math.abs(i) * 5]], 6, i % 2 ? l : "rgba(40,8,30,.28)"); });
