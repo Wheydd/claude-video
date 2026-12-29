@@ -555,3 +555,10 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - **Barba** (o dono reprovou a faixa lisa de borda reta, "parece colada na cara"): nasce das costeletas embaixo do chapéu/cabelo, contorna a bochecha, junta no bigode, tem fios e tufos e PASSA do queixo com pontas. Modelo: `amigo` em `elenco_lencol.js` (gancho `barba`, desenhado por cima do contorno da cabeça).
 - **Cabeça RETA** (dono, 29/12/2026: "parece que tem a cabeça torta, sempre de lado"): o motor entortava em três lugares (oval inclinada com queixo puxado, giro ao olhar de lado, `ht` das poses). Agora oval simétrica e em pé; só o ROSTO desliza para o lado que olha. `ht` vale 30% e serve só para um gesto pequeno e rápido.
 - 29/12/2026: `lencol` (balão) e `bilhetes` (loteria) GRAVADOS em 2K com cabelo, barba e cabeça novos; conferidos e entregues ao dono.
+
+## DUELO (29/12/2026): "O saque mais rápido do velho oeste". PRÉVIA inteira feita, SEM VOZ, 0 crédito; AGUARDA o dono
+- Pedido dele: dois cowboys, a bala fica lenta perto do Rápido, o Bravo fica furioso, câmera entrando na arma. "Pode enfeitar". História INVENTADA: NÃO usar "história real" nem #historiareal.
+- Enfeites: caneca de café, parede "DERROTADOS: 99" que vira 100, moradores se escondendo, balas catadas na caneca, óculos pintado com café, bandeirinha TCHAU!, e a colher no coldre (aparece desde a primeira cena; é a surpresa do final).
+- Arquivos: `palco/duelo_p.js` (1700 quadros, 56,7 s), `elenco_duelo.js`, `pecas_duelo.js` (`revolver` 3D com cão/tambor/gatilho por `gat(k)`, `bala`, `fachada`, `chapeu3`, `feno`, `caneca`), `duelo_som.py` (trilha antiga `mina`, emendada aos 51,9 s), texto em `audio/metodo/duelo.txt`.
+- Título: "Ele desafiou o MAIS RÁPIDO do velho oeste... e se deu MAL 🤠🔫".
+- Falta: aprovação, voz do Paulo (só com autorização), encaixe com `dubla.py`, render 2K, capa.
