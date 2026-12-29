@@ -590,9 +590,13 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - PRÓXIMO PASSO: perguntar se conseguiu ativar os recursos avançados. Para vídeo novo, mandar temas para ELE escolher (ainda livres em `filmes/roteiros_10.md`: 1, 2, 4, 5, 6, 7, 8 e 9).
 - Chat 8 aberto em 29/12/2026. `instalar.sh` agora também baixa o `three.module.js` 0.170 (faltava em máquina nova e o motor `palco/` não rodava); testado com quadros do duelo.
 
-## FICÇÃO COM BASE REAL e roteiro `mosca` (29/12/2026, chat 8): AGUARDA aprovação do texto; nada autorizado a gastar
+## FICÇÃO COM BASE REAL e roteiro `mosca` (29/12/2026, chat 8): texto APROVADO; nada autorizado a gastar
 - Pedido do dono: "oque acha de começarmos a fazer roteiros fictício?" e, sobre a referência "The Fly That Cleaned an Airport" (@mowgli5046; gravação de 72 s SEM áudio, lida pela legenda), "eu queria fazer esse roteiro que te mandei agora".
 - Texto: `filmes/audio/metodo/mosca.txt`. História e piadas NOSSAS. NÃO copiar da referência: equipe jogando cartas no balde, contador de horas secas, placa "WE AIM TO PLEASE", régua, reação dos passageiros em fila, chefe mirando escondido no final, faxineiro de verde com bigode.
 - Fatos: moscas no aeroporto Schiphol (Holanda), anos 1990, são reais; ideia atribuída a Jos van Bedaf, da limpeza; 80% é estimativa do próprio aeroporto, sem estudo publicado (por isso "contam que"). INVENTADO: ameaça de demissão, noite pintando, mictório apagado, crédito roubado, mosca na mesa. Na descrição: "inspirado em fato real"; não usar #historiareal.
 - A mosca é PINTADA, parada: não fere a regra de não ter animais. Banheiro sempre de costas ou do peito para cima; nada de corpo à mostra; água azul só no esquema.
 - Outras ideias enviadas: espelho do elevador (história famosa, origem não confirmada), malas do aeroporto (não confirmada), faixa de pedestre 3D (Ahmedabad, Índia; real), volta do dono do bar do duelo (ficção), vendedor de guarda-chuva que fazia chover (ficção).
+- 29/12/2026, dono: "Faz o da mosca e o do vendedor de guarda chuva,acho que vai ficar lindo o visual". Nenhum gasto autorizado.
+- MOSCA, prévia inteira SEM VOZ (0 crédito): `palco/mosca_p.js` (2331 quadros, 77,7 s), `elenco_mosca.js`, `pecas_banheiro.js` (mictório, poças, corredor, saguão, Holanda, corte com jato), `mosca_som.py` (trilha já paga do `remo`). Tempos de SEG estimados até existir voz. Título: "Ele pintou uma MOSCA no mictório… e o chefe SURTOU 🪰🚽". Capa: quadro 200080.
+- FERRAMENTAS: `dubla_som.previa(nome,N,X,trilha)` faz o som de prévia sem voz; `LARG=720 bash render2k.sh NOME ULTIMO audio saida 4` renderiza prévia leve com 4 processos (render em segundo plano).
+- GUARDA-CHUVA: roteiro escrito em `filmes/audio/metodo/guardachuva.txt` (ficção total, cerca de 208 palavras), AGUARDA o ok do dono. O vizinho que faz barcos no deserto aparece desde o começo e é quem roubou a alavanca; o final emenda no começo.
