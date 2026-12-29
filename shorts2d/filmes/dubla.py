@@ -6,7 +6,7 @@ A=os.path.dirname(os.path.abspath(__file__)); n=sys.argv[1]; vel=float(sys.argv[
 js=open(f"{A}/palco/{n}_p.js").read(); bl=js[js.index("const SEG = "):js.index("\nfilme({")]; SEG=[(float(a),float(b),s) for a,b,s in re.findall(r'\[([\d.]+), ([\d.]+), "([^"]+)"\]',bl)]; N=int(re.search(r"\bN = (\d+)",js).group(1))
 raw=subprocess.run(["ffmpeg","-v","error","-i",V+n+"_raw.mp3","-ac","1","-ar",str(SR)]+(["-af",f"atempo={vel}"] if vel!=1 else [])+["-f","f32le","-"],capture_output=True,check=True).stdout; v=np.frombuffer(raw,"f4")
 W=[(w,float(t)/vel) for w,t in re.findall(r"(\S+)\[([\d.]+)\]",open(V+n+"_tempos.txt").read())]
-NUM={"250":"duzentasecinquenta","42":"quarentaedois","14":"catorze","18":"dezoito","100":"cem","800":"oitocentos","5":"cinco","10":"dez","500":"quinhentos","1500":"milequinhentos"}
+NUM={"7":"sete","1":"um","2":"duas","3":"tres","4":"quatro","6":"seis","250":"duzentasecinquenta","42":"quarentaedois","180":"centoeoitenta","14":"catorze","18":"dezoito","100":"cem","800":"oitocentos","5":"cinco","10":"dez","500":"quinhentos","1500":"milequinhentos"}
 def nz(s): s="".join(c for c in unicodedata.normalize("NFD",s.lower()) if c.isalnum() and ord(c)<128); return NUM.get(s,s)
 k=441; e=np.sqrt(np.convolve(v[:len(v)//k*k].reshape(-1,k).__pow__(2).mean(1),np.ones(3)/3,"same"))+1e-7; d=20*np.log10(e); som=d>np.percentile(d,80)-26
 def acha(t): # se cai no silêncio, vai até o começo da fala
