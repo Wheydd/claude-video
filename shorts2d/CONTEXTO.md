@@ -651,3 +651,9 @@ Ele não escolheu nenhum das 10 ideias nem da série "Seu trabalho é…". Mudan
 - FICÇÃO (nunca chamar de história real): `buraco` (buraco pintado na rua), `cela` (túnel da prisão sai no cofre), `sino` (sino embaixo do lago avisa da barragem), `muro` (muro em volta do carro do vizinho).
 - LENDA: `portao` (forte vazio, China; o episódio famoso é do romance do século 14, sem registro oficial; números de soldados são nossos). Dizer "lenda".
 Se ele recusar de novo: perguntar o TIPO de história antes de escrever mais.
+
+## FILME `cela` ("O túnel da prisão", FICÇÃO): escolhido em 30/12/2026 ("Pode fazer o da prisão")
+Prévia inteira no ESTILO OFICIAL, SEM voz, 0 crédito (1854 quadros, 61,8 s). Arquivos: `filmes/palco/cela_p.js` (cenas, legendas, atuação), `pecas_cela.js` (cela, túnel, pátio, cozinha, cofre, foto), `elenco_cela.js` (preso, guarda, diretor, gerente, cozinheiro), `estilo.js` (câmera/atuação/luz comuns), `filmes/cela_som.py` (trilha já paga `castelo` + efeitos de código). Texto: `filmes/audio/metodo/cela.txt`.
+- Tempos das legendas são ESTIMADOS: reajustar `SEG`/`TOM` à voz quando existir.
+- FALTA, só depois do ok dele: voz (dizer custo e saldo antes; as de 60 a 80 s custaram cerca de 570 a 585 créditos), 2K, capa (`capa: null` por enquanto), título/descrição/hashtags. Nada autorizado a gastar. Nunca chamar de história real.
+- Truques: luz do corredor é `foco` (a lâmpada de ponto vazava pela parede); `pd()` recoloca a pedra no lugar em toda cena; terra e moedas voam baixo para não tapar o rosto.

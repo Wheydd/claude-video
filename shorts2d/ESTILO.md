@@ -22,3 +22,6 @@ MUDOU: cabeça inclinada agora PODE (10 a 20 graus, rápido, e volta). Parada to
 ## Conferência antes de entregar
 Folha de quadros a cada ~0,5 s e dos impactos a cada 2 quadros; comparar lado a lado com o vídeo-exemplo; checar peça atravessando peça, objeto tapando rosto, carro/pessoa fora do quadro e legenda no tempo; vídeo decodifica sem erro; som em -14 LUFS.
 Custo de tempo: bem mais pesado que o estilo antigo por quadro. Prévia em 540 ou 720; 2K só depois do ok dele.
+
+## Peças prontas para filme novo
+`filmes/palco/estilo.js` exporta `camara, atua2, HORA, luzes, VIS`: importar daí, não copiar. `ator_rod.js` agora tem pernas (`a.pernas`, `passo(fase, dir)`, `a.perfil`). Modelo de filme completo no estilo: `cela_p.js`; paredes de pedra: `parede()` em `pecas_cela.js`.
