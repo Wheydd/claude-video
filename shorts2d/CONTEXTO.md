@@ -637,3 +637,11 @@ Histórias reais, conferidas só por resumo de busca (LER as fontes antes do rot
 8. `boneco` homem que bate carro de propósito (EUA; 998 batidas até fev/2015, Guinness; só arranhões). Parecida demais com a prova: cuidar para não repetir a referência.
 9. `esgoto` mergulhador de esgoto (Cidade do México; desde 1983; no escuro, pelo tato; peças de carro). NÃO citar corpos nem animais.
 10. `telhado` bairro falso em cima da fábrica (Seattle, 2ª Guerra; casas e árvores de mentira, mais baixas que uma pessoa; atores passeando). Data diverge (1942 ou 1944).
+
+## 5 ROTEIROS NOVOS no estilo oficial, série "Seu trabalho é…" (30/12/2026): AGUARDAM escolha/ajuste do dono; nada autorizado a gastar
+Pedido: "Escreva novos roteiros, diferentes" (diferentes das 10 ideias acima). Textos em `filmes/audio/metodo/`; a última linha emenda na primeira (laço). Fatos só por resumo de busca: LER fonte antes de produzir.
+- `lampada`: torre de TV desativada em Salem, Dakota do Sul, 457 m, vídeo de 2014. DRAMATIZADO: vento, lembrar no topo, segunda torre. NÃO dizer o pagamento de 20 mil dólares (sem confirmação).
+- `despertador`: knocker-up inglês; vara, zarabatana de ervilha (Mary Smith), só saía com o cliente de pé, durou até o começo dos anos 70. DRAMATIZADO: grito do cliente, desconto da fábrica; "quem acorda" vem de um trava-língua da época.
+- `elevador`: Empire State, 28/07/1945, B-25 na neblina, 75 andares, recorde Guinness; voltou em 5 meses de muletas e subiu até o topo. 14 MORTOS: tom sério, sem piada na batida, dizer na descrição. Fontes divergem sobre em qual elevador ela caiu; CONFERIR.
+- `nada`: homem de Tóquio que se aluga desde 2018; tchau na estação, moça do site de casamento, recusa faxina, 4 mil clientes. Pessoa VIVA: sem nome e sem rosto parecido. A frase do chefe pensando na conta é piada.
+- `empurrador`: oshiya; 221% da capacidade em 1975 (Wikipedia). DRAMATIZADO: gravata, final, motivo da vergonha.
