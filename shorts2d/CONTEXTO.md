@@ -657,3 +657,4 @@ Prévia inteira no ESTILO OFICIAL, SEM voz, 0 crédito (1854 quadros, 61,8 s). A
 - Tempos das legendas são ESTIMADOS: reajustar `SEG`/`TOM` à voz quando existir.
 - FALTA, só depois do ok dele: voz (dizer custo e saldo antes; as de 60 a 80 s custaram cerca de 570 a 585 créditos), 2K, capa (`capa: null` por enquanto), título/descrição/hashtags. Nada autorizado a gastar. Nunca chamar de história real.
 - Truques: luz do corredor é `foco` (a lâmpada de ponto vazava pela parede); `pd()` recoloca a pedra no lugar em toda cena; terra e moedas voam baixo para não tapar o rosto.
+- Prévia 720 com proporção de adulto ENTREGUE em 30/12/2026; aguardando o ok dele para a voz (ainda sem autorização de gasto).
