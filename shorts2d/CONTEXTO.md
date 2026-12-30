@@ -624,3 +624,16 @@ Pedido: "Faça uma prova exatamente igual a da referência, aí podemos ver se p
 - `VIS.linha` .32: carro quase sem traço preto, só o personagem tem contorno grosso (é o que separa os dois na referência).
 - APROVADA pelo dono como modelo de TODOS os próximos vídeos (30/12/2026): ver `ESTILO.md`. 3ª versão: `carros.js` (carros entortados por função, chapa vincada), `pincel` no motor, atuação casada quadro a quadro.
 - Ainda abaixo da referência: forma dos carros mais simples, amassado mais mole, textura pintada, capim/fundo.
+
+## 10 ideias para o 1º vídeo no ESTILO OFICIAL (30/12/2026): AGUARDAM escolha do dono; nada autorizado a gastar
+Histórias reais, conferidas só por resumo de busca (LER as fontes antes do roteiro). Em ordem de aposta:
+1. `ponte` ônibus que pulou a ponte (Londres, 30/12/1952; linha 78; vigia não avisou; vão ~1 a 2 m; 20 passageiros; cobrador quebrou a perna, 12 leves; prêmio de 10 libras e um dia de folga; uma fonte fala em mais 35). towerbridge.org.uk/stories/bus-jump
+2. `semninguem` trem de carga sem maquinista (Ohio, 15/05/2001; 47 vagões, ~105 km, ~80 km/h; outra locomotiva engatou por trás; um homem correu e subiu; sem feridos graves). Velocidade diverge. Wikipedia CSX 8888.
+3. `janela` piloto sugado pela janela (Reino Unido, 10/06/1990; preso pelas pernas ~20 min; parafusos errados; voltou a voar meses depois; ninguém morreu). Wikipedia BA 5390.
+4. `foguete` homem no trenó-foguete (EUA, 10/12/1954; 1.017 km/h, parou em 1,4 s; cegueira temporária; ajudou a segurança de cintos e assentos: conferir). af.mil
+5. `incendio` fogo apagado com explosão (Argélia, 1961-62; chama ~140 m; cerca de 5 meses; datas divergem). Wikipedia Devil's Cigarette Lighter.
+6. `abridor` ponte que arranca teto de caminhão (Durham, EUA; 150 batidas em 140 meses; subiu 20 cm em 2019 e continua). 11foot8.com
+7. `iceberg` laçar iceberg (Terra Nova, Canadá; puxão de 70 a 100 t, devagar e de lado, só desvia). legionmagazine.com/iceberg-wranglers
+8. `boneco` homem que bate carro de propósito (EUA; 998 batidas até fev/2015, Guinness; só arranhões). Parecida demais com a prova: cuidar para não repetir a referência.
+9. `esgoto` mergulhador de esgoto (Cidade do México; desde 1983; no escuro, pelo tato; peças de carro). NÃO citar corpos nem animais.
+10. `telhado` bairro falso em cima da fábrica (Seattle, 2ª Guerra; casas e árvores de mentira, mais baixas que uma pessoa; atores passeando). Data diverge (1942 ou 1944).
