@@ -4,7 +4,7 @@ Palavras do dono: "Faça todas as melhorias que achar necessárias, e depois dei
 O exemplo é um ESTUDO: a encenação veio do vídeo de outro canal, então NÃO se publica. "Igual" = mesmo estilo e nível, sempre com história, cena, personagem e objetos NOSSOS.
 
 ## O que não muda (regras do dono que continuam)
-Sem animais; mão de bolinha sem dedos; ferramenta sempre encostada na mão; nada na frente do rosto; andar de perfil; sem nome próprio; não pedir inscrição; ficção não é chamada de história real; voz do Paulo sem sussurro; nada pago sem custo, saldo e ok; laço no fim; entrega em 2K com capa, título, descrição e hashtags.
+Sem animais; mão de bolinha sem dedos; ferramenta sempre encostada na mão; nada na frente do rosto; andar de perfil, com corpo, pernas e OLHAR para o lado em que se move (nunca de costas: conferir contra o fundo); sem nome próprio; não pedir inscrição; ficção não é chamada de história real; voz do Paulo sem sussurro; nada pago sem custo, saldo e ok; laço no fim; entrega em 2K com capa, título, descrição e hashtags.
 MUDOU: cabeça inclinada agora PODE (10 a 20 graus, rápido, e volta). Parada torta o tempo todo, não.
 
 ## Receita
