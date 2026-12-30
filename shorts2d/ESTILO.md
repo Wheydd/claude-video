@@ -28,3 +28,4 @@ Custo de tempo: bem mais pesado que o estilo antigo por quadro. Prévia em 540 o
 
 ## REGRA DO DONO (30/12/2026): personagem tem PROPORÇÃO DE ADULTO
 "Os personagens parecem crianças, estão muito baixos." Todo personagem usa `ad: 1` no elenco (`ator_rod.js`: cabeça .72, tronco 1.22 mais alto, pernas compridas, cerca de 1,80 m). `at(..., m = .568)`; em pé o centro da cabeça fica a 1,43 m; passo de .31 m. Conferir sempre com porta, cama e balcão ao lado. Cabeça gigante com corpo curto só se for criança na história.
+Corpo SEMPRE inteiro: todo plano em que o fim do tronco aparece tem pernas (em pé `EMPE`, ajoelhado `JOE`, sentado `SENTA`, com o pé no chão). Sentado: ator NA FRENTE da beirada do móvel, nunca com a perna entrando nele. Mão segurando placa/objeto: cor do objeto diferente da mão, para a mão aparecer.
