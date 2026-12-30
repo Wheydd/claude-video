@@ -1,6 +1,6 @@
-# som da PRÉVIA do filme `cela` (sem voz): trilha já paga do `castelo` + efeitos feitos por código (0 crédito)
+# som do filme `cela` (voz do Paulo): trilha já paga do `castelo` + efeitos feitos por código (0 crédito)
 from clipe_som import *
-from dubla_som import previa
+from dubla_som import fecha, previa
 from guardachuva_som import moedas, P, bate, trovao
 N=1854
 def raspa(d=.28): x=T(d); return fade(norm(filt(R(len(x)),700,3600)*np.exp(-x*9)*(.6+.4*np.sin(6.2832*38*x))),.01,.06)
@@ -24,4 +24,4 @@ X+=[y for i,q in enumerate((1252,1270,1286,1300,1312,1322)) for y in ((q,range_(
 X+=[(1424+i*4,clique(),.24,0) for i in range(5)]+[(1446,range_(.6,70),.20,0),(1454,impacto_s(.5),.26,0),(1464,impacto_s(.7),.34,0),(1468,arrasta(1.5),.20,0),(1490,voo(.6),.14,0),(1512,ding(330,.6),.10,0),(1534,ding(262,.8),.10,0),(1546,impacto_s(.6),.24,0),(1564,tang(700),.24,0),(1565,moedas(.6,14),.18,0)]
 X+=[(1580,voo(.3),.08,0),(1589,flash(),.26,0),(1617,flash(),.26,0),(1638,voo(.3),.08,0),(1650,impacto_s(1.0),.46,0),(1650,tang(330),.34,0),(1678,voo(.3),.08,0),(1688,madeira(.5),.14,0),(1690,range_(.4,130),.12,0),(1716,voo(.3),.07,.2),(1738,arrasta(.4),.18,.2),(1749,clique(),.18,.2),(1750,ding(1047,.7),.10,0)]
 X+=[(1782,voo(.25),.08,0),(1792,voo(.25),.12,0),(1799,tang(2100),.12,.1),(1800,arpejo((72,76,79),.06),.09,0),(1820,arrasta(.5),.22,.1),(1832,voo(.8),.18,0)]
-if __name__=="__main__": previa("cela",N,X,"castelo",env=([0,626,630,664,798,801,1106,1110,1216,1638,1660,1750,1854],[1,1,.35,.9,.8,1.15,1,.6,.9,.6,.55,.9,1]))
+if __name__=="__main__": fecha("cela",X,"castelo",([0,626,630,664,798,801,1106,1110,1216,1638,1660,1750,1854],[1,1,.35,.9,.8,1.15,1,.6,.9,.6,.55,.9,1]))

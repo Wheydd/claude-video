@@ -42,3 +42,8 @@ Descrição: Mil homens por dia, e nenhum com mira. Placa não resolveu, seta n�
 Título: Ele fez CHOVER no deserto pra vender GUARDA-CHUVA ☔🏜️
 Descrição: Dez anos vendendo guarda-chuva numa cidade onde nunca chove. Aí ele construiu uma máquina de fazer chuva… e alguém sumiu com a alavanca. Repare no vizinho desde o começo. História de ficção.
 #shorts #guardachuva #chuva #deserto #invencao #carma #plottwist #animacao #historia #ficcao
+
+# O túnel da prisão (história INVENTADA: não dizer "história real")
+Título: Ele cavou 10 ANOS pra fugir… e saiu no PIOR lugar 🥄💰
+Descrição: Dez anos, quarenta colheres e um túnel secreto atrás da cama. Aí a colher bateu em metal. Você largaria o ouro pra voltar? Comenta aí! 👇 História de ficção.
+#shorts #prisao #fuga #tunel #ouro #cofre #plottwist #animacao #historia #ficcao
