@@ -615,3 +615,11 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - GUARDA-CHUVA DUBLADO (30/12/2026; dono: "Pode dublar"): voz do Paulo gerada e PAGA (698,5 créditos; saldo ~20.009): `filmes/audio/metodo/guardachuva_raw.mp3` + `_tempos.txt`; NÃO gerar de novo. `dubla.py guardachuva 1.08`; `guardachuva_som.py` já usa `fecha`. 2451 quadros (81,7 s). Texto em `filmes/publicar_dublados.md`. Capa: quadro 201320.
 - GUARDA-CHUVA FINAL 2K ENVIADO (30/12/2026): 1440x2560, 81,7 s, −13,9 LUFS. Espera a opinião do dono. Render 2K: um processo de 4 cai no meio; dividir o que falta em faixas com `RESUME=1` e portas diferentes.
 - REFERÊNCIA DA RODOVIA (30/12/2026): dono pediu análise quadro a quadro "para replicarmos" voz, textura, sombra, 3D e atuação. Está em `ANALISE_rodovia.md`; LER antes do próximo filme. Pendente: ele decidir se libera a cabeça inclinada; próximo passo proposto é uma prova curta sem gasto.
+
+## PROVA DE NÍVEL: rodovia (30/12/2026) — só teste, NÃO PUBLICAR
+Pedido: "Faça uma prova exatamente igual a da referência, aí podemos ver se podemos chegar nesse nível". 399 quadros (13,3 s), 0 crédito, sem voz.
+- `filmes/palco/provarod_p.js` (planos A batida, B cabine de dia, C retrovisor dia→noite, D noite + batida), `pecas_rodovia.js` (casco por seções, picape, sedã que amassa, cabine, sanfona, estrada, retrovisor com imagem viva), `ator_rod.js` (personagem novo: cabelo com atraso, 14 olhos/9 bocas, cabeça que inclina), `provarod_som.py`.
+- `filme({capAlt, capEsc})` novo em `base.js`: altura e tamanho da legenda (padrão igual ao de antes).
+- `VIS.linha` .32: carro quase sem traço preto, só o personagem tem contorno grosso (é o que separa os dois na referência).
+- Cabeça inclinada foi liberada SÓ nesta prova; nos filmes do canal vale a regra antiga até ele dizer.
+- Ainda abaixo da referência: forma dos carros mais simples, amassado mais mole, textura pintada, capim/fundo.
