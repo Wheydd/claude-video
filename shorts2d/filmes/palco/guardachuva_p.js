@@ -6,9 +6,9 @@ const K = { vend: [E.vend, 1.62], viz: [E.viz, 1.70], pad: [E.padeiro, 1.58], mo
 const mao = (L, id, p, q, bx = 0) => maoEm(L, [p[0], p[1] + .045, p[2]], K[id][1], q, -LG + bx), mundo = (L, id, p, a, fr = .1, bx = 0) => mundoB(L, p, K[id][1], [a[0], a[1] - LG + bx], fr);
 const g1 = (v, L, id, p, olha, o, res = 2) => gente(v, L, id, K[id][0], p, olha, { F: o.F, seed: id.length * 5 + id.charCodeAt(1), ...o }, { alt: K[id][1], res });
 const cid = (F, k = 0, n = 0, m) => { const v = cenaB("cid", Q.cidade); for (const b of Object.values(v.p)) { b.o.visible = b.s.visible = false; if (b.sc) b.sc([0, -9, 0], CH, 0); } v.pro ||= {}; for (const q in v.pro) v.pro[q].visible = false; v.clima(F, k, n, m); v.luz = k > .4 ? TEMP : DIA; if (n > .05) v.luz = { ...v.luz, chao: { ...CH, k: 0 } }; return v; };
-const obj = (v, k, fn) => { const o = v.pro[k] ||= fn(v.S); o.visible = true; return o; };
+const obj = (v, k, fn) => { let o = v.pro[k]; if (!o) { o = v.pro[k] = fn(v.S); if (v.env) Q.usaE(v.S, v.env); } o.visible = true; return o; };
 // guarda-chuva aberto na mão: volta a pose do braço; ângulo r inclina
-const abre = (v, L, id, p, h = [92, -92], { c = 0, ouro = 0, r = 0, s = 1.12, raio = .66, chave = id } = {}) => { const o = obj(v, "g" + chave + c + ouro, (S) => Q.guarda(S, Q.CORES[c], { r: raio, ouro })), q = mundo(L, id, p, h, .06); o.position.set(...q); o.rotation.set(0, .3, r); o.scale.setScalar(s); if (ouro && !o.env) { o.env = 1; Q.usaE(v.S, v.env); } return o; };
+const abre = (v, L, id, p, h = [92, -92], { c = 0, ouro = 0, r = 0, s = 1.12, raio = .66, chave = id } = {}) => { const o = obj(v, "g" + chave + c + ouro, (S) => Q.guarda(S, Q.CORES[c], { r: raio, ouro })), q = mundo(L, id, p, h, .06); o.position.set(...q); o.rotation.set(0, .3, r); o.scale.setScalar(s); if (!o.env) { o.env = 1; Q.usaE(v.S, v.env); } return o; };
 const andando = (x, d, alt, br = 1, amp = 1.12) => { const w = anda0(x, d, alt, br, amp), h = (q) => [q[0] * 1.5, q[1] - 14], b = w.sobe / 13; return { ...w, ...(w.hL ? { hL: h(w.hL), hR: h(w.hR) } : {}), lean: d * (.07 + .03 * b), ht: d * .05 * (b - .5) }; };
 const corre = (s, d = 1, fase = 0) => ({ ...correndo(s / 1.25 + fase, d), costas: false });
 // a chuva some perto da lente e o fim da tomada é sempre igual
