@@ -37,3 +37,8 @@ Descrição: A bala voou direto na cara dele… e ficou lenta. Ninguém nunca ti
 Título: Ele pintou uma MOSCA no mictório… e o chefe SURTOU 🪰🚽
 Descrição: Mil homens por dia, e nenhum com mira. Placa não resolveu, seta não resolveu, cartaz não resolveu. Aí ele pegou um pincel. História inventada, inspirada em um fato real: um aeroporto da Holanda usou mesmo moscas desenhadas nos mictórios.
 #shorts #curiosidades #mosca #aeroporto #holanda #psicologia #ideiagenial #animacao #historia #plottwist
+
+# O vendedor de guarda-chuva (história INVENTADA: não dizer "história real")
+Título: Ele fez CHOVER no deserto pra vender GUARDA-CHUVA ☔🏜️
+Descrição: Dez anos vendendo guarda-chuva numa cidade onde nunca chove. Aí ele construiu uma máquina de fazer chuva… e alguém sumiu com a alavanca. Repare no vizinho desde o começo. História de ficção.
+#shorts #guardachuva #chuva #deserto #invencao #carma #plottwist #animacao #historia #ficcao
