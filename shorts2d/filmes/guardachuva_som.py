@@ -1,7 +1,7 @@
 # som do GUARDA-CHUVA: trilha já paga do `pepita` + chuva, trovão, moedas e água feitos por código (0 crédito)
 from clipe_som import *
 from dubla_som import fecha, previa
-N=2364
+N=2620
 def chuva(d,g=1): x=T(d); y=norm(filt(R(len(x)),900,7000)); p=norm(filt(R(len(x))*(rng.random(len(x))>.9985),600,5000)); return fade(norm(y*.6+p*.8),.25,.3)
 def agua(d): x=T(d); return fade(norm(filt(R(len(x)),500,3800)*(.55+.45*np.sin(6.2832*(7+3*np.sin(x*5))*x))),.08,.2)
 def trovao(d=2.2): x=T(d); return fade(norm(filt(R(len(x)),35,420)*np.exp(-x*1.7)*(.7+.3*np.sin(6.2832*5*x+2*np.sin(9*x)))+.35*filt(R(len(x)),800,5000)*np.exp(-x*14)),.004,.3)
@@ -23,4 +23,14 @@ X+=[(q,gota(),.10,(-1)**i*.3) for i,q in enumerate(range(1570,1632,10))]+[(q,agu
 X+=bate(237,352,16,.22)+bate(459,506,9,.18)
 X+=[(752+i*88,chuva(3.4),.085,(-1)**i*.25) for i in range(16)]+[(2160,chuva(1.6),.085,0)]
 X+=P(414,452,8)+P(786,848,3,.13)+P(1118,1140,10,.07)+P(1293,1346,8,.12)+P(1349,1366,8,.12)+P(2210,2272,9,.12)
-if __name__=="__main__": previa("guardachuva",N,X,"pepita",env=([0,20,2364],[1,1,1]))
+# versão 2: cenas novas dentro da máquina (os tempos de cima são os da v1; aqui andam para o lugar novo)
+nv=lambda q: q if q<452 else q+57 if 509<=q<584 else q+27 if 584<=q<644 else q+256 if q>=719 else None
+X=[(nv(x[0]),*x[1:]) for x in X if nv(x[0]) is not None]
+def fogo(d): x=T(d); return fade(norm(filt(R(len(x)),60,700)*.7+norm(filt(R(len(x))*(rng.random(len(x))>.9992),900,6000))*.9),.08,.2)
+def ferve(d,k=26): y=np.zeros(int(SR*d)+1); [poe_(y,gota(),rng.random()*(d-.3),.3+.7*rng.random()) for i in range(k)]; return fade(norm(y),.05,.15)
+X+=[(452,voo(.3),.12,0),(490,voo(.4),.10,0)]+[y for q in (461,472,483) for y in ((q,impacto_s(.35),.24,-.15),(q,ding(1900,.35),.10,-.15))]+bate(494,560,9,.18)
+X+=[(q,voo(.35),.07,(-1)**i*.3) for i,q in enumerate(range(496,560,8))]
+X+=[(671,voo(.25),.10,0),(678,range_(.25,210),.16,0),(682,impacto_s(.8),.38,0),(684,voo(.8),.20,0),(704,impacto_s(.6),.24,0),(704,fogo(1.9),.20,0),(722,ferve(1.3),.16,0),(738,vento_s(.6),.10,0),
+(755,voo(.25),.10,0),(755,motor(1.8,55),.10,0),(806,voo(.4),.12,0),(806,vento_s(1.9),.18,0),(840,mola(),.09,0),(860,voo(.5),.16,0),(862,vento_s(2.1),.24,0),(890,voo(1.1),.22,0),(926,impacto_s(.9),.40,0),(926,vento_s(1.7),.20,0),(927,arpejo((60,67,72,79,84),.05),.12,0),(954,trovao(1.6),.42,.1)]
+X+=[(q,clique(),.16,(-1)**i*.25) for i,q in enumerate(range(757,806,5))]+[(782,ding(2093,.5),.08,.2)]
+if __name__=="__main__": previa("guardachuva",N,X,"pepita",env=([0,20,2620],[1,1,1]))
