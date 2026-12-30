@@ -7,9 +7,10 @@
 - Ele autorizou usar agentes nas tarefas pesadas de animação destes filmes.
 
 ## Regras fixas
->>> DUAS REGRAS MAIS NOVAS DO DONO (28/12/2026), valem POR CIMA de qualquer padrão anterior escrito abaixo:
+>>> REGRA MAIS NOVA DE TODAS (30/12/2026), vale por cima de todo padrão visual abaixo: ESTILO OFICIAL = `ESTILO.md` (LER ANTES DE CADA VÍDEO), vídeo-exemplo `filmes/palco/provarod_p.js`. Palavras dele: "deixe como regra sempre fazer videos exatamente dessa maneira, igual. Use como exemplo esse video que criamos para as nossas próximas criações". Copiar o acabamento, nunca as cenas (são de outro canal). Cabeça inclinada liberada (10 a 20 graus, rápido, volta).
+>>> DUAS REGRAS DO DONO (28/12/2026), valem POR CIMA de qualquer padrão anterior escrito abaixo:
 A. SEM ANIMAIS. Palavras dele: "nao procure histórias mais que onvolva animais, eles nao saem muito bem animados nos videos e ficas estranhos demais". Não propor tema que dependa de animal (nem montaria, nem carga, nem bicho de fundo). Se a história real tiver animal, trocar de história ou contar sem ele.
-B. VÍDEO DE REFERÊNCIA = `cadeira` (o homem da cadeira com balões; `filmes/palco/cadeira_p.js`, `elenco_cadeira.js`). Palavras dele: "agora voce deve usar como referência o nosso video da cadeira e balões para os proximos videos". Antes de propor tema, escrever roteiro ou animar, comparar com ela. O que copiar:
+B. (VISUAL SUBSTITUÍDO por `ESTILO.md` em 30/12/2026; vale só a parte de história) VÍDEO DE REFERÊNCIA = `cadeira` (o homem da cadeira com balões; `filmes/palco/cadeira_p.js`, `elenco_cadeira.js`). Palavras dele: "agora voce deve usar como referência o nosso video da cadeira e balões para os proximos videos". Antes de propor tema, escrever roteiro ou animar, comparar com ela. O que copiar:
    - história: pessoa comum + ideia absurda + objeto simples e colorido que aparece o vídeo todo; uma encrenca maior que a outra; gente reagindo (piloto, vizinha, polícia); final com surpresa e laço;
    - cenário: muda bastante (quintal, céu, cabine, rua, sala, museu), cores vivas e bem diferentes entre si; nunca o vídeo inteiro numa cor só;
    - personagem: roupa marcante, rosto grande e limpo, em primeiro plano, uma expressão clara por cena; vários personagens diferentes;
@@ -553,7 +554,7 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - **Cenário**: céu azul saturado que escurece no alto, feixe de luz da janela, sombra longa e azulada no chão, muito detalhe pequeno (placa, parafuso, etiqueta), corte de terra com camadas.
 - Números sorteados do filme `bilhetes` CONFERIDOS em jornal da época: 8, 11, 13, 15, 19 e 20.
 - **Barba** (o dono reprovou a faixa lisa de borda reta, "parece colada na cara"): nasce das costeletas embaixo do chapéu/cabelo, contorna a bochecha, junta no bigode, tem fios e tufos e PASSA do queixo com pontas. Modelo: `amigo` em `elenco_lencol.js` (gancho `barba`, desenhado por cima do contorno da cabeça).
-- **Cabeça RETA** (dono, 29/12/2026: "parece que tem a cabeça torta, sempre de lado"): o motor entortava em três lugares (oval inclinada com queixo puxado, giro ao olhar de lado, `ht` das poses). Agora oval simétrica e em pé; só o ROSTO desliza para o lado que olha. `ht` vale 30% e serve só para um gesto pequeno e rápido.
+- (TROCADA em 30/12/2026, ver `ESTILO.md`) **Cabeça RETA** (dono, 29/12/2026: "parece que tem a cabeça torta, sempre de lado"): o motor entortava em três lugares (oval inclinada com queixo puxado, giro ao olhar de lado, `ht` das poses). Agora oval simétrica e em pé; só o ROSTO desliza para o lado que olha. `ht` vale 30% e serve só para um gesto pequeno e rápido.
 - 29/12/2026: `lencol` (balão) e `bilhetes` (loteria) GRAVADOS em 2K com cabelo, barba e cabeça novos; conferidos e entregues ao dono.
 
 ## DUELO (29/12/2026): "O saque mais rápido do velho oeste". PRÉVIA inteira feita, SEM VOZ, 0 crédito; AGUARDA o dono
@@ -614,12 +615,12 @@ Pedido: "Crie mais 10 roteiros,que tem certeza que irá viralizar,seguindo as re
 - PRÉVIA 2 ENVIADA em 30/12/2026 com capa (quadro 201320); AGUARDA a opinião do dono e a autorização da voz. Um dos 4 processos do render caiu perto do fim nas duas vezes: rodar o comando de novo com `RESUME=1` completa só o que falta; sempre conferir se há 2620 quadros. Objeto criado no meio do filme precisa do reflexo (`usaE`, já dentro de `obj`), senão o metal muda de cor entre cenas.
 - GUARDA-CHUVA DUBLADO (30/12/2026; dono: "Pode dublar"): voz do Paulo gerada e PAGA (698,5 créditos; saldo ~20.009): `filmes/audio/metodo/guardachuva_raw.mp3` + `_tempos.txt`; NÃO gerar de novo. `dubla.py guardachuva 1.08`; `guardachuva_som.py` já usa `fecha`. 2451 quadros (81,7 s). Texto em `filmes/publicar_dublados.md`. Capa: quadro 201320.
 - GUARDA-CHUVA FINAL 2K ENVIADO (30/12/2026): 1440x2560, 81,7 s, −13,9 LUFS. Espera a opinião do dono. Render 2K: um processo de 4 cai no meio; dividir o que falta em faixas com `RESUME=1` e portas diferentes.
-- REFERÊNCIA DA RODOVIA (30/12/2026): dono pediu análise quadro a quadro "para replicarmos" voz, textura, sombra, 3D e atuação. Está em `ANALISE_rodovia.md`; LER antes do próximo filme. Pendente: ele decidir se libera a cabeça inclinada; próximo passo proposto é uma prova curta sem gasto.
+- REFERÊNCIA DA RODOVIA (30/12/2026): dono pediu análise quadro a quadro "para replicarmos" voz, textura, sombra, 3D e atuação. Está em `ANALISE_rodovia.md`; LER antes do próximo filme. Cabeça inclinada LIBERADA (30/12/2026); próximo passo proposto é uma prova curta sem gasto.
 
 ## PROVA DE NÍVEL: rodovia (30/12/2026) — só teste, NÃO PUBLICAR
 Pedido: "Faça uma prova exatamente igual a da referência, aí podemos ver se podemos chegar nesse nível". 399 quadros (13,3 s), 0 crédito, sem voz.
 - `filmes/palco/provarod_p.js` (planos A batida, B cabine de dia, C retrovisor dia→noite, D noite + batida), `pecas_rodovia.js` (casco por seções, picape, sedã que amassa, cabine, sanfona, estrada, retrovisor com imagem viva), `ator_rod.js` (personagem novo: cabelo com atraso, 14 olhos/9 bocas, cabeça que inclina), `provarod_som.py`.
 - `filme({capAlt, capEsc})` novo em `base.js`: altura e tamanho da legenda (padrão igual ao de antes).
 - `VIS.linha` .32: carro quase sem traço preto, só o personagem tem contorno grosso (é o que separa os dois na referência).
-- Cabeça inclinada foi liberada SÓ nesta prova; nos filmes do canal vale a regra antiga até ele dizer.
+- APROVADA pelo dono como modelo de TODOS os próximos vídeos (30/12/2026): ver `ESTILO.md`. 3ª versão: `carros.js` (carros entortados por função, chapa vincada), `pincel` no motor, atuação casada quadro a quadro.
 - Ainda abaixo da referência: forma dos carros mais simples, amassado mais mole, textura pintada, capim/fundo.

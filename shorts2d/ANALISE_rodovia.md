@@ -76,4 +76,4 @@ Cor quase lisa com variação larga e suave (aquarela), não grão forte. Desgas
 3. Câmera sempre andando, plano que liga dois assuntos, luz quente contra fria com motivo.
 4. Textura mais calma no cenário, detalhe nos objetos importantes.
 5. Destruição por peças, com uma indo à câmera.
-PENDENTE DO DONO: a referência INCLINA a cabeça (10 a 20 graus, rápido, volta). Regra atual é cabeça reta (29/12/2026). Não mudar sem o ok dele.
+RESOLVIDO (30/12/2026): cabeça inclinada liberada pelo dono; ver `ESTILO.md`.

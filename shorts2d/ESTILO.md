@@ -1,0 +1,24 @@
+# ESTILO OFICIAL DO CANAL (30/12/2026): LER ANTES DE QUALQUER VÍDEO
+Palavras do dono: "Faça todas as melhorias que achar necessárias, e depois deixe como regra sempre fazer vídeos exatamente dessa maneira, igual. Use como exemplo esse vídeo que criamos para as nossas próximas criações."
+**Vídeo-exemplo: `filmes/palco/provarod_p.js`** (rodovia, 13,3 s). Todo filme novo copia o ACABAMENTO dele. Vale por cima dos padrões visuais antigos (cadeira, duelo, mosca, guarda-chuva); o método de história está em `ANALISE_rodovia.md`.
+O exemplo é um ESTUDO: a encenação veio do vídeo de outro canal, então NÃO se publica. "Igual" = mesmo estilo e nível, sempre com história, cena, personagem e objetos NOSSOS.
+
+## O que não muda (regras do dono que continuam)
+Sem animais; mão de bolinha sem dedos; ferramenta sempre encostada na mão; nada na frente do rosto; andar de perfil; sem nome próprio; não pedir inscrição; ficção não é chamada de história real; voz do Paulo sem sussurro; nada pago sem custo, saldo e ok; laço no fim; entrega em 2K com capa, título, descrição e hashtags.
+MUDOU: cabeça inclinada agora PODE (10 a 20 graus, rápido, e volta). Parada torta o tempo todo, não.
+
+## Receita
+1. **Personagem** (`ator_rod.js`, `novo2` + `ator2`): 2D dentro do 3D, cabeça grande com contorno marrom grosso, sombra lilás na borda, cabelo em mechas que ATRASA (`v`, `vy`), roupa com faixas e dobras, um item de cor por pessoa. Personagem novo = cabelo novo em `CABELOS` + roupa nova em `RP`. No plano médio a cabeça ocupa ~metade da largura.
+2. **Atuação** (`atua2`): cara troca SECA a cada 0,3 a 0,5 s, na palavra; cabeça, corpo e braço vão macios; piscada antes de mudar de emoção; olho, depois cabeça, depois braço; um gesto por frase; antes do susto, olho fechado e dente travado.
+3. **Objetos 3D de verdade**: proporção real, muitas peças. Veículos em `carros.js` (`picape2`, `seda2`): montar reto e entortar tudo com `curva(G, fn)`, para farol, grade e friso seguirem a lataria. Serve para barco, máquina, eletrodoméstico.
+4. **Destruição**: `dobra` + `vinco` (chapa em facetas, nunca bolha), `lascas` (painéis curvos e cacos), poeira clara, riscos de faísca e UMA peça voando até a câmera.
+5. **Traço**: 3D quase sem contorno (`linha: .32`); contorno grosso só no personagem.
+6. **Pintura**: `pincel: 1.9` (pincelada só no cenário), cor quase lisa com aguada larga. Nada de grão forte, nada de massinha.
+7. **Luz**: dia = sol quente + céu azul vivo + sombra azulada; noite = azul-royal com estrelas e SEMPRE uma luz quente com motivo (farol, lâmpada, giroflex). Blocos `HORA` e `VIS` do exemplo.
+8. **Câmera** (`camara`): nunca parada, baixa e perto; plano que liga dois assuntos sem corte; planos de ~2,5 s; tremida só na batida.
+9. **Legenda**: 1 a 3 palavras, `capAlt: 1478, capEsc: .84`, palavra-chave em dourado, trocando no instante exato da ação.
+10. **Roteiro**: 2ª pessoa, presente, frases ligadas (~8 palavras por fôlego), ~55 s, promessa absurda nos 3 primeiros segundos, o PORQUÊ só no fim.
+
+## Conferência antes de entregar
+Folha de quadros a cada ~0,5 s e dos impactos a cada 2 quadros; comparar lado a lado com o vídeo-exemplo; checar peça atravessando peça, objeto tapando rosto, carro/pessoa fora do quadro e legenda no tempo; vídeo decodifica sem erro; som em -14 LUFS.
+Custo de tempo: bem mais pesado que o estilo antigo por quadro. Prévia em 540 ou 720; 2K só depois do ok dele.
