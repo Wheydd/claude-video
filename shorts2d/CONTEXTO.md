@@ -645,3 +645,9 @@ Pedido: "Escreva novos roteiros, diferentes" (diferentes das 10 ideias acima). T
 - `elevador`: Empire State, 28/07/1945, B-25 na neblina, 75 andares, recorde Guinness; voltou em 5 meses de muletas e subiu até o topo. 14 MORTOS: tom sério, sem piada na batida, dizer na descrição. Fontes divergem sobre em qual elevador ela caiu; CONFERIR.
 - `nada`: homem de Tóquio que se aluga desde 2018; tchau na estação, moça do site de casamento, recusa faxina, 4 mil clientes. Pessoa VIVA: sem nome e sem rosto parecido. A frase do chefe pensando na conta é piada.
 - `empurrador`: oshiya; 221% da capacidade em 1975 (Wikipedia). DRAMATIZADO: gravata, final, motivo da vergonha.
+
+## MAIS 5 ROTEIROS (30/12/2026, pedido "Outros roteiros"): AGUARDAM escolha; nada autorizado a gastar
+Ele não escolheu nenhum das 10 ideias nem da série "Seu trabalho é…". Mudança de tipo: histórias em 3ª pessoa ("Ele", como trem, mina e sabão), com reviravolta e laço. Textos em `filmes/audio/metodo/`. Sem animais.
+- FICÇÃO (nunca chamar de história real): `buraco` (buraco pintado na rua), `cela` (túnel da prisão sai no cofre), `sino` (sino embaixo do lago avisa da barragem), `muro` (muro em volta do carro do vizinho).
+- LENDA: `portao` (forte vazio, China; o episódio famoso é do romance do século 14, sem registro oficial; números de soldados são nossos). Dizer "lenda".
+Se ele recusar de novo: perguntar o TIPO de história antes de escrever mais.
