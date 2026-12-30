@@ -8,3 +8,4 @@
 Já feitos ou oferecidos: ilha viva, duelo no velho oeste, trilho e moeda, Torre Eiffel, batida de trens de 1896, melaço de Boston, lago que sumiu.
 Produzidos: Mona Lisa (1911) e o homem do avião (1971), em filmes/.
 Recusado: exército de palha (China, 756).
+- Personagem adulto tem corpo de adulto (cabeça menor, tronco e pernas compridos; `ad: 1`), nunca parecendo criança. Ver ESTILO.md.

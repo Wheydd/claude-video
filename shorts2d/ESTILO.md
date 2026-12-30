@@ -25,3 +25,6 @@ Custo de tempo: bem mais pesado que o estilo antigo por quadro. Prévia em 540 o
 
 ## Peças prontas para filme novo
 `filmes/palco/estilo.js` exporta `camara, atua2, HORA, luzes, VIS`: importar daí, não copiar. `ator_rod.js` agora tem pernas (`a.pernas`, `passo(fase, dir)`, `a.perfil`). Modelo de filme completo no estilo: `cela_p.js`; paredes de pedra: `parede()` em `pecas_cela.js`.
+
+## REGRA DO DONO (30/12/2026): personagem tem PROPORÇÃO DE ADULTO
+"Os personagens parecem crianças, estão muito baixos." Todo personagem usa `ad: 1` no elenco (`ator_rod.js`: cabeça .72, tronco 1.22 mais alto, pernas compridas, cerca de 1,80 m). `at(..., m = .568)`; em pé o centro da cabeça fica a 1,43 m; passo de .31 m. Conferir sempre com porta, cama e balcão ao lado. Cabeça gigante com corpo curto só se for criança na história.
