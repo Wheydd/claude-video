@@ -734,3 +734,12 @@ Pedido: "Me traga 10 ideias novas que acha que irão explodir nos shorts". Fatos
 10. `cidadefalsa`: cidade de mentira feita de luzes para enganar bombardeiro (Paris, 1918). Só uma parte foi construída e a guerra acabou antes: dizer isso. Parecido com `arvore` e com `telhado`.
 Descartadas por já terem sido oferecidas: bolha de ar, navio de gelo, planador no sótão.
 Recomendado para o teste do estilo novo: `metro`.
+
+## FILME `descarga` (31/12/2026, chat 9): escolhido pelo dono ("Faça o 6"); prévia sem voz, 0 crédito
+TESTE do estilo novo (luz rica + câmera viva); o dono ainda vai decidir se vira padrão. 1966 quadros (65,5 s), laço ("num submarino," emenda em "O que quer que aconteça").
+- Roteiro `filmes/audio/metodo/descarga.txt`. Cenas `filmes/palco/descarga_p.js`; elenco `elenco_descarga.js`; peças `pecas_descarga.js` (submarino cortado, banheiro, vaso, baterias, comando, mar, bote, boia); teste `ficha_descarga.js`; som `filmes/descarga_som.py` (trilha `mina` já paga + CC0).
+- Câmera viva: S1b (do vaso ao submarino inteiro) e S8 (do banheiro às baterias). Luz rica nas cenas de mar e do corte.
+- No motor, `olha[1]` e `nod` NEGATIVOS olham para cima; `descarga_p.js` tem um `atua2` que inverte (positivo = cima).
+- Fatos: 14/04/1945, ~60 m, 46 salvos, 3 mortos, 24 dias antes do fim da guerra na Europa. Culpa DISPUTADA (uboat.net): não apontar quem errou e dizer isso na descrição. Sem piada com os mortos (três boias vazias no mar).
+- Refazer: `python3 filmes/descarga_som.py previa`, depois `LARG=720 bash filmes/palco/render2k.sh descarga_p 1965 ~/canal/web3/f_descarga/mix.wav SAIDA 4`.
+- Falta: ok do dono; depois custo + saldo (~17.595 calculado) + ok, e só então a voz.
