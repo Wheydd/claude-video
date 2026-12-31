@@ -664,7 +664,7 @@ Prévia inteira no ESTILO OFICIAL, SEM voz, 0 crédito (1854 quadros, 61,8 s). A
 ## Filme `freio` ("O freio humano"): PRÉVIA SEM VOZ (31/12/2026)
 Ele escolheu "Faça o 1". Arquivos em `filmes/palco/`: `freio_p.js` (filme, 1790 quadros, SEG com tempos ESTIMADOS), `pecas_trem.js` (linha, vagões, locomotiva, serras desenhadas, engate, mangueira, oficina com freio em corte, escritório), `elenco_trem.js` (você, maquinista, inventor, dono; `anos` 0..1 faz a barba crescer), `ficha_trem.js`/`ficha_gente.js` (provas). Som: `filmes/freio_som.py` (trilha já paga `pepita` + código, 0 crédito).
 - Prévia 720 entregue em 31/12/2026 (conferida inteira); aguarda o ok dele.
-- Resposta dele: "Tem partes que o personagem fica sem perna, ajuste. Na versão final abaixe a música, bastante mesmo. Dê uma polida nos gráficos". Feito: subida refeita, câmeras altas em S10, inventor reposicionado, polimento de cenário, música -21 dB. A voz AINDA não foi autorizada.
+- Resposta dele: "Tem partes que o personagem fica sem perna, ajuste. Na versão final abaixe a música, bastante mesmo. Dê uma polida nos gráficos". Feito: subida refeita, câmeras altas em S10, inventor reposicionado, polimento de cenário, música -21 dB. Segunda prévia entregue em 31/12/2026. A voz AINDA não foi autorizada.
 - O trem anda para +x: correr e pular sempre para a direita. `gira()` põe as mãos na roda (bolas 3D na borda); `pega(L,p,q)` leva a mão do ator a um ponto do mundo.
 - Falta: ok dele para a voz (dizer custo e saldo antes; ~570 a 700 créditos), depois `freio_tempos.txt` → `dubla.py`, 2K, capa, título/descrição/hashtags.
 
