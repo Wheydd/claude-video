@@ -57,3 +57,8 @@ Descrição: Em 1880, quem freava o trem era você: correndo no teto, de vagão 
 Título: Ele se escondeu DENTRO de uma árvore no meio da guerra 🌳🪖
 Descrição: Eles serraram a única árvore do campo de batalha e colocaram uma de AÇO no lugar, oca, com um soldado dentro. O inimigo olhou bem… e não percebeu nada. Repare nas árvores do outro lado desde o começo. Inspirado em fato real da Primeira Guerra: as árvores falsas de observação existiram; os personagens e o final são ficção.
 #shorts #guerra #primeiraguerra #arvorefalsa #camuflagem #espiao #curiosidades #historia #animacao #plottwist
+
+# A bola de vidro do bombardeiro (INSPIRADO em fato real: não dizer "história real")
+Título: Seu trabalho é ficar PENDURADO embaixo de um avião de guerra ✈️😰
+Descrição: Uma bola de vidro, seis mil metros de nada embaixo dos pés e nenhum lugar pro paraquedas. Aí a bola trava… e as rodas do avião não descem. Você entraria? Comenta aí! 👇 Inspirado em fato real: a torre em forma de bola existiu nos bombardeiros da Segunda Guerra; os personagens e a história são ficção.
+#shorts #guerra #segundaguerra #aviao #bombardeiro #aviacao #curiosidades #historia #animacao #plottwist
