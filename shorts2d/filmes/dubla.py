@@ -46,6 +46,8 @@ for q in range(1,len(SEG)): # começo de frase = fim do maior silêncio em volta
         if z<=b+5 and z-j>best[0]: best=(z-j,z)
         j=z
     if best[0]>=10: ini[i]=best[1]/100-.02
+for y in os.environ.get("FIXA","").split(): # FIXA="palavra:segundos" = começo certo (na voz já acelerada) quando a busca de silêncio erra
+    w_,t_=y.split(":"); i=next(i for i,(_,x) in enumerate(P) if nz(x.split("_")[0])==w_); ini[i]=float(t_)
 EXTRA=dict((k_,float(p)) for k_,p in (x.split(":") for x in sys.argv[3:])) # "palavra:segundos" = respiro antes da frase que começa com a palavra
 for q in range(1,len(SEG)):
     gv=SEG[q][0]-SEG[q-1][1]; t=ini[prim[q]]; f_=fim_fala(t); p=gv-(t-f_)-.2

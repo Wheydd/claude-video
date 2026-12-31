@@ -1,7 +1,7 @@
 # som da prévia `arvore` (sem voz, 0 crédito): trilha já paga BEM baixa + efeitos GRAVADOS (reais.py, CC0) + tiros (audio/arma)
 import sys
 from reais import *
-from dubla_som import previa
+from dubla_som import previa, fecha
 N=2020; pn=lambda i:(-1)**i*.15; AR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"audio/arma/")
 _t={n:load(AR+n+".mp3").mean(1) for n in ("tiro1","tiro2","tiro_bar")}
 def tiro(n="tiro1",d=.7,lo=60,hi=9000,vel=1.):
@@ -30,4 +30,5 @@ X+=[y for i,q in enumerate(range(1626,1678,9)) for y in ((q,tiro("tiro2",.4,60,7
 X+=vento(1680,2020,.09)+[(q,r("footstep_snow_001",.14,700,6000,vel=1.5),.09,0) for q in (1683,1691,1699,1707,1715,1776,1783)]+[(1725+a,r(f"impactWood_heavy_00{i%2}",None,60,3500,vel=.9+.08*i),.20,0) for i,a in enumerate((1,13,25,38))]
 X+=[(1846,r("impactWood_heavy_000",None,35,2500,vel=.55),.50,.1),(1846,r("whoosh-4",.8,100,None),.14,0),(1889,r("creak1",None,150,None,vel=.9),.24,0),(1897,r("impactWood_heavy_001"),.16,0),(2008,r("creak2",None,150,None),.20,0),(2015,r("impactWood_heavy_001"),.22,0)]
 X=[(int(q),s,g,p) for q,s,g,p in X if q<N]
-if __name__=="__main__": previa("arvore",N,X,sys.argv[1] if len(sys.argv)>1 else "chernobyl",gm=.09,gf=.55,env=([0,555,560,785,790,1080,1300,1385,1390,1625,1630,1775,1786,1800,1846,2020],[1,1,.5,.5,1,.8,.6,.6,1.1,1.1,.8,.8,.12,.12,1.2,1]))
+env=([0,555,560,785,790,1080,1300,1385,1390,1625,1630,1775,1786,1800,1846,2020],[1,1,.5,.5,1,.8,.6,.6,1.1,1.1,.8,.8,.12,.12,1.2,1])
+if __name__=="__main__": fecha("arvore",X,"chernobyl",env,gm=-22,gf=.48)
