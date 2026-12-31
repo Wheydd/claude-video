@@ -1,0 +1,9 @@
+// camera_viva.js: CÂMERA VIVA (prova pedida pelo dono, 31/12/2026). Caminho em curva sem frear nos pontos do meio, com peso (arranca devagar, embala, assenta) e foco que troca de assunto. Só conta: não pesa no quadro.
+import * as P from "./palco.js"; const { cl, lerp } = P;
+// curva de Hermite por pontos em tempos desiguais; nas pontas a velocidade é a do trecho
+const curva = (T, V, t) => { const n = T.length - 1, k = (i) => i <= 0 ? (V[1] - V[0]) / (T[1] - T[0]) : i >= n ? (V[n] - V[n - 1]) / (T[n] - T[n - 1]) : (V[i + 1] - V[i - 1]) / (T[i + 1] - T[i - 1]); let i = 0; while (i < n - 1 && t >= T[i + 1]) i++; const h = T[i + 1] - T[i], u = (t - T[i]) / h, a = u * u, b = a * u; return V[i] * (2 * b - 3 * a + 1) + k(i) * h * (b - 2 * a + u) + V[i + 1] * (3 * a - 2 * b) + k(i + 1) * h * (b - a); };
+// peso: sai devagar, embala, assenta comprido; nunca congela (sobra um fio de deriva)
+export const peso = (t, sobra = .05) => { t = cl(t); const q = Math.pow(t, .86), s = q * q * q * (q * (6 * q - 15) + 10); return lerp(s, t, sobra); };
+// K = [[0..1, { olho, mira, fov, foco: [x,y,z] do assunto nítido, abre }], ...]; d = duração em quadros; mao = força da mão
+export const camaraViva = (f, F, K, d, { mao = 1 } = {}) => { const u = peso(f / d), T = K.map((q) => q[0]), v3 = (c) => [0, 1, 2].map((i) => curva(T, K.map((q) => q[1][c][i]), u)), n = (c) => curva(T, K.map((q) => q[1][c]), u), olho = v3("olho"), mira = v3("mira"), g = v3("foco"), r = (k, h) => (Math.sin(F * k + h) + .6 * Math.sin(F * k * 1.83 + h * 2.1) + .35 * Math.sin(F * k * 3.1 + h * .7)) * .006 * mao; [.071, .093, .058].forEach((k, i) => { olho[i] += r(k, i * 1.7); mira[i] += r(k * .9, i * 2.3 + 4) * 1.4; });
+  const w = mira.map((q, i) => q - olho[i]), m = Math.hypot(...w); return { olho, mira, fov: n("fov"), foco: Math.max(.3, w.reduce((s, q, i) => s + q / m * (g[i] - olho[i]), 0)), abre: Math.max(0, n("abre")) }; };
