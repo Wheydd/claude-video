@@ -29,3 +29,8 @@ Custo de tempo: bem mais pesado que o estilo antigo por quadro. Prévia em 540 o
 ## REGRA DO DONO (30/12/2026): personagem tem PROPORÇÃO DE ADULTO
 "Os personagens parecem crianças, estão muito baixos." Todo personagem usa `ad: 1` no elenco (`ator_rod.js`: cabeça .72, tronco 1.22 mais alto, pernas compridas, cerca de 1,80 m). `at(..., m = .568)`; em pé o centro da cabeça fica a 1,43 m; passo de .31 m. Conferir sempre com porta, cama e balcão ao lado. Cabeça gigante com corpo curto só se for criança na história.
 Corpo SEMPRE inteiro: todo plano em que o fim do tronco aparece tem pernas (em pé `EMPE`, ajoelhado `JOE`, sentado `SENTA`, com o pé no chão). Sentado: ator NA FRENTE da beirada do móvel, nunca com a perna entrando nele. Mão segurando placa/objeto: cor do objeto diferente da mão, para a mão aparecer.
+
+## Regras pedidas em 31/12/2026 (filme `freio`)
+- **Música BEM baixa**: ele achou alta nos últimos vídeos. Padrão novo em `dubla_som.py`: 21 dB abaixo da voz (era 11); na prévia sem voz, `gm=.09`. Não subir.
+- **Personagem nunca sem perna**: tronco inteiro à vista = pernas à vista. Subindo escada ou borda: corpo escondido até o peito -> agacha com os joelhos dobrados -> fica de pé. Em plano aberto, câmera alta o bastante para ver os pés no chão.
+- **Acabamento de cenário ao ar livre** (modelo: `pecas_trem.js`): chão com textura pintada, capim e flores densos, cerca e cabanas ao fundo, montanha com facetas e névoa na base, nuvem de barriga reta, pinheiro com ponta clara e miolo escuro, fumaça que some ENCOLHENDO (nunca disco transparente). Peça muito comprida (trilho) precisa de segmentos, senão risca por cima do resto.

@@ -10,7 +10,7 @@ def emenda(M,n): # estica a trilha juntando dois trechos parecidos
             if mel is None or co[g]>mel[0]: mel=(float(co[g]),c,hi-g)
         _,c,D=mel; print("emenda aos",c/SR,"volta",round(D/SR,2),"corr",round(mel[0],2)); q=int(.25*SR); k=(np.sin(np.linspace(0,np.pi/2,q))**2)[:,None]; M=np.concatenate([M[:c],M[c:c+q]*(1-k)+M[c-D:c-D+q]*k,M[c-D+q:]])
     return M
-def fecha(nome,X,trilha,env=None,gm=-11,gf=.75):
+def fecha(nome,X,trilha,env=None,gm=-21,gf=.75):
     J=json.load(open(S.V+nome+"_ritmo.json")); a_,b_=np.array(J["RIT"]).T; mp=lambda q:np.interp(q,a_,b_); N=J["N"]; n=int(SR*N/30); B=os.path.expanduser(f"~/canal/web3/f_{nome}/"); os.makedirs(B,exist_ok=True)
     v=load(S.V+nome+".mp3")[:n]; voz=np.zeros((n,2)); voz[:len(v)]=v; M=load(S.V+trilha+"_mus.mp3")
     M=emenda(M,n)
@@ -25,7 +25,7 @@ def fecha(nome,X,trilha,env=None,gm=-11,gf=.75):
     g=-14-float(r("raw.wav").split("I:")[1].split()[0])+.3; subprocess.run(["ffmpeg","-y","-v","error","-i",B+"raw.wav","-af",f"volume={g}dB,alimiter=limit=0.84:level=false","-ar",str(SR),B+"mix.wav"],check=True)
     l=lambda y,a:20*np.log10(np.sqrt((y[a]**2).mean())+1e-9); t=np.arange(n)//(SR*4); print(nome,"voz-trilha-efeitos por 4 s:"," ".join(f"{l(voz,t==i):.0f}/{l(m,t==i):.0f}/{l(fx,t==i):.0f}" for i in range(t.max()+1))); print(r("mix.wav"))
 
-def previa(nome,N,X,trilha,gm=.30,gf=.55,env=None): # prévia sem voz: trilha + efeitos, -14 LUFS
+def previa(nome,N,X,trilha,gm=.09,gf=.55,env=None): # prévia sem voz: trilha + efeitos, -14 LUFS
     n=int(SR*N/30); B=os.path.expanduser(f"~/canal/web3/f_{nome}/"); os.makedirs(B,exist_ok=True); m=mus(emenda(load(S.V+trilha+"_mus.mp3"),n),n); a=np.abs(m[:,0])>.02; m*=gm/np.sqrt((m[a]**2).mean())*.5
     if env: m*=np.interp(np.arange(n)/SR*30,env[0],env[1])[:,None]
     m[:200]*=np.linspace(0,1,200)[:,None]; fx=np.zeros((n,2))
