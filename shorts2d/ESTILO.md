@@ -35,3 +35,12 @@ Corpo SEMPRE inteiro: todo plano em que o fim do tronco aparece tem pernas (em p
 - **Personagem nunca sem perna**: tronco inteiro à vista = pernas à vista. Subindo escada ou borda: corpo escondido até o peito -> agacha com os joelhos dobrados -> fica de pé. Em plano aberto, câmera alta o bastante para ver os pés no chão.
 - **Acabamento de cenário ao ar livre** (modelo: `pecas_trem.js`): chão com textura pintada, capim e flores densos, cerca e cabanas ao fundo, montanha com facetas e névoa na base, nuvem de barriga reta, pinheiro com ponta clara e miolo escuro, fumaça que some ENCOLHENDO (nunca disco transparente). Peça muito comprida (trilho) precisa de segmentos, senão risca por cima do resto.
 - **Efeitos sonoros GRAVADOS e baixos**: usar `filmes/reais.py` (gravações CC0 em `audio/reais/`), nunca bipes, "plins", arpejos ou zumbidos feitos por código. `fecha(..., gm=-22, gf=.48)`. Só som com licença clara (CC0), por causa da monetização.
+
+## REGRA DO DONO (31/12/2026, filme `bola`): personagem CONTIDO
+"Deixe como regra,os personagens não podem ter essa expressão exagerada,não faz sentido,eles darem pulinhos de alegria,nem ficar sorrindo o tempo todo"
+- Nunca: pulinho, braço sacudindo de alegria, boca aberta rindo, sorriso parado em cena após cena. Alegria = alívio: suspiro, aceno curto, polegar parado, no máximo UM meio sorriso breve no filme.
+- Use `atuaC` (`fina.js`) no lugar de `atua2`: troca cara de festa por cara discreta e reduz o balanço. `livre: 1` libera a cara só no momento do meio sorriso.
+
+## TEXTURA E LUZ RICAS (31/12/2026): ele achou "rasas" as chapas lisas e a luz simples
+- Padrão novo em `filmes/palco/fina.js`: `lataria` (relevo, rebite, tinta gasta, metal à mostra), `couro`, `asfalto`, `campo`, `nuvemM`, `vidroM`, `ceuF`, `solAceso`, `amb2` (reflexo), `contra` (contraluz), `volume` (tecido e sombra no personagem). Coisa nova no enredo leva `gasta` baixo.
+- Luz: sol forte de um lado, ambiente baixo e azulado, contraluz, facho de sol e poeira no interior, lâmpada com sombra.
