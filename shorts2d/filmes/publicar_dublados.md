@@ -47,3 +47,8 @@ Descrição: Dez anos vendendo guarda-chuva numa cidade onde nunca chove. Aí el
 Título: Ele cavou 10 ANOS pra fugir… e saiu no PIOR lugar 🥄💰
 Descrição: Dez anos, quarenta colheres e um túnel secreto atrás da cama. Aí a colher bateu em metal. Você largaria o ouro pra voltar? Comenta aí! 👇 História de ficção.
 #shorts #prisao #fuga #tunel #ouro #cofre #plottwist #animacao #historia #ficcao
+
+# O freio humano (emprego e mecanismo REAIS, cena INVENTADA: não dizer "história real")
+Título: Seu trabalho é PARAR um trem com as MÃOS 🚂✋
+Descrição: Em 1880, quem freava o trem era você: correndo no teto, de vagão em vagão, girando roda de ferro. No gelo. De noite. Aí alguém inventou um freio que trava sozinho… e o dono achou caro. Você aguentaria uma noite nesse emprego? Comenta aí! 👇
+#shorts #trem #locomotiva #ferrovia #profissoes #invencao #curiosidades #animacao #historia #1880
