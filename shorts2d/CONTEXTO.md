@@ -673,3 +673,11 @@ Ele escolheu "Faça o 1". Arquivos em `filmes/palco/`: `freio_p.js` (filme, 1790
 ## 4 ROTEIROS DE TREM (30/12/2026): escolhido o `freio`; os outros aguardam; nada autorizado a gastar
 Pedido: "algo a ver com veículos, da mesma maneira do carro, só que com trem". Método da referência da rodovia (2ª pessoa, "Seu trabalho é…", mecanismo no meio, porquê no fim, laço). Textos em `filmes/audio/metodo/{freio,correio,pedal,neve}.txt`, já na receita da entonação. Recomendado: `freio`; mais bonito: `neve`.
 O emprego e o mecanismo são REAIS, a cena é INVENTADA: não chamar de "história real". Fatos buscados: guarda-freios no teto e freio que trava quando perde ar (Westinghouse; ferrovias resistiram pelo preço até os anos 1890); saco de correio pego com gancho sem parar e o outro chutado (EUA, 1869 a 1971; de noite iam pelo som e pelas curvas); pedal que exige soltar e pisar a cada ~30 s (Sifa); limpa-neve de roda com um em cada ponta e locomotivas no meio (Donner Pass); trem preso 3 dias em 1952 com cerca de 222 pessoas.
+
+## Passagem para o chat 9 (31/12/2026)
+- ESTADO: `freio` ENTREGUE em 2K (voz, capa, texto); ele ainda não comentou. `cela` também entregue. Nenhum filme em andamento. Roteiros de trem prontos e não produzidos: `correio`, `pedal`, `neve` (`filmes/audio/metodo/`).
+- SALDO ElevenLabs: ~18.921 créditos (calculado: 19.440 medidos menos 519; conferir com `account_get_usage` antes de gastar). NADA PAGO autorizado.
+- Se ele pedir ajuste só de som no `freio`: mudar `filmes/freio_som.py`, rodar e trocar o áudio do MP4 com `-c:v copy` (o MP4 final não está no repositório: em máquina nova é preciso renderizar de novo ou pedir que ele reenvie o arquivo).
+- O QUE ELE MAIS CORRIGE (conferir antes de entregar): perna sumindo, personagem com cara de criança (usar `ad:1`), andar de costas, objeto surgindo do nada, textura lisa "de massinha", música e efeitos altos, efeito com som artificial.
+- Fluxo: roteiro -> prévia 720 sem voz -> ok dele -> custo e saldo -> voz (1 tomada, `language_code: pt`) -> `transcreve.py` (números por extenso nos tempos) -> `dubla.py` -> `NOME_som.py` com `reais.py` -> `render2k.sh` em segundo plano (~55 min) -> capa, título, descrição e hashtags.
+- Wikimedia recusou as buscas por excesso de pedidos; freesound, archive.org e opengameart estão bloqueados na rede. Sons CC0 vieram de pacotes do npm.
