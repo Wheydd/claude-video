@@ -661,6 +661,11 @@ Prévia inteira no ESTILO OFICIAL, SEM voz, 0 crédito (1854 quadros, 61,8 s). A
 - RECEITA DA ENTONAÇÃO (igual à referência): texto em 5 parágrafos corridos, sem reticências, só 4 etiquetas ([casual storytelling, fast and fluid] no começo, [excited] no susto, [deadpan] na virada, [amused] na piada), maiúscula só nas palavras de pico. Resultado medido: pausas de 0,3 s, explicação perto de 130 Hz, susto perto de 240 Hz. Usar assim nos próximos.
 - Prévia 720 com proporção de adulto ENTREGUE em 30/12/2026; aguardando o ok dele para a voz (ainda sem autorização de gasto).
 
-## 4 ROTEIROS DE TREM (30/12/2026): AGUARDAM escolha; nada autorizado a gastar
+## Filme `freio` ("O freio humano"): PRÉVIA SEM VOZ (31/12/2026)
+Ele escolheu "Faça o 1". Arquivos em `filmes/palco/`: `freio_p.js` (filme, 1790 quadros, SEG com tempos ESTIMADOS), `pecas_trem.js` (linha, vagões, locomotiva, serras desenhadas, engate, mangueira, oficina com freio em corte, escritório), `elenco_trem.js` (você, maquinista, inventor, dono; `anos` 0..1 faz a barba crescer), `ficha_trem.js`/`ficha_gente.js` (provas). Som: `filmes/freio_som.py` (trilha já paga `pepita` + código, 0 crédito).
+- O trem anda para +x: correr e pular sempre para a direita. `gira()` põe as mãos na roda (bolas 3D na borda); `pega(L,p,q)` leva a mão do ator a um ponto do mundo.
+- Falta: ok dele para a voz (dizer custo e saldo antes; ~570 a 700 créditos), depois `freio_tempos.txt` → `dubla.py`, 2K, capa, título/descrição/hashtags.
+
+## 4 ROTEIROS DE TREM (30/12/2026): escolhido o `freio`; os outros aguardam; nada autorizado a gastar
 Pedido: "algo a ver com veículos, da mesma maneira do carro, só que com trem". Método da referência da rodovia (2ª pessoa, "Seu trabalho é…", mecanismo no meio, porquê no fim, laço). Textos em `filmes/audio/metodo/{freio,correio,pedal,neve}.txt`, já na receita da entonação. Recomendado: `freio`; mais bonito: `neve`.
 O emprego e o mecanismo são REAIS, a cena é INVENTADA: não chamar de "história real". Fatos buscados: guarda-freios no teto e freio que trava quando perde ar (Westinghouse; ferrovias resistiram pelo preço até os anos 1890); saco de correio pego com gancho sem parar e o outro chutado (EUA, 1869 a 1971; de noite iam pelo som e pelas curvas); pedal que exige soltar e pisar a cada ~30 s (Sifa); limpa-neve de roda com um em cada ponta e locomotivas no meio (Donner Pass); trem preso 3 dias em 1952 com cerca de 222 pessoas.
