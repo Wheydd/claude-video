@@ -718,3 +718,19 @@ Pedido: "Vamos para os proximos roteiros" + dúvida de como entregar os vídeos 
 - PRÉVIA 2 APROVADA (31/12/2026): "Aprovado,pode fazer a dublagem e terminar o video. E apartir se agora use como exemplo esse video para que eu nao precise ficar falando para voce melhorar as texturas". REGRA PERMANENTE: `bola` é o vídeo-exemplo (ver ESTILO.md).
 - VOZ GERADA E PAGA em 31/12/2026: 628 créditos, saldo calculado ~17.595. `filmes/audio/metodo/bola_raw.mp3`; NÃO gerar de novo. `python3 dubla.py bola 1.06` -> 1979 quadros (66,0 s). Som: `python3 filmes/bola_som.py` (com `previa` = sem voz). Render: `render2k.sh bola_p 1978 MIX SAIDA`. Capa: quadro 100415. Texto em `filmes/publicar_dublados.md`. Conferir nuvem e chão em 2K antes do render: o relevo aparece mais que em 720.
 - `bola` ENTREGUE em 31/12/2026: final 2K (1440x2560, 1979 quadros, 66,0 s, -13,8 LUFS, decodifica sem erro), capa e texto. Aguarda a opinião do dono. `pesca` e `barro` seguem na fila, sem autorização.
+- `bola` APROVADO em definitivo em 31/12/2026 ("Aprovado."). Junto vieram regras novas de abertura, voz e o teste do estilo novo: ver o fim do `ESTILO.md`.
+
+## 10 IDEIAS NOVAS (31/12/2026, chat 9): AGUARDAM escolha do dono; nada autorizado a gastar
+Pedido: "Me traga 10 ideias novas que acha que irão explodir nos shorts". Fatos só por resumo de busca: LER fonte antes do roteiro. Em ordem de aposta:
+1. `metro`: metrô secreto movido a VENTILADOR (Nova York, aberto em 26/02/1870; 58 noites cavando; disfarce de correio por tubo; piano na sala de espera; achado em 1912 com o vagão nos trilhos). O segredo é discutido: vazou na época. Wikipedia Beach Pneumatic Transit; aps.org.
+2. `predio`: prédio de 11 mil toneladas girado 90 graus com cerca de 600 pessoas trabalhando dentro (Indianápolis, out-nov/1930, ~31 dias; canos flexíveis, passarela móvel; telefone não parou). Wikipedia/indianahistory.org.
+3. `andar13`: FICÇÃO. Hotel sem 13º andar, e o elevador para nele. Base: prédios que pulam o 13. Nunca chamar de história real.
+4. `solda`: arranha-céu podia cair e foi soldado de noite, em segredo (Nova York, 1978; engenheiro denunciou o próprio erro; furacão Ella desviou; segredo até 1995). Não citar suicídio nem dizer qual estudante descobriu.
+5. `ponteroubada`: ladrões levaram uma ponte de 10 toneladas com papel falso, e a polícia parou, leu e foi embora (República Tcheca, 2012). theworld.org.
+6. `descarga`: submarino que afundou por causa do vaso sanitário (U-1206, 14/04/1945). 3 afogados: não fazer piada com isso. Quem errou é discutido. Sem símbolos.
+7. `trote`: uma casa recebeu a cidade inteira por causa de uma aposta (Londres, 27/11/1810; de mil a 4 mil cartas; quarto alugado em frente é incerto).
+8. `duelobalao`: duelo de tiro em dois balões (Paris, 1808). PROVÁVEL LENDA, sem registro da época: dizer "contam que".
+9. `bau`: fugiu da prisão dentro do baú de livros, carregado pelos próprios guardas; ideia da esposa (Holanda, 22/03/1621). Parecido com `cela`.
+10. `cidadefalsa`: cidade de mentira feita de luzes para enganar bombardeiro (Paris, 1918). Só uma parte foi construída e a guerra acabou antes: dizer isso. Parecido com `arvore` e com `telhado`.
+Descartadas por já terem sido oferecidas: bolha de ar, navio de gelo, planador no sótão.
+Recomendado para o teste do estilo novo: `metro`.
