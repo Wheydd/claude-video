@@ -707,3 +707,11 @@ Pedido: "Vamos para os proximos roteiros" + dúvida de como entregar os vídeos 
 - `pesca`: resgate Fulton/Skyhook, 1ª pessoa em 12/08/1958; corda de 150 m, balão, garfo no nariz (cia.gov, Wikipedia). DRAMATIZADO: inimigo, pasta vazia. A subida em cena real tem leve tranco.
 - `barro`: "clay kickers" da 1ª Guerra; costas na madeira, empurrar a pá com os pés; geofone (Wikipedia Royal Engineer tunnelling companies). DRAMATIZADO: encontro; na verdade o inimigo não conhecia a técnica.
 - EUA: faixa de áudio em inglês no MESMO vídeo (dublagem automática grátis ou faixa própria); depende de Recursos avançados. A legenda gravada na imagem fica em português: versão com faixa em inglês pede legenda à parte.
+- REGRA do dono (31/12/2026): "Não gere nenhuma voz a mais do Paulo em outra língua". Nada de faixa em inglês/espanhol por nossa conta; ele vai ver a dublagem automática do YouTube.
+- Escolhido: `bola` ("Faça a prévia da bola de vidro"): prévia sem voz, sem gasto.
+
+## FILME `bola` (31/12/2026, chat 9): PRÉVIA SEM VOZ, aguarda o ok do dono; 0 crédito gasto
+1821 quadros (60,7 s), estilo oficial. Fatos lidos na Wikipedia (Ball turret): esfera de cerca de 1 metro, artilheiro encolhido, duas metralhadoras dos lados, sem lugar para paraquedas comum (ficava na cabine), canos para baixo para a porta aparecer dentro do avião, pouso de barriga perigoso. DRAMATIZADO: caça, trava, puxão, pouso, avião novo.
+- Cenas `filmes/palco/bola_p.js`; elenco `elenco_bola.js` (cada um com cabelo e rosto próprios); peças `pecas_bola.js` (bola que gira e abre, bombardeiro, caça, céu, interior com manivela, pista, cabine); teste `ficha_bola.js`; som `filmes/bola_som.py` (trilha `navio` já paga, tiros de `audio/arma`, sons CC0).
+- Refazer: `python3 filmes/bola_som.py`, depois `LARG=720 bash filmes/palco/render2k.sh bola_p 1820 ~/canal/web3/f_bola/mix.wav saida.mp4 4`.
+- Falta: ok da prévia, custo e saldo da voz em português, voz, `dubla.py`, som `fecha`, 2K, capa, título, descrição e hashtags.
