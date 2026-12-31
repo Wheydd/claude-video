@@ -710,9 +710,10 @@ Pedido: "Vamos para os proximos roteiros" + dúvida de como entregar os vídeos 
 - REGRA do dono (31/12/2026): "Não gere nenhuma voz a mais do Paulo em outra língua". Nada de faixa em inglês/espanhol por nossa conta; ele vai ver a dublagem automática do YouTube.
 - Escolhido: `bola` ("Faça a prévia da bola de vidro"): prévia sem voz, sem gasto.
 
-## FILME `bola` (31/12/2026, chat 9): PRÉVIA SEM VOZ, aguarda o ok do dono; 0 crédito gasto
+## FILME `bola` (31/12/2026, chat 9): APROVADO, vídeo-exemplo do canal
 1821 quadros (60,7 s), estilo oficial. Fatos lidos na Wikipedia (Ball turret): esfera de cerca de 1 metro, artilheiro encolhido, duas metralhadoras dos lados, sem lugar para paraquedas comum (ficava na cabine), canos para baixo para a porta aparecer dentro do avião, pouso de barriga perigoso. DRAMATIZADO: caça, trava, puxão, pouso, avião novo.
 - Cenas `filmes/palco/bola_p.js`; elenco `elenco_bola.js` (cada um com cabelo e rosto próprios); peças `pecas_bola.js` (bola que gira e abre, bombardeiro, caça, céu, interior com manivela, pista, cabine); teste `ficha_bola.js`; som `filmes/bola_som.py` (trilha `navio` já paga, tiros de `audio/arma`, sons CC0).
 - Refazer: `python3 filmes/bola_som.py`, depois `LARG=720 bash filmes/palco/render2k.sh bola_p 1820 ~/canal/web3/f_bola/mix.wav saida.mp4 4`.
 - PRÉVIA 2 (31/12/2026): o dono achou a alegria exagerada e textura/luz "rasas". Refeito com `palco/fina.js` (texturas com relevo, luz nova, atuação contida `atuaC`). REGRA PERMANENTE em ESTILO.md: "os personagens não podem ter essa expressão exagerada,não faz sentido,eles darem pulinhos de alegria,nem ficar sorrindo o tempo todo".
-- Falta: ok da prévia, custo e saldo da voz em português, voz, `dubla.py`, som `fecha`, 2K, capa, título, descrição e hashtags.
+- PRÉVIA 2 APROVADA (31/12/2026): "Aprovado,pode fazer a dublagem e terminar o video. E apartir se agora use como exemplo esse video para que eu nao precise ficar falando para voce melhorar as texturas". REGRA PERMANENTE: `bola` é o vídeo-exemplo (ver ESTILO.md).
+- VOZ GERADA E PAGA em 31/12/2026: 628 créditos, saldo calculado ~17.595. `filmes/audio/metodo/bola_raw.mp3`; NÃO gerar de novo.

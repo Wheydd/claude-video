@@ -1,6 +1,7 @@
 # ESTILO OFICIAL DO CANAL (30/12/2026): LER ANTES DE QUALQUER VÍDEO
 Palavras do dono: "Faça todas as melhorias que achar necessárias, e depois deixe como regra sempre fazer vídeos exatamente dessa maneira, igual. Use como exemplo esse vídeo que criamos para as nossas próximas criações."
-**Vídeo-exemplo: `filmes/palco/provarod_p.js`** (rodovia, 13,3 s). Todo filme novo copia o ACABAMENTO dele. Vale por cima dos padrões visuais antigos (cadeira, duelo, mosca, guarda-chuva); o método de história está em `ANALISE_rodovia.md`.
+**VÍDEO-EXEMPLO ATUAL (31/12/2026): `filmes/palco/bola_p.js`** + `pecas_bola.js` + `fina.js`. Palavras do dono: "a partir de agora use como exemplo esse video para que eu nao precise ficar falando para voce melhorar as texturas". A PRIMEIRA prévia de todo filme já sai com esse nível de textura, luz e atuação contida: comparar lado a lado com a `bola` e só mostrar se estiver igual ou melhor (lista em "Padrão da bola", no fim). O exemplo antigo abaixo continua valendo para traço, câmera e legenda.
+Exemplo antigo: `filmes/palco/provarod_p.js` (rodovia, 13,3 s). Todo filme novo copia o ACABAMENTO dele. Vale por cima dos padrões visuais antigos (cadeira, duelo, mosca, guarda-chuva); o método de história está em `ANALISE_rodovia.md`.
 O exemplo é um ESTUDO: a encenação veio do vídeo de outro canal, então NÃO se publica. "Igual" = mesmo estilo e nível, sempre com história, cena, personagem e objetos NOSSOS.
 
 ## O que não muda (regras do dono que continuam)
@@ -44,3 +45,10 @@ Corpo SEMPRE inteiro: todo plano em que o fim do tronco aparece tem pernas (em p
 ## TEXTURA E LUZ RICAS (31/12/2026): ele achou "rasas" as chapas lisas e a luz simples
 - Padrão novo em `filmes/palco/fina.js`: `lataria` (relevo, rebite, tinta gasta, metal à mostra), `couro`, `asfalto`, `campo`, `nuvemM`, `vidroM`, `ceuF`, `solAceso`, `amb2` (reflexo), `contra` (contraluz), `volume` (tecido e sombra no personagem). Coisa nova no enredo leva `gasta` baixo.
 - Luz: sol forte de um lado, ambiente baixo e azulado, contraluz, facho de sol e poeira no interior, lâmpada com sombra.
+
+## Padrão da `bola`: conferir ANTES de mostrar a primeira prévia (o dono não deve precisar pedir)
+1. Nenhuma superfície grande com cor lisa: metal, madeira, couro, pano, pedra, chão e parede têm textura pintada + relevo + desgaste. Peça pequena usa `mt` de `fina.js` (já leva grão).
+2. Nuvem com volume e borda macia (`nuvemM`), vidro com reflexo (`vidroM`), fumaça macia (`bafoT`, função `fum` de `bola_p.js`), nunca bolinha com contorno nem disco transparente.
+3. Sol de um lado com sombra visível, ambiente baixo e azulado, contraluz, reflexo do ambiente (`amb2`). Interior: luz quente com motivo, facho e poeira. Faísca ou fogo ilumina o que está perto.
+4. Personagem com `volume` (tecido e sombra) e `atuaC` (contido, sem sorriso constante, sem pulinho).
+5. Textura sem exagero: nuvem não pode parecer pedra, asfalto não pode parecer couro, objeto NOVO na história não pode estar descascado.

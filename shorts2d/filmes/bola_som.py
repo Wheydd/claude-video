@@ -1,6 +1,6 @@
 # som da prévia `bola` (sem voz, 0 crédito): trilha já paga BEM baixa + efeitos GRAVADOS (reais.py, CC0) + tiros (audio/arma)
 from reais import *
-from dubla_som import previa
+from dubla_som import previa, fecha
 from arvore_som import tiro, bum, longe, vento, passos
 N=1821; pn=lambda i:(-1)**i*.15
 def motor(a,b,g): return [y for q in range(a,b,150) for y in [(q,r("wind-3",(min(b,q+165)-q)/30+.2,35,420,vel=.6,fi=.3,fo=.4),g,0)]]
@@ -26,4 +26,4 @@ X+=[(1645,r("hiss-3",1.0,300,7000,fo=.5),.10,.2),(1660,r("clang-3",.4,300,None,f
 X+=[(1690,r("whoosh-2",.8,150,None),.12,0),(1712,r("clang-2",.5,900,None,fo=.4),.07,0)]+[(q,r(f"footstep_carpet_00{i%4}",None,None,None),.14,pn(i)*2) for i,q in enumerate(range(1760,1782,5))]+[(1806,r("creak1",None,150,None),.12,0)]
 X=[(int(q),s,g,p) for q,s,g,p in X if q<N]
 env=([0,970,978,1030,1045,1180,1189,1235,1275,1590,1596,1643,1660,1735,1742,1785,1800,1821],[1,1,.5,.5,1.1,1.1,.6,.7,.9,.9,.6,.6,1,1,.4,.4,1,1])
-if __name__=="__main__": previa("bola",N,X,"navio",gm=.09,gf=.48,env=env)
+if __name__=="__main__": previa("bola",N,X,"navio",gm=.09,gf=.48,env=env) if "previa" in sys.argv else fecha("bola",X,"navio",env,gm=-22,gf=.48)
