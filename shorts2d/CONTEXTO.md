@@ -667,6 +667,7 @@ Ele escolheu "Faça o 1". Arquivos em `filmes/palco/`: `freio_p.js` (filme, 1790
 - Resposta dele: "Tem partes que o personagem fica sem perna, ajuste. Na versão final abaixe a música, bastante mesmo. Dê uma polida nos gráficos". Feito: subida refeita, câmeras altas em S10, inventor reposicionado, polimento de cenário, música -21 dB. Segunda prévia entregue em 31/12/2026. A voz AINDA não foi autorizada.
 - O trem anda para +x: correr e pular sempre para a direita. `gira()` põe as mãos na roda (bolas 3D na borda); `pega(L,p,q)` leva a mão do ator a um ponto do mundo.
 - VOZ GERADA E PAGA em 31/12/2026 (dono: "Pode gerar a voz e colocar no video"): 519 créditos, saldo ~18.921. `filmes/audio/metodo/freio_raw.mp3` + `_tempos.txt`; NÃO gerar de novo. `dubla.py freio 1.05` → 1642 quadros (54,7 s). Som: `python3 filmes/freio_som.py`. Render: `render2k.sh freio_p 1641 MIX SAIDA`. Capa: quadro 101900. Texto em `filmes/publicar_dublados.md`.
+- FREIO ENTREGUE em 2K com voz, capa e texto (31/12/2026, 54,7 s); aguarda o comentário dele.
 - EFEITOS: ele pediu baixos, "foram feitos de um jeito que não parece tanto som real". Agora são GRAVAÇÕES CC0 (`filmes/reais.py`, `filmes/audio/reais/`, fontes em `FONTES.md`).
 
 ## 4 ROTEIROS DE TREM (30/12/2026): escolhido o `freio`; os outros aguardam; nada autorizado a gastar
