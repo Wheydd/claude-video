@@ -58,3 +58,9 @@ Pedido: luz mais bonita sem atrapalhar o tempo de render. Medido em 2K, 58 quadr
 - `L.lux` em `palco.js` (sem ele o quadro sai idêntico ao de antes) + `palco/luz_rica.js`: `MANHA`, `luxDia(sol)`, `ceuMetal(v)`, `sombraLarga(S)`, `coluna` e `fumoMacio`. Exemplo de uso: cena `S2a` de `freio_p.js`; ver com `prova.sh "freio_p&lux=1" 110,135,160 saida.jpg`.
 - Maior ganho: sol de LADO, nunca atrás da câmera. Depois: metal refletindo o céu, fumaça macia nascendo colada na chaminé, cor que rebate, sombra larga.
 - Névoa e desfoque só bem leves (`kar` .42, `abre` 1): mais que isso lava a cor viva do canal. `raio` (fachos) só com o sol dentro do quadro.
+
+## CÂMERA VIVA (prova de 31/12/2026, trem de 4 s; AGUARDA o ok do dono para virar padrão)
+- `palco/camera_viva.js`: `camaraViva(f, F, K, duração)`: curva sem frear nos pontos do meio, arranca devagar e assenta, foco que troca de assunto (`foco: [x,y,z]`, `abre`). Exemplo: `CV2` em `freio_p.js`; ver com `prova.sh "freio_p&lux=1&prova=b" 0,40,80,119 saida.jpg` (`prova=a` = câmera antiga).
+- `L.borra` em `palco.js`: borrão de movimento pelo mapa de distância (`antes` = câmera do quadro anterior, `corre` = metros do cenário por quadro, `faixa` = o que não anda). Sem ele nada muda.
+- Tempo por quadro 2K, alternando no mesmo processo (6 quadros): antiga 5,81 s; nova sem borrão 6,25 s (+8%, por filmar de perto); nova com borrão 6,71 s (+16%). Na cena inteira: 205 s x 242 s (+18%).
+- Regra: todo movimento REVELA algo; 1 ou 2 por filme, em planos de 3 a 4 s. Nas outras cenas, câmera calma. Borrão só onde o cenário corre ou a câmera voa. Com fala: rosto sempre nítido e legenda legível. Ainda não testada com personagem.
