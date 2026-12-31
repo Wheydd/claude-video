@@ -52,3 +52,9 @@ Corpo SEMPRE inteiro: todo plano em que o fim do tronco aparece tem pernas (em p
 3. Sol de um lado com sombra visível, ambiente baixo e azulado, contraluz, reflexo do ambiente (`amb2`). Interior: luz quente com motivo, facho e poeira. Faísca ou fogo ilumina o que está perto.
 4. Personagem com `volume` (tecido e sombra) e `atuaC` (contido, sem sorriso constante, sem pulinho).
 5. Textura sem exagero: nuvem não pode parecer pedra, asfalto não pode parecer couro, objeto NOVO na história não pode estar descascado.
+
+## LUZ RICA (prova de 31/12/2026 na chegada do trem; AGUARDA o ok do dono para virar padrão)
+Pedido: luz mais bonita sem atrapalhar o tempo de render. Medido em 2K, 58 quadros, 4 trabalhadores: 93,7 s antes, 100,1 s depois (+7%). Bloodshot (anomalyco) foi testado e descartado: 77 s por quadro 2K nesta máquina, sem placa de vídeo.
+- `L.lux` em `palco.js` (sem ele o quadro sai idêntico ao de antes) + `palco/luz_rica.js`: `MANHA`, `luxDia(sol)`, `ceuMetal(v)`, `sombraLarga(S)`, `coluna` e `fumoMacio`. Exemplo de uso: cena `S2a` de `freio_p.js`; ver com `prova.sh "freio_p&lux=1" 110,135,160 saida.jpg`.
+- Maior ganho: sol de LADO, nunca atrás da câmera. Depois: metal refletindo o céu, fumaça macia nascendo colada na chaminé, cor que rebate, sombra larga.
+- Névoa e desfoque só bem leves (`kar` .42, `abre` 1): mais que isso lava a cor viva do canal. `raio` (fachos) só com o sol dentro do quadro.
