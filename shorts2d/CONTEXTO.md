@@ -1,5 +1,9 @@
 # Canal de Shorts 2D: contexto completo (leia inteiro antes de responder)
 
+
+## REGRA PERMANENTE: personagens sempre inéditos (dono, 01/01/2027)
+"o que deveria fazer era gerar novos personagens em todos os videos, nunca repetir personagens em vídeos". Vale para principais, figurantes e gente de fundo. Cada filme cria o próprio elenco (`elenco_NOME.js` / `povo_NOME.js`); proibido importar personagem de outro filme (só ferramentas de desenho). Exemplo: `povo_fiscal.js` (20 figurantes).
+
 ## Quem é e como trabalhamos
 - O dono do canal fala português do Brasil: responda SEMPRE em português, simples e direto. Ele aprova por mensagens curtas, no celular. Entregue o vídeo no chat assim que ficar pronto.
 - Canal de YouTube de curiosidades. Existe também o kit de vídeos 3D (skill `canal-shorts-cartoon`); ESTE projeto é a linha nova, 2D, 9:16.
