@@ -779,3 +779,9 @@ Pedido: "Vamos para os proximos roteiros. Quero um roteiro que tenha haver com c
 - `bolinhas`: pachinko, sistema das três lojas (IEEE Spectrum, Wikipedia). É o MESMO tema da referência: texto próprio, não copiar cena nem frase.
 Nunca incentivar aposta nem citar marca de cassino.
 
+
+## Filme `fiscal` (fiscal trapaceiro do cassino): PRÉVIA SEM VOZ (01/01/2027)
+- Pedido: "Faça a prévia do fiscal trapaceiro". 1304 quadros (43,5 s), 27 cenas, 2º do teste de 40 a 45 s. Roteiro `filmes/audio/metodo/fiscal.txt` (816 letras com marcações = ~816 créditos). Arquivos: `palco/fiscal_p.js`, `pecas_fiscal.js`, `elenco_fiscal.js`, `ficha_fiscal.js`, `fiscal_voz.js` (VOZ null), `filmes/fiscal_som.py previa`.
+- Peças reaproveitáveis: `maq` (caça-níquel com rolos, porta que abre, placa), `salao` (corredor de máquinas), `sorteio` (painel de números, globo, caixa com grade), `quarto` (computador), `rua` (neon molhado, carro de polícia), `celaF`, `tapete`, `neon`.
+- No salão visto de trás da máquina (câmera olhando para +z) o x fica INVERTIDO na tela.
+- Nenhuma voz gerada. Esperar o ok dele para a prévia e para o custo.
