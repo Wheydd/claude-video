@@ -83,3 +83,10 @@ Dono: "apartir de agora quero que todos os videos tenham um hook muito forte nos
 3. Virada grande no MEIO (40 a 60% do tempo): problema novo, não continuação do antigo. Pergunta aberta até o fim.
 4. Cortar toda frase que não muda a história. Sem lição no final: a última frase emenda na primeira (laço).
 5. Antes da prévia, conferir no roteiro: gancho até 2 s, virada no meio, maior trecho sem novidade.
+
+## Textura firme e rua bonita (pedido do dono, 01/01/2027, filme `barreira`)
+- **`pincel: 0` em todo filme novo** (nos VIS do `_p.js`). O filtro de pincelada corta a textura em degraus e troca de escolha a cada quadro: com câmera andando, a textura pisca. Foi o "glitch" que o dono viu.
+- Peças de mesmo raio ou no mesmo plano nunca se sobrepõem (listras da cancela brigavam na emenda).
+- Chão de pedra: aspereza .65 ou mais; o molhado vem de `reflexo` e `poca`, senão o relevo cintila.
+- Banco e estofado: `napa` (fina.js), porque `couro` esticado parece madeira. Parede de tijolo: `tijolo` (materia.js).
+- Cidade: `beleza_rua.js` (vitrine com mercadoria, toldo, peitoril, floreira, lua, estrelas, árvore, varal de luz, reflexo, poça). Janela e loja nunca são retângulo liso amarelo.
