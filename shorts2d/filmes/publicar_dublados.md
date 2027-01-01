@@ -62,3 +62,8 @@ Descrição: Eles serraram a única árvore do campo de batalha e colocaram uma 
 Título: Seu trabalho é ficar PENDURADO embaixo de um avião de guerra ✈️😰
 Descrição: Uma bola de vidro, seis mil metros de nada embaixo dos pés e nenhum lugar pro paraquedas. Aí a bola trava… e as rodas do avião não descem. Você entraria? Comenta aí! 👇 Inspirado em fato real: a torre em forma de bola existiu nos bombardeiros da Segunda Guerra; os personagens e a história são ficção.
 #shorts #guerra #segundaguerra #aviao #bombardeiro #aviacao #curiosidades #historia #animacao #plottwist
+
+# A descarga que afundou um submarino (INSPIRADO em fato real: não dizer "história real")
+Título: A DESCARGA que afundou um submarino 🚽🌊
+Descrição: Ele tinha o vaso mais moderno do fundo do mar. Só que, pra dar descarga, precisava de um homem treinado e da ordem certa das válvulas… Você apertaria? Comenta aí! 👇 Inspirado em fato real de 1945, no fim da Segunda Guerra. A causa é discutida até hoje: há quem culpe o vaso e há quem fale em defeito no barco. Os personagens e as falas são ficção.
+#shorts #submarino #segundaguerra #guerra #marinha #fundodomar #curiosidades #historia #animacao #plottwist
