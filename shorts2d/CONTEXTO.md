@@ -735,7 +735,7 @@ Pedido: "Me traga 10 ideias novas que acha que irão explodir nos shorts". Fatos
 Descartadas por já terem sido oferecidas: bolha de ar, navio de gelo, planador no sótão.
 Recomendado para o teste do estilo novo: `metro`.
 
-## FILME `descarga` (31/12/2026, chat 9): escolhido pelo dono ("Faça o 6"); prévia sem voz, 0 crédito
+## FILME `descarga` (31/12/2026, chat 9): escolhido pelo dono ("Faça o 6"); ENTREGUE em 2K com voz em 01/01/2027; falta ele aprovar e dizer se o estilo novo vira padrão
 TESTE do estilo novo (luz rica + câmera viva); o dono ainda vai decidir se vira padrão. 1966 quadros (65,5 s), laço ("num submarino," emenda em "O que quer que aconteça").
 - Roteiro `filmes/audio/metodo/descarga.txt`. Cenas `filmes/palco/descarga_p.js`; elenco `elenco_descarga.js`; peças `pecas_descarga.js` (submarino cortado, banheiro, vaso, baterias, comando, mar, bote, boia); teste `ficha_descarga.js`; som `filmes/descarga_som.py` (trilha `mina` já paga + CC0).
 - Câmera viva: S1b (do vaso ao submarino inteiro) e S8 (do banheiro às baterias). Luz rica nas cenas de mar e do corte.
@@ -745,4 +745,4 @@ TESTE do estilo novo (luz rica + câmera viva); o dono ainda vai decidir se vira
 - Falta: ok do dono; depois custo + saldo (~17.595 calculado) + ok, e só então a voz.
 - PRÉVIA 1 pronta e enviada ao dono (720x1280, 1966 quadros). Nenhum crédito gasto. Aguarda a opinião dele, também sobre adotar o estilo novo.
 - PRÉVIA 1 APROVADA em 01/01/2027 ("Aprovado"). Custo da voz estimado e informado; gerar só com o ok dele. Ele ainda não disse se o estilo novo vira padrão.
-- VOZ GERADA E PAGA em 01/01/2027 (dono: "Pode gerar"): `estimate_only` disse 686,5, mas a cobrança real foi 1.373 (o DOBRO). Saldo MEDIDO: 16.222. Daqui em diante, avisar que pode sair pelo dobro da estimativa. `filmes/audio/metodo/descarga_raw.mp3`; NÃO gerar de novo. Filme alongado para 2028 quadros mudos; `python3 dubla.py descarga 1.06` -> 2187 quadros (72,9 s). Som: `python3 filmes/descarga_som.py`. Render: `render2k.sh descarga_p 2186 MIX SAIDA`.
+- VOZ GERADA E PAGA em 01/01/2027 (dono: "Pode gerar"): `estimate_only` disse 686,5, mas a cobrança real foi 1.373 (o DOBRO). Saldo MEDIDO: 16.222. Daqui em diante, avisar que pode sair pelo dobro da estimativa. `filmes/audio/metodo/descarga_raw.mp3`; NÃO gerar de novo. Filme alongado para 2028 quadros mudos; `python3 dubla.py descarga 1.06` -> 2187 quadros (72,9 s). Som: `python3 filmes/descarga_som.py`. Render: `render2k.sh descarga_p 2186 MIX SAIDA`. Final: 2187 quadros, 1440x2560, -13,9 LUFS, pico -0,9 dBFS. Capa: quadro 100038.
