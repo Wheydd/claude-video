@@ -743,3 +743,4 @@ TESTE do estilo novo (luz rica + câmera viva); o dono ainda vai decidir se vira
 - Fatos: 14/04/1945, ~60 m, 46 salvos, 3 mortos, 24 dias antes do fim da guerra na Europa. Culpa DISPUTADA (uboat.net): não apontar quem errou e dizer isso na descrição. Sem piada com os mortos (três boias vazias no mar).
 - Refazer: `python3 filmes/descarga_som.py previa`, depois `LARG=720 bash filmes/palco/render2k.sh descarga_p 1965 ~/canal/web3/f_descarga/mix.wav SAIDA 4`.
 - Falta: ok do dono; depois custo + saldo (~17.595 calculado) + ok, e só então a voz.
+- PRÉVIA 1 pronta e enviada ao dono (720x1280, 1966 quadros). Nenhum crédito gasto. Aguarda a opinião dele, também sobre adotar o estilo novo.
