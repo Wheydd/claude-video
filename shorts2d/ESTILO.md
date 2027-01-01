@@ -75,3 +75,11 @@ Pedido: "Uma coisa que estou percebendo é que o video esta sempre começando co
 Dono: "Aprovado, pode deixar esse estilo como padrão". Vale para TODO filme novo, sem perguntar de novo:
 1. LUZ RICA (seção acima). 2. CÂMERA VIVA em 1 ou 2 momentos fortes (seção acima). 3. VOZ MAIS HUMANA do Paulo, só em português. 4. Abertura diferente a cada filme, nunca "Seu trabalho é…".
 Exemplos: `descarga` para luz, câmera, voz e abertura; `bola` para textura. Continuam valendo todas as outras regras (sem pulinho nem sorriso constante, cabelo e rosto próprios).
+
+## GANCHO E RETENÇÃO (regra PERMANENTE do dono, 01/01/2027)
+Dono: "apartir de agora quero que todos os videos tenham um hook muito forte nos 2 primeiros segundos de video […] Faça também com que os videos nao fiquem massantes,pois quando chega próximo ao meio,se ficar chato o video e parado as pessoas saem do video mesmo assim,trabalhe para que nossa retenção seja forte do início ao fim".
+1. 0 a 2 s: a frase do absurdo inteira E a imagem dele já acontecendo. Quadro 0 entendível sem som. Sem apresentação, data ou lugar antes.
+2. Algo novo na tela a cada 2 a 3 s (plano, ação, informação); nenhum plano parado.
+3. Virada grande no MEIO (40 a 60% do tempo): problema novo, não continuação do antigo. Pergunta aberta até o fim.
+4. Cortar toda frase que não muda a história. Sem lição no final: a última frase emenda na primeira (laço).
+5. Antes da prévia, conferir no roteiro: gancho até 2 s, virada no meio, maior trecho sem novidade.
