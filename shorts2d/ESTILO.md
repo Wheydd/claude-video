@@ -14,7 +14,7 @@ MUDOU: cabeça inclinada agora PODE (10 a 20 graus, rápido, e volta). Parada to
 3. **Objetos 3D de verdade**: proporção real, muitas peças. Veículos em `carros.js` (`picape2`, `seda2`): montar reto e entortar tudo com `curva(G, fn)`, para farol, grade e friso seguirem a lataria. Serve para barco, máquina, eletrodoméstico.
 4. **Destruição**: `dobra` + `vinco` (chapa em facetas, nunca bolha), `lascas` (painéis curvos e cacos), poeira clara, riscos de faísca e UMA peça voando até a câmera.
 5. **Traço**: 3D quase sem contorno (`linha: .32`); contorno grosso só no personagem.
-6. **Pintura**: `pincel: 1.9` (pincelada só no cenário), cor quase lisa com aguada larga. Nada de grão forte, nada de massinha.
+6. **Pintura**: `pincel: 0` (a pincelada de antes fazia a textura piscar; mudou em 01/01/2027), cor quase lisa com aguada larga. Nada de grão forte, nada de massinha.
 7. **Luz**: dia = sol quente + céu azul vivo + sombra azulada; noite = azul-royal com estrelas e SEMPRE uma luz quente com motivo (farol, lâmpada, giroflex). Blocos `HORA` e `VIS` do exemplo.
 8. **Câmera** (`camara`): nunca parada, baixa e perto; plano que liga dois assuntos sem corte; planos de ~2,5 s; tremida só na batida.
 9. **Legenda**: 1 a 3 palavras, `capAlt: 1478, capEsc: .84`, palavra-chave em dourado, trocando no instante exato da ação.
