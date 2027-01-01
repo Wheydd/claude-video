@@ -770,3 +770,12 @@ Pedido: "Escreva novos roteiros nesse estilo novo,quero algo diferente,faça alg
 - 3ª e 4ª prévias: interior INTEIRO do carro (`palco/cabine.js`) e braços/pernas sempre de PALITO (regra no ESTILO.md). APROVADO em 01/01/2027: "Pode gerar a voz e terminar o video".
 - VOZ GERADA E PAGA em 01/01/2027: 877 créditos (1 crédito por letra, CONTANDO as marcações entre colchetes; regra que também explica os 1.373 do `descarga`). Saldo MEDIDO: 15.345. `filmes/audio/metodo/barreira_raw.mp3`; NÃO gerar de novo. Os tempos vieram da própria ferramenta (`words` no resultado), melhores que o whisper.
 - `RMIN=.58 FIXQ="12:21.36" python3 dubla.py barreira 1.06 17:.45 20:.28 15:.55` -> 1331 quadros (44,4 s). Som: `python3 filmes/barreira_som.py`. Render: `render2k.sh barreira_p 1330 MIX SAIDA`. Capa: quadro 100030. Texto em `filmes/publicar_dublados.md`. 1º do teste de duração (40 a 45 s).
+- `barreira` ENTREGUE em 2K com voz, capa e texto (01/01/2027, 1331 quadros, 44,4 s, -13,9 LUFS). Ele seguiu direto para o próximo pedido, sem comentar a versão final.
+
+## ROTEIROS DE CASSINO (01/01/2027): AGUARDAM escolha do dono; nada produzido nem gasto
+Pedido: "Vamos para os proximos roteiros. Quero um roteiro que tenha haver com cassino,assim como o dessa referência que te mandei" (6 prints: caça-níquel, balcão de prêmios, rua de neon no Japão vista de cima, corredor de máquinas com tapete de losangos, porta com policial). Visual a alcançar: neon rosa/ciano refletido no asfalto, tapete estampado, prateleira cheia, luz quente. Conta como 2º do teste de 40 a 45 s.
+- `fiscal` (RECOMENDADO): Nevada, 1993 a 1995; fiscal das máquinas criou sequência secreta de moedas; cúmplice pego com bilhete de keno de US$ 100 mil em Atlantic City; 7 anos de pena (solto após 2); na lista negra (Wikipedia, Las Vegas Sun). A ordem "três, uma, cinco" é INVENTADA. CONFIRMAR antes da voz: como previu o keno.
+- `roleta`: Monte Carlo, ~1881 (data diverge); seis ajudantes, roleta viciada, risquinho, cassino trocou de lugar e depois mudou as divisórias; valor diverge (~120 mil libras).
+- `bolinhas`: pachinko, sistema das três lojas (IEEE Spectrum, Wikipedia). É o MESMO tema da referência: texto próprio, não copiar cena nem frase.
+Nunca incentivar aposta nem citar marca de cassino.
+
