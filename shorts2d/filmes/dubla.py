@@ -48,6 +48,7 @@ for q in range(1,len(SEG)): # começo de frase = fim do maior silêncio em volta
     if best[0]>=10: ini[i]=best[1]/100-.02
 for y in os.environ.get("FIXA","").split(): # FIXA="palavra:segundos" = começo certo (na voz já acelerada) quando a busca de silêncio erra
     w_,t_=y.split(":"); i=next(i for i,(_,x) in enumerate(P) if nz(x.split("_")[0])==w_); ini[i]=float(t_)
+for y in os.environ.get("FIXQ","").split(): q_,t_=y.split(":"); ini[prim[int(q_)]]=float(t_) # FIXQ="12:21.35" = começo certo da frase número 12 de SEG (contando de 0)
 EXTRA=dict((k_,float(p)) for k_,p in (x.split(":") for x in sys.argv[3:])) # "palavra:segundos" = respiro antes da frase que começa com a palavra
 for q in range(1,len(SEG)):
     gv=SEG[q][0]-SEG[q-1][1]; t=ini[prim[q]]; f_=fim_fala(t); p=gv-(t-f_)-.2
@@ -63,7 +64,7 @@ CAP=[[round(ini[i],3),round(min(ini[i+1] if i+1<len(P) else NN/30,ini[i]+1.6),3)
 K=np.array([0]+[s[0] for s in SEG[1:]]+[N/30]); Y=np.array([0]+[ini[prim[q]] for q in range(1,len(SEG))]+[NN/30]); dk=np.diff(K); m=len(dk); R=[];Z=[]
 for i in range(m): r=np.zeros(m); r[:i+1]=dk[:i+1]; w=60 if i==m-1 else 4; R.append(r*w); Z.append(Y[i+1]*w)
 for i in range(m-1): r=np.zeros(m); r[i]=-.35; r[i+1]=.35; R.append(r); Z.append(0)
-r=lsq_linear(np.array(R),np.array(Z),(.70,1.42)).x; M=np.concatenate([[0],np.cumsum(r*dk)]); M*=NN/30/M[-1]
+r=lsq_linear(np.array(R),np.array(Z),(float(os.environ.get("RMIN",".70")),1.42)).x; M=np.concatenate([[0],np.cumsum(r*dk)]); M*=NN/30/M[-1]
 at=M-Y; print(n,"filme",N/30,"-> voz",NN/30,"pausas",[(round(t,1),round(p,2)) for t,p in pausas]); print("atraso da cena (s): pior",round(np.abs(at).max(),2)," acima de .2:",[(SEG[i][2] if i<len(SEG) else "fim",round(at[i],2)) for i in range(m) if abs(at[i])>.2]); print("ritmo",round(r.min(),2),round(r.max(),2))
 RIT=[[round(float(a)*30,2),round(float(b)*30,2)] for a,b in zip(K,M)]
 open(f"{A}/palco/{n}_voz.js","w").write("// feito por filmes/dubla.py: não editar à mão\nexport const VOZ = "+json.dumps({"N":NN,"RIT":RIT,"CAP":CAP},ensure_ascii=False)+";\n")
