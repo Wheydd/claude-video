@@ -811,7 +811,13 @@ Pedido do dono no chat 9: "Crie outro chat".
 - Regras novas do chat 9, todas permanentes: personagens sempre inéditos; expressão contida (sem pulinhos nem sorriso o tempo todo); braço e perna de palito; cada um com cabelo e traço próprios; gancho muito forte nos 2 primeiros segundos e ritmo sem parte parada; não abrir com "Seu trabalho é"; voz com emoção de dublador, sem sussurro; nenhuma voz do Paulo em outra língua; cenário completo e detalhado; `vivo()` como movimento padrão; trilha que combine com o tema e efeitos presentes; buscar quadros com ponto preto depois de cada render.
 - Chats antigos dos Shorts (1 a 8) foram ARQUIVADOS a pedido dele em 01/01/2027; os de documentários ficaram como estavam. O chat 9 não conseguiu abrir o 10 (limite do app): foi o dono que abriu à mão.
 
-## ROTEIRO `vidro` (01/01/2027, chat 10): AGUARDA aprovação do texto; nada produzido nem gasto
+## FILME `vidro` (01/01/2027, chat 10): texto APROVADO; prévia SEM VOZ produzida (0 crédito); AGUARDA o ok do dono
+- Pedido: "Aprovado, pode fazer a prévia sem voz. Quero bem caprichado, um visual lindo de se ver". Voz ainda NÃO autorizada (~937 créditos; medir o saldo antes de pedir).
+- Arquivos: `palco/vidro_p.js` (N 1572, 52,4 s, 31 cenas), `pecas_vidro.js` (cenários e vidro quente), `elenco_vidro.js` (10 inéditos), `ficha_vidro.js`, `vidro_voz.js` (VOZ null), `vidro_som.py`, `vidro_trilha.py` -> `audio/metodo/vidro_mus.mp3`.
+- Na dublagem: ajustar SEG, cortes do TOM, trilha e efeitos aos tempos da voz.
+- Avisar na descrição: personagens e tropeço inventados; o tanque real é fechado, com gás; outros já tinham tentado a ideia.
+- Título: "Sua janela já foi um monte de AREIA 🔥🪟".
+- Lição: câmera que entra no forno atravessa a pá e o ator (mancha escura): esconder os dois antes de passar. Líquido tem de ficar ACIMA do topo do piso.
 Ideia do DONO: "um video de como é feito o vidro [...] com os personagens fazendo as atividades". Texto em `filmes/audio/metodo/vidro.txt`, 40 a 45 s, laço ("Você olha, e nem acredita:" emenda em "Essa janela era só um monte de AREIA!").
 - Fatos lidos na Wikipedia (Float glass; Cylinder blown sheet glass): areia, barrilha, calcário; ~1.500 °C; cilindro soprado de 1,8 a 2,4 m, cortado e aberto no forno, depois lixado e polido; vidro flutua em ESTANHO derretido (entra a 1.100 °C, sai a 600 °C); túnel de resfriamento de ~100 m. Só por resumo de busca (pilkington.com): balançar sobre uma vala; sete anos de testes, anunciado em 20/01/1959.
 - Outros já tinham tentado o banho de metal antes (Bessemer): por isso "insiste numa ideia", nunca "inventou do nada". O banho real é fechado, com nitrogênio e hidrogênio: a cena aberta é DRAMATIZADA. Tropeço e personagens: INVENTADOS; cacos voltando ao forno (cullet) é REAL (Wikipedia). O dono RECUSOU o final do menino com a bola ("Mude o final para algo mais legal"). Sem nome nem marca.
