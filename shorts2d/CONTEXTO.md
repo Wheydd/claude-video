@@ -785,3 +785,9 @@ Nunca incentivar aposta nem citar marca de cassino.
 - Peças reaproveitáveis: `maq` (caça-níquel com rolos, porta que abre, placa), `salao` (corredor de máquinas), `sorteio` (painel de números, globo, caixa com grade), `quarto` (computador), `rua` (neon molhado, carro de polícia), `celaF`, `tapete`, `neon`.
 - No salão visto de trás da máquina (câmera olhando para +z) o x fica INVERTIDO na tela.
 - Nenhuma voz gerada. Esperar o ok dele para a prévia e para o custo.
+
+**2ª prévia (01/01/2027), pedido do dono: "animações mais naturais", cena panorâmica da cidade, carros, pedestres, chão molhado com poças, tudo polido.** N = 1368 (45,6 s), 29 cenas, mesmo texto.
+- `pecas_cidade.js` (novo): `avenida(S)` = avenida de neon de z 13 a 90 terminando no cassino; chão `piso()` que espelha de verdade + poças; prédios, letreiros em pé, varal, tráfego em laço (`v.cid.anda(F,{trafego,livre})`), vapor. Cenas `S3p` (aérea que desce até o cassino) e `S8p` (viatura vista de cima). `povo()` = pedestres.
+- `vivo()` em `fiscal_p.js` = PADRÃO de movimento natural: respira, troca o peso, tronco segue a cabeça com atraso girando pelos pés (ou quadril, sentado), mão livre arrasta, mão em contato (`maoM`/`fixa`) fica presa no ponto; `adereco(g, mao, outraMao)` recebe a mão já movida. Usar nos próximos filmes.
+- `joga()` = figurantes do corredor jogando de verdade, redesenhados por quadro. Jogadora puxa a alavanca com a mão (`BOLA`). Telefone e aparelho de teste presos à mão, com fio curvo. Caixa: gerente atrás do balcão de verdade (sem corte), maços com cinta, registradora.
+- `banho` não pode clarear o braço esticado: a luz cai depois da borda do corpo (senão o palito fica cinza).
