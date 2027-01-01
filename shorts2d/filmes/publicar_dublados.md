@@ -72,3 +72,8 @@ Descrição: Ele tinha o vaso mais moderno do fundo do mar. Só que, pra dar des
 Título: Ele passou com a SOGRA por BAIXO da barreira 🚗😰
 Descrição: Um carro baixinho, uma barreira de ferro e cinco centímetros de folga. A noiva atrás do banco e a sogra no porta-malas… Você pisaria? Comenta aí! 👇 Inspirado em fato real de 1963, quando um muro dividia uma cidade ao meio. Os personagens, as falas e alguns detalhes são ficção.
 #shorts #carro #fuga #carroantigo #conversivel #sogra #curiosidades #historia #animacao #plottwist
+
+# O fiscal trapaceiro do cassino (INSPIRADO em fato real: não dizer "história real")
+Título: Essa máquina só paga se você souber a SENHA 🎰🤫
+Descrição: Três moedas, depois uma, depois cinco… e o prêmio cai. E quem criou a senha é justamente o homem pago pra pegar trapaceiro. Até ele ficar ganancioso demais. Inspirado em fato real dos anos 90, quando um fiscal de máquinas adulterou o programa delas. Os personagens, as falas, a senha e alguns detalhes são ficção. Conteúdo de entretenimento, não é incentivo a apostas.
+#shorts #cassino #cacaniquel #golpe #trapaca #crime #curiosidades #historia #animacao #plottwist
