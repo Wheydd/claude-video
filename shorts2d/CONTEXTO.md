@@ -760,3 +760,9 @@ Pedido: "Escreva novos roteiros nesse estilo novo,quero algo diferente,faça alg
 - `escondido`: 05/08/1888, Mannheim a Pforzheim, ~104 km; alfinete e farmácia confirmados; CONFIRMAR sapateiro e telegrama; empurrar sem ligar é tradição.
 - `ladoerrado`: Suécia, 03/09/1967; 83% contra; ~350 mil placas; parada 4h50, volta 5h; na segunda 125 acidentes (normal 130 a 198), nenhum fatal (Wikipedia, 99% Invisible, Hagerty).
 - Reserva: inventor CEGO que criou o piloto automático do carro (enjoado do jeito do advogado dirigir; relato de família).
+
+## Filme `barreira` (carro por baixo da barreira): PRÉVIA SEM VOZ (01/01/2027)
+- 1267 quadros (42,2 s), 1º do teste de duração 40 a 45 s. Roteiro `filmes/audio/metodo/barreira.txt`. Arquivos: `palco/barreira_p.js`, `elenco_barreira.js`, `pecas_barreira.js`, `ficha_barreira.js`, `barreira_voz.js` (VOZ null), `filmes/barreira_som.py previa`.
+- Peças que servem para outros filmes de carro/noite: `conversivel` (para-brisa `pb` sai, porta-malas `abre(k)`, pneu `murcha(k)`, farol `luz(k)`, volante, `roda(metros)`), `posto` (cancela, muro, guarita, rua dos dois lados, `modo(tarde)`), `locadora`, `oficina`, `pes` (pedais), `mala` (porta-malas por dentro), `fachada` (janela acesa). `senta()` no `_p.js` põe o ator atrás da lataria e corta o que passaria do assoalho; motor do carro feito em numpy (`motor()` no som).
+- Câmera viva em 2 momentos: subir do trio até ver o muro; passagem rente à cancela.
+- Nenhuma fonte fala em tiro: ninguém atira no filme. Voz só depois do ok dele (estimativa ~800 créditos, pode dobrar; saldo 16.222).
