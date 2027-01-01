@@ -800,3 +800,12 @@ Nunca incentivar aposta nem citar marca de cassino.
 - Depois de CADA render, procurar quadro com mancha preta isolada (pixels < 3 que só existem em um quadro): a luz pode estourar num único ângulo de câmera (aconteceu em S9b; resolvido mexendo 3 mm na câmera). Refazer a busca no 2K.
 - `joga()` = figurantes do corredor jogando de verdade, redesenhados por quadro. Jogadora puxa a alavanca com a mão (`BOLA`). Telefone e aparelho de teste presos à mão, com fio curvo. Caixa: gerente atrás do balcão de verdade (sem corte), maços com cinta, registradora.
 - `banho` não pode clarear o braço esticado: a luz cai depois da borda do corpo (senão o palito fica cinza).
+
+## Passagem para o chat 10 (01/01/2027)
+Pedido do dono no chat 9: "Crie outro chat".
+- `arvore`, `bola` e `descarga`: APROVADOS, com voz, entregues em 2K. `barreira`: ENTREGUE em 2K, sem comentário dele sobre a versão final.
+- `fiscal` (cassino): ENTREGUE em 2K com voz, trilha própria, moedas, capa e texto. Ele AINDA NÃO aprovou nem comentou. Se pedir ajuste só de som: mexer em `filmes/fiscal_trilha.py` / `filmes/fiscal_som.py` e remontar com os mesmos quadros (os quadros 2K e o MP4 ficaram no computador do chat 9 e NÃO vêm junto: no chat novo é preciso renderizar de novo, ~50 min). Para gerar a trilha: `apt-get update; apt-get install -y fluidsynth fluid-soundfont-gm; pip install mido`.
+- Teste de duração (40 a 45 s): `barreira` (44,4 s) e `fiscal` (43,6 s) são os 2 vídeos do teste. Quando ele publicar, pedir os números de retenção antes de decidir a duração padrão.
+- Saldo de voz MEDIDO em 01/01/2027: 14.529 créditos. Custo = 1 crédito por letra, contando as marcações entre colchetes. Nada pago está autorizado.
+- Roteiros prontos sem autorização para produzir: cassino `roleta` e `bolinhas`; carro `re`, `escondido` e `ladoerrado`; outros `queda`, `cirurgiao`, `pesca`, `barro`; trem `correio`, `pedal`, `neve`. Textos em `filmes/audio/metodo/`.
+- Regras novas do chat 9, todas permanentes: personagens sempre inéditos; expressão contida (sem pulinhos nem sorriso o tempo todo); braço e perna de palito; cada um com cabelo e traço próprios; gancho muito forte nos 2 primeiros segundos e ritmo sem parte parada; não abrir com "Seu trabalho é"; voz com emoção de dublador, sem sussurro; nenhuma voz do Paulo em outra língua; cenário completo e detalhado; `vivo()` como movimento padrão; trilha que combine com o tema e efeitos presentes; buscar quadros com ponto preto depois de cada render.
