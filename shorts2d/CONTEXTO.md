@@ -744,3 +744,4 @@ TESTE do estilo novo (luz rica + câmera viva); o dono ainda vai decidir se vira
 - Refazer: `python3 filmes/descarga_som.py previa`, depois `LARG=720 bash filmes/palco/render2k.sh descarga_p 1965 ~/canal/web3/f_descarga/mix.wav SAIDA 4`.
 - Falta: ok do dono; depois custo + saldo (~17.595 calculado) + ok, e só então a voz.
 - PRÉVIA 1 pronta e enviada ao dono (720x1280, 1966 quadros). Nenhum crédito gasto. Aguarda a opinião dele, também sobre adotar o estilo novo.
+- PRÉVIA 1 APROVADA em 01/01/2027 ("Aprovado"). Custo da voz estimado e informado; gerar só com o ok dele. Ele ainda não disse se o estilo novo vira padrão.
