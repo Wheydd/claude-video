@@ -53,20 +53,25 @@ Corpo SEMPRE inteiro: todo plano em que o fim do tronco aparece tem pernas (em p
 4. Personagem com `volume` (tecido e sombra) e `atuaC` (contido, sem sorriso constante, sem pulinho).
 5. Textura sem exagero: nuvem não pode parecer pedra, asfalto não pode parecer couro, objeto NOVO na história não pode estar descascado.
 
-## LUZ RICA (prova de 31/12/2026 na chegada do trem; AGUARDA o ok do dono para virar padrão)
+## LUZ RICA (prova de 31/12/2026 na chegada do trem; PADRÃO desde 01/01/2027)
 Pedido: luz mais bonita sem atrapalhar o tempo de render. Medido em 2K, 58 quadros, 4 trabalhadores: 93,7 s antes, 100,1 s depois (+7%). Bloodshot (anomalyco) foi testado e descartado: 77 s por quadro 2K nesta máquina, sem placa de vídeo.
 - `L.lux` em `palco.js` (sem ele o quadro sai idêntico ao de antes) + `palco/luz_rica.js`: `MANHA`, `luxDia(sol)`, `ceuMetal(v)`, `sombraLarga(S)`, `coluna` e `fumoMacio`. Exemplo de uso: cena `S2a` de `freio_p.js`; ver com `prova.sh "freio_p&lux=1" 110,135,160 saida.jpg`.
 - Maior ganho: sol de LADO, nunca atrás da câmera. Depois: metal refletindo o céu, fumaça macia nascendo colada na chaminé, cor que rebate, sombra larga.
 - Névoa e desfoque só bem leves (`kar` .42, `abre` 1): mais que isso lava a cor viva do canal. `raio` (fachos) só com o sol dentro do quadro.
 
-## CÂMERA VIVA (prova de 31/12/2026, trem de 4 s; AGUARDA o ok do dono para virar padrão)
+## CÂMERA VIVA (prova de 31/12/2026, trem de 4 s; PADRÃO desde 01/01/2027)
 - `palco/camera_viva.js`: `camaraViva(f, F, K, duração)`: curva sem frear nos pontos do meio, arranca devagar e assenta, foco que troca de assunto (`foco: [x,y,z]`, `abre`). Exemplo: `CV2` em `freio_p.js`; ver com `prova.sh "freio_p&lux=1&prova=b" 0,40,80,119 saida.jpg` (`prova=a` = câmera antiga).
 - `L.borra` em `palco.js`: borrão de movimento pelo mapa de distância (`antes` = câmera do quadro anterior, `corre` = metros do cenário por quadro, `faixa` = o que não anda). Sem ele nada muda.
 - Tempo por quadro 2K, alternando no mesmo processo (6 quadros): antiga 5,81 s; nova sem borrão 6,25 s (+8%, por filmar de perto); nova com borrão 6,71 s (+16%). Na cena inteira: 205 s x 242 s (+18%).
-- Regra: todo movimento REVELA algo; 1 ou 2 por filme, em planos de 3 a 4 s. Nas outras cenas, câmera calma. Borrão só onde o cenário corre ou a câmera voa. Com fala: rosto sempre nítido e legenda legível. Ainda não testada com personagem.
+- Regra: todo movimento REVELA algo; 1 ou 2 por filme, em planos de 3 a 4 s. Nas outras cenas, câmera calma. Borrão só onde o cenário corre ou a câmera voa. Com fala: rosto sempre nítido e legenda legível. Testada com personagem em `descarga_p.js` (S1b e S8).
 
 ## REGRAS DO DONO (31/12/2026, depois da `bola`)
 Pedido: "Uma coisa que estou percebendo é que o video esta sempre começando com "o trabalho dele" mude isso,fica muito repetitivo. Faça uma dublagem mais humana,com mais entonaçao,parecendo que existe realmente um dublador ali por traz,assim como aquelas referências que te mandei,utilize também agora a nova ferramenta que mandei no chat 8 para o proximo video,vamos fazer de teste,e depois vemos se iremos mudar para esse novo estilo."
 - **ABERTURA (permanente):** PROIBIDO começar com "Seu trabalho é…" ou parecido. Cada filme abre de um jeito diferente do anterior: fala de personagem, pergunta, ordem para quem assiste, número absurdo ou ação já acontecendo.
-- **VOZ MAIS HUMANA (a testar no próximo filme; voz continua a do Paulo, só em português):** escrever para ser FALADO, com o narrador reagindo ("espera aí", "e olha isso"); cada trecho com uma emoção clara (curiosidade, dúvida, medo, ironia, alívio); fala do personagem imitada pelo narrador; frase longa seguida de frase curta; pausa só antes da revelação. Continua proibido: imitar som, sussurro, pedir inscrição. A receita das 4 etiquetas (CONTEXTO, filme `cela`) é o ponto de partida, não o limite.
-- **TESTE DO ESTILO NOVO:** o PRÓXIMO filme usa LUZ RICA + CÂMERA VIVA (seções acima), a câmera em 1 ou 2 momentos fortes. "Nova ferramenta do chat 8" = o que foi aproveitado do Bloodshot (o programa em si é pesado demais: 77 s por quadro). Só vira padrão se ele aprovar depois de ver. Testar a câmera com personagem logo no começo da prévia.
+- **VOZ MAIS HUMANA (PADRÃO desde 01/01/2027; voz continua a do Paulo, só em português):** escrever para ser FALADO, com o narrador reagindo ("espera aí", "e olha isso"); cada trecho com uma emoção clara (curiosidade, dúvida, medo, ironia, alívio); fala do personagem imitada pelo narrador; frase longa seguida de frase curta; pausa só antes da revelação. Continua proibido: imitar som, sussurro, pedir inscrição. A receita das 4 etiquetas (CONTEXTO, filme `cela`) é o ponto de partida, não o limite.
+- **ESTILO NOVO (era teste na `descarga`; virou PADRÃO):** todo filme usa LUZ RICA + CÂMERA VIVA (seções acima), a câmera em 1 ou 2 momentos fortes. "Nova ferramenta do chat 8" = o que foi aproveitado do Bloodshot (o programa em si é pesado demais: 77 s por quadro). Testar a câmera com personagem logo no começo da prévia.
+
+## ESTILO PADRÃO DO CANAL (decisão do dono em 01/01/2027, depois da `descarga`)
+Dono: "Aprovado, pode deixar esse estilo como padrão". Vale para TODO filme novo, sem perguntar de novo:
+1. LUZ RICA (seção acima). 2. CÂMERA VIVA em 1 ou 2 momentos fortes (seção acima). 3. VOZ MAIS HUMANA do Paulo, só em português. 4. Abertura diferente a cada filme, nunca "Seu trabalho é…".
+Exemplos: `descarga` para luz, câmera, voz e abertura; `bola` para textura. Continuam valendo todas as outras regras (sem pulinho nem sorriso constante, cabelo e rosto próprios).
