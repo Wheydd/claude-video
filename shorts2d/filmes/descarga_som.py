@@ -2,7 +2,8 @@
 from reais import *
 from dubla_som import previa, fecha
 from arvore_som import bum, vento
-N=1966; pn=lambda i:(-1)**i*.15
+N=2028; alonga=lambda q:q+26*(q>=230)+18*(q>=288)+18*(q>=420) # planos alongados para a voz
+pn=lambda i:(-1)**i*.15
 # zumbido do casco por dentro / ronco abafado do mar por fora
 def casco(a,b,g): return [(q,r("wind-3",(min(b,q+165)-q)/30+.2,30,260,vel=.5,fi=.3,fo=.4),g,0) for q in range(a,b,150)]
 def mar(a,b,g): return [(q,r("wind-1",(min(b,q+165)-q)/30+.2,60,1400,vel=.6,fi=.3,fo=.4),g,0) for q in range(a,b,150)]
@@ -36,6 +37,8 @@ X+=mar(1506,1624,.22)+vento(1506,1624,.08)+pas((1508,1516,1524,1532,1540),.22)+[
 X+=[(1568,r("creak3",1.6,45,2200,vel=.42),.26,-.2),(1574,r("hiss-2",1.8,80,2500,vel=.5,fo=.8),.20,-.2),(1600,r("creak2",1.2,45,1800,vel=.45),.20,-.2)]+bolha((1594,1606,1616),.10)
 X+=mar(1624,1750,.16)+vento(1624,1750,.06)+mar(1750,1834,.16)+[(1762,r("creak3",1.6,45,1500,vel=.4),.14,0)]+casco(1834,1966,.16)+bolha((1842,1862,1884),.06)
 X+=[(1904,r("creak1",.5,300,None),.10,.1),(1914,r("metalClick"),.12,.1),(1926,r("impactWood_light_001"),.18,.1)]+pas((1932,1941,1949),.14)
-X=[(int(q),s,g,p) for q,s,g,p in X if q<N]
+X+=casco(270,290,.18)+[(284,r("whoosh-1",.35,120,2500,vel=.6),.18,.1)]+mar(402,420,.20)
+X=[(int(alonga(q)),s,g,p) for q,s,g,p in X if alonga(q)<N]
 env=([0,700,712,766,772,1050,1170,1258,1300,1404,1410,1462,1510,1620,1650,1750,1834,1900,1966],[1,1,.35,.2,1,1,1,1,1,.8,.5,.6,.9,.9,.8,.8,.9,1,1])
+env=([int(alonga(q)) for q in env[0]],env[1])
 if __name__=="__main__": previa("descarga",N,X,"mina",gm=.09,gf=.48,env=env) if "previa" in sys.argv else fecha("descarga",X,"mina",env,gm=-22,gf=.48)
