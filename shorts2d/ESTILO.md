@@ -4,6 +4,9 @@ Palavras do dono: "Faça todas as melhorias que achar necessárias, e depois dei
 Exemplo antigo: `filmes/palco/provarod_p.js` (rodovia, 13,3 s). Todo filme novo copia o ACABAMENTO dele. Vale por cima dos padrões visuais antigos (cadeira, duelo, mosca, guarda-chuva); o método de história está em `ANALISE_rodovia.md`.
 O exemplo é um ESTUDO: a encenação veio do vídeo de outro canal, então NÃO se publica. "Igual" = mesmo estilo e nível, sempre com história, cena, personagem e objetos NOSSOS.
 
+## REGRA FIXA DO DONO (01/01/2027): CABEÇA SEMPRE BRANCA
+"Sim, refaça a prévia com todos de cabeça branca. É a marca do canal e nao mude novamente, deixe como regra". Cabeça e orelhas brancas com contorno preto em TODO personagem de TODO filme, figurante também (`pele: BRANCA`, ver `elenco_vidro.js`). NUNCA usar os tons `PL.*` de `elenco_guerra.js` nem outra cor de pele. Cada pessoa se distingue por cabelo, barba, óculos, chapéu, sobrancelha e roupa. A luz da cena não pode tingir o rosto: banho de cor fraco na cabeça (.30) e cor do ator quase branca. Conferir o branco na folha de quadros. Vale por cima de qualquer texto antigo sobre `pele`.
+
 ## O que não muda (regras do dono que continuam)
 Sem animais; mão de bolinha sem dedos; ferramenta sempre encostada na mão; nada na frente do rosto; andar de perfil, com corpo, pernas e OLHAR para o lado em que se move (nunca de costas: conferir contra o fundo); sem nome próprio; não pedir inscrição; ficção não é chamada de história real; voz do Paulo sem sussurro; nada pago sem custo, saldo e ok; laço no fim; entrega em 2K com capa, título, descrição e hashtags.
 MUDOU: cabeça inclinada agora PODE (10 a 20 graus, rápido, e volta). Parada torta o tempo todo, não.
