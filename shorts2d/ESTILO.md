@@ -90,3 +90,4 @@ Dono: "apartir de agora quero que todos os videos tenham um hook muito forte nos
 - Chão de pedra: aspereza .65 ou mais; o molhado vem de `reflexo` e `poca`, senão o relevo cintila.
 - Banco e estofado: `napa` (fina.js), porque `couro` esticado parece madeira. Parede de tijolo: `tijolo` (materia.js).
 - Cidade: `beleza_rua.js` (vitrine com mercadoria, toldo, peitoril, floreira, lua, estrelas, árvore, varal de luz, reflexo, poça). Janela e loja nunca são retângulo liso amarelo.
+- **Interior de veículo sempre inteiro** (dono, 01/01/2027: "faça o interior inteiro, de um carro mesmo"): nada de close só de pedais ou alavanca em parede lisa. Mostrar painel, relógios, volante, rádio, câmbio, portas, pernas, braços e a rua em quadro. Modelo: `filmes/palco/cabine.js`, cena S4a de `barreira_p.js`.
