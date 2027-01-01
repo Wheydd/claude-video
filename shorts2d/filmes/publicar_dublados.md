@@ -67,3 +67,8 @@ Descrição: Uma bola de vidro, seis mil metros de nada embaixo dos pés e nenhu
 Título: A DESCARGA que afundou um submarino 🚽🌊
 Descrição: Ele tinha o vaso mais moderno do fundo do mar. Só que, pra dar descarga, precisava de um homem treinado e da ordem certa das válvulas… Você apertaria? Comenta aí! 👇 Inspirado em fato real de 1945, no fim da Segunda Guerra. A causa é discutida até hoje: há quem culpe o vaso e há quem fale em defeito no barco. Os personagens e as falas são ficção.
 #shorts #submarino #segundaguerra #guerra #marinha #fundodomar #curiosidades #historia #animacao #plottwist
+
+# O carro que passou por baixo da barreira (INSPIRADO em fato real: não dizer "história real")
+Título: Ele passou com a SOGRA por BAIXO da barreira 🚗😰
+Descrição: Um carro baixinho, uma barreira de ferro e cinco centímetros de folga. A noiva atrás do banco e a sogra no porta-malas… Você pisaria? Comenta aí! 👇 Inspirado em fato real de 1963, quando um muro dividia uma cidade ao meio. Os personagens, as falas e alguns detalhes são ficção.
+#shorts #carro #fuga #carroantigo #conversivel #sogra #curiosidades #historia #animacao #plottwist
