@@ -832,4 +832,4 @@ Ideia do DONO: "um video de como é feito o vidro [...] com os personagens fazen
 
 
 ## Referências de cenário e animação (02/01/2027)
-- 02/01/2027 (chat 9): ele mandou 4 vídeos de referência e perguntou se dá para chegar naquele cenário/animação. Resposta e plano em `ANALISE_referencias_3d.md` (Blender para assar luz e cenário + motor atual). Próximo passo, só com o ok dele: 1 cena-teste. Há também um defeito no visor do `fiscal` para corrigir, descrito lá.
+- 02/01/2027 (chat 9): ele mandou 4 vídeos de referência e perguntou se dá para chegar naquele cenário/animação. Resposta e plano em `ANALISE_referencias_3d.md` (Blender para assar luz e cenário + motor atual). Ok dado: cena-teste `torre_p` feita (6,8 s, sem voz, 0 crédito) e visor do `fiscal` corrigido. AGUARDA a opinião dele sobre a cena antes de virar padrão.

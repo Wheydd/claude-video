@@ -12,8 +12,11 @@ Referências (gravações de tela): trem que atravessa a estação, grades pinta
 ## Caminho técnico
 - Blender roda aqui de graça: `pip install bpy` (5.3.1, Python 3.13) em ambiente separado. Teste: cena simples, Cycles, 1080x1920, 24 amostras = ~35 s por quadro nos 4 núcleos. Filme inteiro quadro a quadro daria mais de 12 h: INVIÁVEL.
 - Solução a provar: modelar o cenário no Blender, calcular a luz UMA vez por cenário (assar luz e sombra nas texturas), exportar GLB e tocar no motor atual (three.js), com personagens e câmera como hoje. Física (moeda, destroço, palha) também calculada uma vez e tocada no motor.
-- AINDA NÃO PROVADO: exportar/assar no nosso motor. Fazer 1 cena-teste antes de prometer filme.
-- Plano: cena-teste de 5 a 8 s -> ok dele -> virar padrão no ESTILO.md -> biblioteca de peças -> 1 filme curto com 3 ou 4 cenários bem feitos em vez de 8 simples.
+- **PROVADO na cena-teste `torre_p` (02/01/2027)**. REGRA DO DONO: o render tem de continuar no tempo de hoje ("tem que permanecer da mesma maneira atual"). O Blender roda UMA vez por cenário, nunca por quadro.
+- Receita: `filmes/blender/torre.py 90` (cenário peça a peça + luz rebatida assada por VÉRTICE, ~6 min a 90 amostras, 1 min a 16 para testar) -> `palco/torre.bin`. `filmes/blender/torre_fis.py` (física Bullet, 219 corpos, segundos) -> `palco/torre_fis.bin`. `palco/torre.js` carrega os dois. Só o sol e a sombra dura são calculados por quadro.
+- Instalar: `python3 -m venv bl; bl/bin/pip install bpy` (Python 3.13). `prova.sh` e `render2k.sh` já copiam `*.bin`.
+- Lições: chapa escura atrás da parede e do forro tapa a luz das frestas; pedra e tábua não fazem sombra (`_f _e _d _p` no nome da malha), só chapa, arco e grades; peça que se mexe precisa de `clara()`, senão fica preta; no céu da `ceu()` o horizonte fica em y ~.95 da textura; borrão com `faixa` 1.2 e `corre` = passo da câmera deixa o rosto nítido na corrida; tábua solta usa `TABUA()`.
+- Som da cena: `filmes/roda_som.py` (não chamar de torre_som.py: colide com módulo antigo).
 
 ## Defeito achado no `fiscal` já entregue
-O visor de créditos mostra número com muitas casas ("530.2706...") enquanto sobe, na queda do prêmio (~0,5 s, perto dos quadros 150 a 169) e talvez na cena do parceiro. Correção: arredondar em `v.visor`, refazer só os quadros afetados e remontar. Aguarda o ok do dono.
+O visor de créditos mostra número com muitas casas ("530.2706...") enquanto sobe, na queda do prêmio (~0,5 s, perto dos quadros 150 a 169) e talvez na cena do parceiro. Correção: arredondar em `v.visor`, refazer só os quadros afetados e remontar. CORRIGIDO em 02/01/2027 com o ok do dono: também nos quadros 548 a 606; 78 quadros trocados e vídeo remontado (`fiscal_corrigido.mp4`).
