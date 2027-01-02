@@ -31,3 +31,10 @@ O dono mandou um Reels de 43 s (plano quase contínuo, palitos em mundo 3D, feit
 - **Evitar:** nuvem com contorno em céu realista, risco comprido de neve (vira losango quadriculado), olho arregalado com dentes.
 - **Ainda não feito da referência:** fogo grande, grama e flores, linhas azuis que viram cenário, neve virando primavera.
 - **Tempo medido em 2K:** 240 quadros em 330 s (5,4 s/quadro por trabalhador, 4 em paralelo), abaixo dos ~9 dos filmes atuais. Montagem: quadros de `~/canal/web3/p_aviao_p` + `filmes/aviao_som.py`.
+
+### Versão 2 do avião (pedido: "mais parecido com o da referência, mais perto da câmera e com muito mais detalhes")
+- **Câmera DENTRO da cabine** (0,26; 0,66; 1,02; fov 70): o arco do vidro ocupa ~80% da largura, sem hélice nem asa na frente (bimotor, motores nas asas).
+- **Cabine em camadas:** painel com placas parafusadas, aros e vidros em 3D, chaves, botões, luzes, capuz de couro costurado, console com alavanca listrada, costelas, fios, piso de metal, pedais, encosto de couro, alarme canelado. Cena escura + contorno fino de luz no personagem (`beira()`), que fica rosa quando o alarme acende.
+- **`camuf()`**: pintura camuflada gasta (manchas, placas, rebites, lascas, óleo), sem símbolos.
+- **`neveM()` com relevo no shader** (`pedra()`), rio congelado, pinheiros com galhos (`pinho(saias, n)`), céu com nuvem de ruído (`ceuT()`), lua com crateras.
+- Mão = bolinha clara de couro com contorno, sem dedos. Piloto de costas até 124 e de novo a partir de 208.

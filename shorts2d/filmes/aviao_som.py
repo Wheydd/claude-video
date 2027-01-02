@@ -10,6 +10,7 @@ def poe(q,x,g,p=0):
 # motor: rotação sobe no puxão do manche, abafa dentro da nuvem, afasta no fim
 hz=cv([(0,58),(50,62),(84,66),(104,88),(132,80),(160,66),(198,70),(208,76),(240,54)])*(1+.006*np.sin(2*np.pi*5*t)); ph=2*np.pi*np.cumsum(hz)/SR
 m=sum(np.sin(ph*k+k*k)*a for k,a in ((.5,.5),(1,1),(1.5,.45),(2,.6),(3,.4),(4,.28),(5,.2),(6,.14),(8,.1))); pul=np.maximum(0,np.sin(ph*.5))**6; m=np.tanh(m*.8)*(.6+.5*pul)+fl(rg.normal(size=L),180,1500)*pul*.9
+ph2=ph*1.013+1.1; m2=sum(np.sin(ph2*k+k*k)*q for k,q in ((.5,.5),(1,1),(1.5,.45),(2,.6),(3,.4),(4,.28))); m=m*.75+np.tanh(m2*.8)*.45 # bimotor: os dois batem um contra o outro
 ab=cv([(0,.55),(84,.6),(100,1),(114,1),(121,.35),(128,.35),(134,.9),(160,.55),(190,.7),(203,1.35),(210,1.1),(222,.55),(240,.22)]); pan=cv([(0,0),(150,.1),(200,.35),(208,-.3),(220,0),(240,0)])
 for c,s in ((0,-1),(1,1)): o[:,c]+=m*ab*(1+s*pan)*.16
 poe(0,r("wind-1",8,90,2600,fi=.02,fo=.6),.34); poe(84,r("wind-2",1.8,150,3500,fi=.5,fo=.5),.55); poe(98,r("whoosh-4",.7,60,3500,vel=.6),.7,-.3)
