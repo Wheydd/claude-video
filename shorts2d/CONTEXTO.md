@@ -829,3 +829,7 @@ Pedido do dono no chat 9: "Crie outro chat".
 Ideia do DONO: "um video de como é feito o vidro [...] com os personagens fazendo as atividades". Texto em `filmes/audio/metodo/vidro.txt`, 40 a 45 s, laço ("Você olha, e nem acredita:" emenda em "Essa janela era só um monte de AREIA!").
 - Fatos lidos na Wikipedia (Float glass; Cylinder blown sheet glass): areia, barrilha, calcário; ~1.500 °C; cilindro soprado de 1,8 a 2,4 m, cortado e aberto no forno, depois lixado e polido; vidro flutua em ESTANHO derretido (entra a 1.100 °C, sai a 600 °C); túnel de resfriamento de ~100 m. Só por resumo de busca (pilkington.com): balançar sobre uma vala; sete anos de testes, anunciado em 20/01/1959.
 - Outros já tinham tentado o banho de metal antes (Bessemer): por isso "insiste numa ideia", nunca "inventou do nada". O banho real é fechado, com nitrogênio e hidrogênio: a cena aberta é DRAMATIZADA. Tropeço e personagens: INVENTADOS; cacos voltando ao forno (cullet) é REAL (Wikipedia). O dono RECUSOU o final do menino com a bola ("Mude o final para algo mais legal"). Sem nome nem marca.
+
+
+## Referências de cenário e animação (02/01/2027)
+- 02/01/2027 (chat 9): ele mandou 4 vídeos de referência e perguntou se dá para chegar naquele cenário/animação. Resposta e plano em `ANALISE_referencias_3d.md` (Blender para assar luz e cenário + motor atual). Próximo passo, só com o ok dele: 1 cena-teste. Há também um defeito no visor do `fiscal` para corrigir, descrito lá.
