@@ -4,7 +4,7 @@ Referências (gravações de tela): trem que atravessa a estação, grades pinta
 
 ## O que elas têm e o `fiscal` não tem
 1. LUZ: uma luz principal forte com sombra dura desenhada no chão (grade, janela) + luz fria de um lado e quente do outro. O `fiscal` é todo vermelho/rosa, com véu de brilho e quase sem sombra.
-2. CONTRASTE: rosto claro e traço preto sobre fundo mais escuro. No `fiscal` o banho de luz pinta o personagem da cor do fundo.
+2. CONTRASTE: rosto claro e traço preto sobre fundo mais escuro. No `fiscal` o banho de luz pinta o personagem da cor do fundo. (A regra CABEÇA SEMPRE BRANCA, fixada no chat 10, já resolve parte disso.)
 3. CENÁRIO: peças modeladas uma a uma (pedra com lasca e espessura, viga, rebite, cascalho, mato), três planos de profundidade e objetos na frente da câmera. O nosso usa caixas lisas com desenho colado.
 4. MOVIMENTO: corpo inteiro trabalha (inclina, freia com o pé, pano e chapéu atrasam); objetos têm peso, quicam, quebram; poeira, faísca, palha, fumaça.
 5. CÂMERA: voa junto com a ação, gira em volta do objeto, com borrão de movimento.
