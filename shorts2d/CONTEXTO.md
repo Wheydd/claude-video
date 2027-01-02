@@ -833,3 +833,10 @@ Ideia do DONO: "um video de como é feito o vidro [...] com os personagens fazen
 
 ## Referências de cenário e animação (02/01/2027)
 - 02/01/2027 (chat 9): ele mandou 4 vídeos de referência e perguntou se dá para chegar naquele cenário/animação. Resposta e plano em `ANALISE_referencias_3d.md` (Blender para assar luz e cenário + motor atual). Ok dado: cena-teste `torre_p` feita (6,8 s, sem voz, 0 crédito) e visor do `fiscal` corrigido. AGUARDA a opinião dele sobre a cena antes de virar padrão.
+
+## MOTOR ATUAL, APRIMORADO (02/01/2027, chat 9)
+- DECISÃO do dono, depois da cena-teste da torre: "Vamos continuar no nosso motor atual,apenas aprimorando ele o máximo que conseguirmos". Motor = `filmes/palco/` (three.js). NÃO usar Blender em cenário novo; melhorar o motor por dentro. Tempo de render tem que continuar o de hoje (~50 min por vídeo em 2K).
+- `palco/apuro.js`: ligar no topo do filme com `APURO.on = 1`. Quina arredondada em toda `P.caixa` e `P.cil` sem textura + luz rebatida do sol (sondas 3D, 1 conta por cenário). Desligado, filme antigo sai igual.
+- `palco/obra.js`: kit de construção com relevo de verdade: `parede` (com vão), `arco`, `piso`, `viga`, `caixote`, `barril`, `peca`, `facho` (sol entrando pela janela). Terminar com `.fecha()` (junta tudo em 1 malha por material). Exemplo pronto: `palco/obra_p.js`.
+- Também do teste, já no motor: cidade vista do alto com praça, barracas e gente (`alto.js`), borrão de movimento que não borra o rosto (`borra` em `roda_p.js`), madeira e pedra novas (`MAD`, `PEDRA`).
+- Vídeo-teste `roda` (45 s, sem voz): animação, legenda, trilha e som prontos (`roda_p.js`, `roda_trilha.py`, `roda_som.py`); render 2K PARADO por ordem do dono ("Pode parar") com 167 de 1350 quadros. Não retomar sem pedido. Usa cenários do Blender já calculados (`*.bin`).
