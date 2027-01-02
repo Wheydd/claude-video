@@ -2,7 +2,9 @@
 import mido,subprocess,os,random,numpy as np,wave
 random.seed(11); A=os.path.dirname(os.path.abspath(__file__)); T="/tmp/vidro_trilha/"; os.makedirs(T,exist_ok=True); FIM=52.4; SR=48000
 E={}
-def n(p,t,d,k,v): E.setdefault(p,[]).append((max(0,t+random.gauss(0,.005)),max(.04,d),k,int(max(1,min(127,v+random.gauss(0,4))))))
+# tempos escritos na prévia muda -> tempos da voz (dubla.py): cada seção vai inteira para o lugar dela, com um andamento só
+import json; J=json.load(open(A+"/audio/metodo/vidro_ritmo.json")); RA,RB=np.array(J["RIT"]).T; FIM=J["N"]/30; SEC=[0,5.6,8.4,10.05,20.2,24,26.7,28.5,29.8,33.4,35.5,37.6,41.45,42.65,44.75,46.1,48.05,50.5,52.4]; SV=[float(np.interp(x*30,RA,RB))/30 for x in SEC]; tv=lambda t:float(np.interp(t,SEC,SV))
+def n(p,t,d,k,v): a_=tv(t); d=max(.04,tv(t+d)-a_ if t+d<52.4 else d); E.setdefault(p,[]).append((max(0,a_+random.gauss(0,.005)),d,k,int(max(1,min(127,v+random.gauss(0,4))))))
 def ac(p,t,d,K,v):
     for k in K: n(p,t,d,k,v)
 def mel(p,t0,b,L,v):
@@ -43,7 +45,7 @@ ac("cordas",29.85,1.7,[50,57,62,66,69,74],92); ac("coro",29.85,1.7,[62,66,69],74
 mel("trompa",29.85,.425,[(0,2,69),(2,1,74),(3,1,78),(4,1.5,76),(5.5,.5,74),(6,2.2,74)],88); arp("harpa",29.85,3.4,[62,66,69,74,78,81,86,81,78,74,69,66],.106,72)
 # F 33,4–37,6: sete anos (relógio), e racha
 for i in range(7): n("bloco",33.4+i*.3,.1,76,96); n("bloco",33.55+i*.3,.1,77,70); n("pizz",33.4+i*.3,.25,(50,52,53,55,57,58,61)[i],88); n("pizz",33.4+i*.3,.25,(62,64,65,67,69,70,73)[i],76)
-ac("trem",35.55,.88,[62,65,68],60); golpe(36.43,[44,50,56,59],104,.5); mel("clar",36.95,.2,[(0,1,65),(1,1,64),(2,1.4,62)],66)
+ac("trem",35.55,1.34,[62,65,68],60); golpe(36.91,[44,50,56,59],104,.5); mel("clar",37.15,.13,[(0,1,65),(1,1,64),(2,1.4,62)],66)
 # G 37,7–41,45: o túnel, galope que clareia
 b=.235
 for i in range(16):
@@ -77,4 +79,4 @@ if __name__=="__main__":
     M/=np.abs(M).max(); M=np.tanh(M*1.9)/np.tanh(1.9)*.89
     w=wave.open(T+"mix.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((M*32767).astype("<i2").tobytes()); w.close()
     subprocess.run(["ffmpeg","-y","-v","error","-i",T+"mix.wav","-af","highpass=f=38,equalizer=f=300:t=q:w=1:g=-1.5,equalizer=f=8000:t=q:w=.8:g=1.5","-b:a","256k",A+"/audio/metodo/vidro_mus.mp3"],check=True)
-    print("nível por s:"," ".join(f"{20*np.log10(np.sqrt((M[i*SR:(i+1)*SR]**2).mean())+1e-9):.0f}" for i in range(53)))
+    print("nível por s:"," ".join(f"{20*np.log10(np.sqrt((M[i*SR:(i+1)*SR]**2).mean())+1e-9):.0f}" for i in range(int(FIM))))
