@@ -840,3 +840,8 @@ Ideia do DONO: "um video de como é feito o vidro [...] com os personagens fazen
 - `palco/obra.js`: kit de construção com relevo de verdade: `parede` (com vão), `arco`, `piso`, `viga`, `caixote`, `barril`, `peca`, `facho` (sol entrando pela janela). Terminar com `.fecha()` (junta tudo em 1 malha por material). Exemplo pronto: `palco/obra_p.js`.
 - Também do teste, já no motor: cidade vista do alto com praça, barracas e gente (`alto.js`), borrão de movimento que não borra o rosto (`borra` em `roda_p.js`), madeira e pedra novas (`MAD`, `PEDRA`).
 - Vídeo-teste `roda` (45 s, sem voz): animação, legenda, trilha e som prontos (`roda_p.js`, `roda_trilha.py`, `roda_som.py`); render 2K PARADO por ordem do dono ("Pode parar") com 167 de 1350 quadros. Não retomar sem pedido. Usa cenários do Blender já calculados (`*.bin`).
+
+## FILME `sementes` (02/01/2027, chat 9): PARADO A PEDIDO DO DONO
+- Avião v2 foi aprovado ("Perfeito!"): continua valendo como referência gráfica. Ele pediu para terminar o vídeo com roteiro em cima dele, com grama e flores.
+- Ideia feita: piloto perde a carga de sementes, a vila fica sem plantação, na primavera o vale vira girassol e a vila deixa uma pista para ele. Resposta dele no meio do trabalho: "Nao gostei dessa ideia,pode parar". NÃO retomar essa história sem ele pedir. Nada foi gasto; nenhuma prévia foi entregue.
+- Peças prontas para outro filme: `palco/voo.js` (avião, mundo de inverno e de primavera), `palco/pecas_sementes.js` (girassol, capim, flores, casa de pedra, hangar). Personagens de `elenco_sementes.js` nunca apareceram em vídeo publicado. Filme inacabado: `palco/sementes_p.js`.
