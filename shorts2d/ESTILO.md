@@ -5,7 +5,7 @@ Exemplo antigo: `filmes/palco/provarod_p.js` (rodovia, 13,3 s). Todo filme novo 
 O exemplo é um ESTUDO: a encenação veio do vídeo de outro canal, então NÃO se publica. "Igual" = mesmo estilo e nível, sempre com história, cena, personagem e objetos NOSSOS.
 
 ## REGRA FIXA DO DONO (02/01/2027): MÃO DE BOLINHA SEM DEDOS, E MOVIMENTO MACIO
-"Não quero dedos nas mãos, isso é uma regra. Tem que continuar da mesma maneira, só que mais caprichado." Mão = bolinha preta, sem dedo e sem polegar, com brilho leve, ENCOSTADA no objeto e na FRENTE dele (nunca sumindo atrás do balde, do tubo ou da ferramenta). Braço e perna de palito em curva.
+"Não quero dedos nas mãos, isso é uma regra. Tem que continuar da mesma maneira, só que mais caprichado." Depois, sobre braço em curva e mão com brilho: "Ficou estranho, volte como era antes, porém faça as animações bem feitas". NUNCA redesenhar o boneco: usar o `ator2` original. Mão = bolinha preta lisa de sempre, sem dedo, polegar nem brilho, ENCOSTADA no objeto e na FRENTE dele (nunca sumindo atrás do balde, do tubo ou da ferramenta).
 Movimento: nada de pose que troca em 5 quadros e congela. Usar `palco/ator_macio.js`: `novoMacio` (ator), `suave` (poses com atraso por parte do corpo), `cv` (curva contínua por pontos-chave), `pega` (mão no cabo), `a.bf = 1` (braço na frente da mesa). Toda ação tem recuo, peso do corpo, ação e volta.
 
 ## REGRA FIXA DO DONO (01/01/2027): CABEÇA SEMPRE BRANCA
