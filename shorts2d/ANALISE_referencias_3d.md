@@ -30,3 +30,4 @@ O dono mandou um Reels de 43 s (plano quase contínuo, palitos em mundo 3D, feit
 - **Relevo:** `alt(x,z)` + `neveM()` (rocha no íngreme, neve no plano) + 5 mil pinheiros numa malha só. Fechar o fundo com montanhas, senão aparece faixa preta no horizonte.
 - **Evitar:** nuvem com contorno em céu realista, risco comprido de neve (vira losango quadriculado), olho arregalado com dentes.
 - **Ainda não feito da referência:** fogo grande, grama e flores, linhas azuis que viram cenário, neve virando primavera.
+- **Tempo medido em 2K:** 240 quadros em 330 s (5,4 s/quadro por trabalhador, 4 em paralelo), abaixo dos ~9 dos filmes atuais. Montagem: quadros de `~/canal/web3/p_aviao_p` + `filmes/aviao_som.py`.
