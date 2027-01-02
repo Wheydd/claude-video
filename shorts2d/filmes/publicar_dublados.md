@@ -77,3 +77,8 @@ Descrição: Um carro baixinho, uma barreira de ferro e cinco centímetros de fo
 Título: Essa máquina só paga se você souber a SENHA 🎰🤫
 Descrição: Três moedas, depois uma, depois cinco… e o prêmio cai. E quem criou a senha é justamente o homem pago pra pegar trapaceiro. Até ele ficar ganancioso demais. Inspirado em fato real dos anos 90, quando um fiscal de máquinas adulterou o programa delas. Os personagens, as falas, a senha e alguns detalhes são ficção. Conteúdo de entretenimento, não é incentivo a apostas.
 #shorts #cassino #cacaniquel #golpe #trapaca #crime #curiosidades #historia #animacao #plottwist
+
+# Como é feito o vidro (processo REAL, personagens INVENTADOS: não dizer "história real")
+Título: Sua janela já foi um monte de AREIA 🔥🪟
+Descrição: Areia, fogo a mil e quinhentos graus e um banho de metal derretido: é assim que nasce o vidro da sua janela. Mas antes disso, alguém tinha que soprar. 😮‍💨 O processo é real; os personagens e o tropeço são inventados, e algumas etapas foram simplificadas (o tanque de metal de verdade é fechado, e outros já tinham tentado essa ideia antes).
+#shorts #vidro #comoefeito #curiosidades #fabrica #areia #fogo #ciencia #animacao #vocesabia
