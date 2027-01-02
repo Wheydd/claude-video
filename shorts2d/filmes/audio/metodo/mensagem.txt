@@ -1,9 +1,9 @@
 [tense, fast] Ele tem cinco segundos pra não bater nessa MONTANHA. Ele puxa tudo... [relieved] e passa raspando!
 
-[serious] A bolsa dele tá cheia de papel, com uma frase só: a guerra ACABOU. [tense] Só que lá embaixo, ninguém sabe. É tiro pra todo lado, bomba, trincheira desabando. E em um minuto, todo mundo vai ATACAR.
+[serious] Ele acabou de fotografar o plano do outro exército: eles vão fingir que fogem, e EXPLODIR quem for atrás. [tense] Lá embaixo, é tiro pra todo lado. E o inimigo já começou a recuar.
 
-[tense, fast] Ele mergulha pra avisar... e uma rajada rasga a asa dele. Tem um inimigo na COLA! Ele vira, atira, o outro devolve. Os dois se acertam, as bolsas ESTOURAM, e começa a chover papel na batalha.
+[tense, fast] Ele pega o rádio... e uma rajada destrói tudo. Tem um avião na COLA dele! Ele vira, atira, o outro devolve... e cai pegando fogo.
 
-[curious] Um soldado pega uma folha. O inimigo pega outra. Os dois leem... [serious] e abaixam a arma.
+[serious] Só que os soldados dele já tão correndo pra armadilha. Sem rádio, só sobra uma saída: [tense] ele mergulha, e atira na frente dos PRÓPRIOS soldados.
 
-[amazed] Lá em cima, ele olha pro outro avião, e entende: o inimigo levava a MESMA notícia.
+[curious] Todo mundo para. Todo mundo grita: traidor! [amazed] Aí, o chão na frente deles... EXPLODE.
