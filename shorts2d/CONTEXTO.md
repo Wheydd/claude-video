@@ -845,3 +845,6 @@ Ideia do DONO: "um video de como é feito o vidro [...] com os personagens fazen
 - Avião v2 foi aprovado ("Perfeito!"): continua valendo como referência gráfica. Ele pediu para terminar o vídeo com roteiro em cima dele, com grama e flores.
 - Ideia feita: piloto perde a carga de sementes, a vila fica sem plantação, na primavera o vale vira girassol e a vila deixa uma pista para ele. Resposta dele no meio do trabalho: "Nao gostei dessa ideia,pode parar". NÃO retomar essa história sem ele pedir. Nada foi gasto; nenhuma prévia foi entregue.
 - Peças prontas para outro filme: `palco/voo.js` (avião, mundo de inverno e de primavera), `palco/pecas_sementes.js` (girassol, capim, flores, casa de pedra, hangar). Personagens de `elenco_sementes.js` nunca apareceram em vídeo publicado. Filme inacabado: `palco/sementes_p.js`.
+
+## ROTEIRO `mensagem` (02/01/2027, chat 9): AGUARDA ok do dono; nada produzido nem gasto
+- Pedido: guerra, com cara de filme: cena do avião -> desce para o campo de batalha com soldados atirando -> volta ao piloto trocando tiro no céu com outro personagem. Texto em `filmes/audio/metodo/mensagem.txt`. Virada: os dois pilotos levavam a mesma notícia (a guerra acabou). Ficção; sem país, símbolo nem sangue.
