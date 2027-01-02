@@ -1,9 +1,9 @@
-[tense, fast] Ele tem cinco segundos pra não bater nessa MONTANHA. Ele puxa tudo... [relieved] e passa raspando!
+[tense, fast] Esse piloto atirou nos PRÓPRIOS soldados. [curious] E ele tava CERTO.
 
-[serious] Ele acabou de fotografar o plano do outro exército: eles vão fingir que fogem, e EXPLODIR quem for atrás. [tense] Lá embaixo, é tiro pra todo lado. E o inimigo já começou a recuar.
+[serious] Um minuto antes, ele fotografa o segredo do outro exército: eles vão fingir que fogem, e o chão tá cheio de BOMBA. [tense, fast] Ele foge com a prova, puxa tudo... e passa raspando na montanha!
 
-[tense, fast] Ele pega o rádio... e uma rajada destrói tudo. Tem um avião na COLA dele! Ele vira, atira, o outro devolve... e cai pegando fogo.
+[tense] Ele pega o rádio pra avisar... e uma rajada destrói o painel. Tem um caça na COLA dele! Ele vira, atira, o outro devolve... e cai pegando fogo.
 
-[serious] Só que os soldados dele já tão correndo pra armadilha. Sem rádio, só sobra uma saída: [tense] ele mergulha, e atira na frente dos PRÓPRIOS soldados.
+[serious] Só que lá embaixo, no meio do tiroteio, o inimigo começa a correr. E os soldados dele vão ATRÁS. [tense] Sem rádio, só sobra uma saída. Ele mergulha... e ATIRA na frente deles.
 
-[curious] Todo mundo para. Todo mundo grita: traidor! [amazed] Aí, o chão na frente deles... EXPLODE.
+[tense] Todo mundo para. O capitão mira no avião: traidor! [amazed] Aí, o chão EXPLODE. [serious] E o capitão entende por que:
