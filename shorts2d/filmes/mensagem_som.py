@@ -1,10 +1,11 @@
 # som do filme `mensagem` (modo prévia, sem voz, 0 crédito): motores sintetizados + tiros e objetos GRAVADOS + graves de explosão + trilha de tensão feita aqui
 import sys, json; from arvore_som import tiro, r, load, SR, D, os, np, filt, norm
 import wave, subprocess
-N=1551; L=int(SR*N/30); t=np.arange(L)/SR; fr=t*30; rg=np.random.default_rng(9); fx=np.zeros((L,2)); mu=np.zeros((L,2))
+N=1579; PU=28; Q=lambda q:q+PU if q>=1034 else q # a tomada da bazuca ganhou 28 quadros: os tempos abaixo de 1034 em diante são os antigos, Q passa para os novos
+ L=int(SR*N/30); t=np.arange(L)/SR; fn=t*30; fr=np.interp(fn,[0,1008,1062,1579],[0,1008,1034,1551]); rg=np.random.default_rng(9); fx=np.zeros((L,2)); mu=np.zeros((L,2))
 cv=lambda K:np.interp(fr,[a for a,_ in K],[b for _,b in K]); pn=lambda i:(-1)**i*.35
 def poe(q,x,g,p=0,o=None):
-    o=fx if o is None else o; i=int(q/30*SR); x=np.asarray(x); x=x[:max(0,L-i)]; o[i:i+len(x),0]+=x*g*min(1,1-p); o[i:i+len(x),1]+=x*g*min(1,1+p)
+    q=Q(q) if o is None else q; o=fx if o is None else o; i=int(q/30*SR); x=np.asarray(x); x=x[:max(0,L-i)]; o[i:i+len(x),0]+=x*g*min(1,1-p); o[i:i+len(x),1]+=x*g*min(1,1+p)
 def port(a,b,f=3): return np.clip((fr-a)/f,0,1)*np.clip((b-fr)/f,0,1) # liga no quadro a, desliga no b
 # ---------- tijolos ----------
 def sub(d,f0,f1,k): x=np.arange(int(d*SR))/SR; return np.sin(2*np.pi*np.cumsum(f1+(f0-f1)*np.exp(-x*9))/SR)*np.exp(-x*k)*np.minimum(1,x*400)
@@ -21,7 +22,7 @@ def batalha(a,b,g): # tiroteio ao fundo
     poe(a,r("wind-4",(b-a)/30,80,2200,fi=.1,fo=.1),g*.35)
 passos=lambda a,b,pas,g,k="snow",v=1: [poe(q,r(f"footstep_{k}_00{i%4}",None,90,6000,vel=v),g*(1 if i%2 else .8),pn(i)*.5) for i,q in enumerate(np.arange(a,b,pas))]
 def zum(q,d,f0,f1,g,p0=-.8,p1=.8): # algo passando: tom caindo e vento, atravessa o estéreo
-    n=int(d*SR); x=np.linspace(0,1,n); e=np.sin(np.pi*x)**2; y=filt(rg.normal(size=n),f1,f0*3)*e; i=int(q/30*SR); n=min(n,L-i); pp=(p0+(p1-p0)*x)[:n]; y=norm(y)[:n]*g; fx[i:i+n,0]+=y*np.minimum(1,1-pp); fx[i:i+n,1]+=y*np.minimum(1,1+pp)
+    n=int(d*SR); x=np.linspace(0,1,n); e=np.sin(np.pi*x)**2; y=filt(rg.normal(size=n),f1,f0*3)*e; i=int(Q(q)/30*SR); n=min(n,L-i); pp=(p0+(p1-p0)*x)[:n]; y=norm(y)[:n]*g; fx[i:i+n,0]+=y*np.minimum(1,1-pp); fx[i:i+n,1]+=y*np.minimum(1,1+pp)
 # ---------- motores (o volume acompanha a câmera) ----------
 def motor(hz,am,pan=0,brilho=1.):
     ph=2*np.pi*np.cumsum(hz*(1+.006*np.sin(2*np.pi*5*t)))/SR; m=0
@@ -52,7 +53,7 @@ def vidro(q,g):
     for i in range(34): n=int((.10+.35*rg.random())*SR); x=np.arange(n)/SR; poe(q+abs(rg.normal())*7,np.sin(2*np.pi*(2300+6200*rg.random())*x)*np.exp(-x*(12+22*rg.random())),g*(.2+.8*rg.random())*.22,rg.random()-.5)
 bum(990,.55,0,1.0); vidro(990,1.); poe(990,r("clang-2",.9,300,None,fo=.5),.5); n=int(.6*SR); x=np.arange(n)/SR; poe(991,np.sin(2*np.pi*np.cumsum(420*np.exp(-x*5)+40)/SR)*np.exp(-x*5),.3)
 # bazuca, primeira pessoa, corte
-batalha(1008,1034,.34); pou(1013,.8,-.3,"tiro_bar",.7,.9); poe(1013,r("whoosh-4",.9,90,5000,vel=.9),.8,-.1); bum(1025,1.0,.35)
+PU=0; batalha(1008,1062,.34); poe(1012,r("metalLatch",None,300,None,vel=.9),.35,-.3); pou(1025,.9,-.3,"tiro_bar",.7,.9); poe(1025,sub(.9,110,38,5),.7,-.2); poe(1025,r("whoosh-4",.7,90,5000,vel=1.),.95,.1); bum(1037,1.1,.2,2.2); bum(1043,.7,.35); [poe(q,r(f"impactMetal_heavy_00{i%4}",None,90,5000),.26,pn(i)) for i,q in enumerate((1041,1050,1058))]; PU=28
 batalha(1034,1122,.46); passos(1035,1075,4.6,.46,"wood"); passos(1077,1091,5.5,.42,"wood",.8); passos(1094,1121,4.6,.40); bum(1060,.55,.5); bum(1086,.5,-.5); [(pou(q,.8,.1,"tiro1"),poe(q,sub(.2,140,55,14),.5),poe(q+3,r("metalLatch",None,400,None,vel=1.3),.14,.2)) for q in (1103,1110,1117)]
 batalha(1122,1208,.24); passos(1124,1206,3.4,.26); passos(1126,1206,4.3,.2,"snow",.85); [poe(q,r("metalClick",None,400,None),.16,-.3) for q in (1180,1192)]
 # 5. mergulha, atira, todo mundo para
@@ -64,17 +65,17 @@ W=lambda a,b,v,f=8: v*port(a,b,f)
 def nota(a,b,f0,g,vz=5,br=1.6): i,j=int(a/30*SR),min(L,int(b/30*SR)); x=np.arange(j-i)/SR; y=sum(np.sin(2*np.pi*f0*h*(1+d)*x+h)/h**br for h in range(1,vz) for d in (-.003,0,.0034)); e=np.minimum(1,x*2.5)*np.minimum(1,(x[-1]-x)*2.5); mu[i:j]+=(y*e*g)[:,None]
 BP=14; tens=cv([(0,.9),(95,.9),(100,.45),(210,.55),(310,.6),(440,.85),(460,.6),(535,1),(724,1),(760,.4),(796,.8),(858,.9),(862,0),(946,0),(990,0),(1010,1),(1122,1),(1208,.7),(1246,1),(1330,1),(1338,0),(1550,0)])
 bax=[73.4,73.4,58.3,65.4]
-for k,q in enumerate(np.arange(0,1338,BP/2)):
-    g=float(np.interp(q,fr[::400],tens[::400])); f0=bax[int(q//(BP*8))%4]
+for k,q in enumerate(np.arange(0,1366,BP/2)):
+    g=float(np.interp(q,fn[::400],tens[::400])); f0=bax[int(q//(BP*8))%4]
     if g<.02: continue
     x=np.arange(int(.22*SR))/SR; poe(q,np.tanh(1.5*sum(np.sin(2*np.pi*f0*h*x)/h for h in (1,2,3,4)))*np.exp(-x*13),.16*g*(1 if k%2==0 else .6),0,mu)
     if k%8 in (0,3,6): poe(q,sub(.5,110,46,8),.42*g,0,mu)
     if k%4==2: poe(q,norm(filt(rg.normal(size=int(.12*SR)),1500,7000)*np.exp(-np.arange(int(.12*SR))/SR*40)),.05*g,0,mu)
-for k,q in enumerate(range(0,1338,BP*8)):
+for k,q in enumerate(range(0,1366,BP*8)):
     for f0 in ((146.8,174.6,220),(146.8,174.6,220),(116.5,146.8,174.6),(130.8,164.8,196))[k%4]:
-        if not 862<=q<1000: nota(q,min(q+BP*8+6,1340),f0,.030*max(.35,float(np.interp(q,fr[::400],tens[::400]))))
-nota(862,948,36.7,.16,4); nota(862,948,110,.022); nota(880,948,116.5,.022); nota(951,1008,73.4,.07); nota(951,1008,220,.03); nota(951,1008,261.6,.03); nota(1338,1438,36.7,.10,4); nota(1350,1438,233,.014); nota(1378,1438,220,.014)
-nota(1486,1551,73.4,.08); nota(1486,1551,146.8,.04); nota(1492,1551,174.6,.035); nota(1510,1551,220,.03)
+        if not 862<=q<1000: nota(q,min(q+BP*8+6,1368),f0,.030*max(.35,float(np.interp(q,fn[::400],tens[::400]))))
+nota(862,948,36.7,.16,4); nota(862,948,110,.022); nota(880,948,116.5,.022); nota(951,1008,73.4,.07); nota(951,1008,220,.03); nota(951,1008,261.6,.03); nota(1366,1466,36.7,.10,4); nota(1378,1466,233,.014); nota(1406,1466,220,.014)
+nota(1514,1579,73.4,.08); nota(1514,1579,146.8,.04); nota(1520,1579,174.6,.035); nota(1538,1579,220,.03)
 MUS=mu
 if __name__=="__main__":
     n=L; mx=mu/np.percentile(np.abs(mu),99.5)*.34; f=np.tanh(fx*.9); o=f*.8+mx; o*=cv([(0,1),(1436,1),(1438,.10),(1440.5,.10),(1441,1),(1551,1)])[:,None]; o[-400:]*=np.linspace(1,.3,400)[:,None]; o/=np.abs(o).max()/.97; w=wave.open(sys.argv[1]+".raw.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o*32767).astype("<i2").tobytes()); w.close()
