@@ -1,0 +1,8 @@
+# Espada contra leque (Japão, 1561): tempos da voz final
+N = 1480; CY = 1345
+SEG = [(.07, 1.5, "Um atacou / com a *ESPADA…*"), (1.68, 2.75, "e o outro / se *defendeu*"), (2.8, 3.85, "com um / *LEQUE!*"), (4.07, 6.7, "Japão, / *1561.|mil-quinhentos-e-sessenta-e-um*"), (6.88, 8.04, "Dois *senhores* / da guerra,"), (8.08, 9.5, "*inimigos* / há anos:"), (9.6, 11.3, "um de capacete / com *chifres,*"), (11.36, 12.95, "o outro de / capuz *branco.*"),
+ (13.2, 14.1, "Naquela / *manhã,*"), (14.13, 15.4, "a *neblina* / subiu…"), (15.5, 16.7, "e os dois / *exércitos*"), (16.72, 18.45, "estavam / *CARA* *A* *CARA!*"), (18.6, 19.15, "Conta a / *lenda*"), (19.2, 21.3, "que o de branco furou / a defesa a *cavalo,*"), (21.36, 22.05, "*sozinho,*"), (22.1, 23.4, "e *desceu* / a espada!"), (23.5, 25.6, "O rival nem *levantou* / do banquinho…"),
+ (25.95, 26.6, "*CLANG!*"), (26.7, 28.3, "O leque era / de *FERRO!*"), (28.45, 30.45, "Um guarda *espantou* / o cavalo com a lança,"), (30.55, 31.9, "e *ninguém* / venceu."), (31.98, 34.7, "Anos depois, *cortaram* / o *sal* do homem do leque."), (34.8, 37.1, "Sem *sal,* a comida / do povo *estragava.*"), (37.2, 39.8, "E sabe quem, dizem, / mandou *sal* pra ele?"),
+ (40.3, 41.4, "O / *INIMIGO!*"), (41.55, 42.8, "“Eu luto com / *espadas…*"), (42.9, 43.9, "não com / *sal.”*"), (43.95, 46.15, "No Japão, isso virou / até *ditado.*"), (46.3, 46.9, "E o *rival?*"), (46.98, 47.7, "*Sorriu…*"), (47.95, 49.1, "e *abriu* / o leque.")]
+_d = ((1.0, 1.0, 1.02), (8, 6, 22), 1.06); _q = ((1.03, 1.0, .96), (14, 5, 14), 1.07); _n = ((.98, 1.0, 1.05), (6, 8, 26), 1.03)
+ACT = [(0, *_q), (117, *_d), (200, *_q), (338, *_d), (555, *_q), (957, *_n), (1240, *_q), (1388, *_d), (1464, *_q)]

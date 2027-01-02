@@ -1,0 +1,3 @@
+# espera.sh NOME LOG: espera o filme ficar pronto, mostra as medidas e monta a folha dos saltos
+S=${S:?defina S = pasta de rascunho}; until [ -s $S/fim_$1.jpg ]; do sleep 5; done; sleep 3; grep -v "page\]" $2 | tail -13 | cut -c1-900
+P=$(grep picos $2 | tail -1 | grep -o "([0-9]*," | tr -dc '0-9\n' | head -26); cd ~/canal/web3/f_$1_misto/baixo; L=""; for i in $P; do L="$L f$(printf %05d $((i-1))).jpg f$(printf %05d $i).jpg"; done; montage -label '%t' $L -tile 18x -resize 120x -geometry +2+2 $S/p_$1.jpg; convert $S/$(ls $S | grep "^$1.*_capa.jpg\|${3:-xx}.*_capa.jpg" | head -1) -resize 420x $S/c_$1.jpg; date

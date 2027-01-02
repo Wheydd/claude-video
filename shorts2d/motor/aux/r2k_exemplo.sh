@@ -1,0 +1,1 @@
+cd ~/canal/web3; for k in 0 1 2 3; do PORT_OFF=60 RESUME=1 node render.mjs metodo/sabao f_sabao/frames 0-1823 1440 $k/4 > f_sabao/r$k.log 2>&1 & done; wait; ls f_sabao/frames | wc -l; grep -hi "error:" f_sabao/r?.log | head

@@ -1,0 +1,4 @@
+import * as C from "../natal/cine.js"; import * as K from "../natal/kit.js"; import * as T from "./kit.js"; import * as E from "./elenco_sabao.js";
+const { ex } = K, AL = Object.entries(E).filter(([k]) => /^[A-Z]{3}$/.test(k)), EX = [ex({ lid: .7, smile: .9, side: .5, browY: .4 }), ex({ lid: 1.7, browY: 1.1, smile: -.4, open: .8 }), ex({ lid: .8, smile: 1, open: .6, browY: .5 })];
+const S = (g, f, F) => { g.fillStyle = "#3a78b0"; g.fillRect(-9, -9, 1100, 1940); const L = AL.slice((F % 2) * 4, (F % 2) * 4 + 4); L.forEach(([k, q], i) => { const x = 280 + (i % 2) * 520, y = 600 + (i >> 1) * 820; C.actor(g, q, { x, y, s: 1.55, f: [0, .35, -.3, 0][i], F: 20 + F * 9, ex: EX[(F >> 1) % 3], hL: [-100, -40], hR: [100, -60] }); C.text(g, k, x, y + 260, 50, "#fff", { stroke: 12 }); }); };
+T.hub(6, [[0, 6, S]], [], {});
