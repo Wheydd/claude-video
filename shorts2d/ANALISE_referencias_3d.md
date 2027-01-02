@@ -21,3 +21,12 @@ Referências (gravações de tela): trem que atravessa a estação, grades pinta
 
 ## Defeito achado no `fiscal` já entregue
 O visor de créditos mostra número com muitas casas ("530.2706...") enquanto sobe, na queda do prêmio (~0,5 s, perto dos quadros 150 a 169) e talvez na cena do parceiro. Correção: arredondar em `v.visor`, refazer só os quadros afetados e remontar. CORRIGIDO em 02/01/2027 com o ok do dono: também nos quadros 548 a 606; 78 quadros trocados e vídeo remontado (`fiscal_corrigido.mp4`).
+
+## Referência do avião (02/01/2027) e cena-teste `palco/aviao_p.js`
+O dono mandou um Reels de 43 s (plano quase contínuo, palitos em mundo 3D, feito em Three.js) e pediu "uma cena do personagem pilotando um avião, da mesma maneira". Feito no nosso motor, 8 s sem corte, sem voz, sem custo, carteiro aéreo inédito (`elenco_aviao.js`).
+- **Veículo parado, mundo andando:** o avião fica na origem e o grupo `W` (relevo, pinheiros, vila) recebe a inversa da posição de voo. Céu, sol e lua giram junto.
+- **Borrão de veículo:** `L.borra = { antes, perto: 7, mv, k: .5 }` em `palco.js`: o que está a menos de `perto` metros não borra com o voo; 15 amostras só nesse modo (filmes antigos não mudam).
+- **Personagem de costas:** `costas()` em `elenco_aviao.js`. A troca costas → frente fica escondida numa nuvem de neve que cruza a lente (linha e sombra de contato somem junto, senão aparece contorno fantasma).
+- **Relevo:** `alt(x,z)` + `neveM()` (rocha no íngreme, neve no plano) + 5 mil pinheiros numa malha só. Fechar o fundo com montanhas, senão aparece faixa preta no horizonte.
+- **Evitar:** nuvem com contorno em céu realista, risco comprido de neve (vira losango quadriculado), olho arregalado com dentes.
+- **Ainda não feito da referência:** fogo grande, grama e flores, linhas azuis que viram cenário, neve virando primavera.
