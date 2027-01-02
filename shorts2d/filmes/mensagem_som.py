@@ -2,7 +2,7 @@
 import sys, json; from arvore_som import tiro, r, load, SR, D, os, np, filt, norm
 import wave, subprocess
 N=1579; PU=28; Q=lambda q:q+PU if q>=1034 else q # a tomada da bazuca ganhou 28 quadros: os tempos abaixo de 1034 em diante são os antigos, Q passa para os novos
- L=int(SR*N/30); t=np.arange(L)/SR; fn=t*30; fr=np.interp(fn,[0,1008,1062,1579],[0,1008,1034,1551]); rg=np.random.default_rng(9); fx=np.zeros((L,2)); mu=np.zeros((L,2))
+L=int(SR*N/30); t=np.arange(L)/SR; fn=t*30; fr=np.interp(fn,[0,1008,1062,1579],[0,1008,1034,1551]); rg=np.random.default_rng(9); fx=np.zeros((L,2)); mu=np.zeros((L,2))
 cv=lambda K:np.interp(fr,[a for a,_ in K],[b for _,b in K]); pn=lambda i:(-1)**i*.35
 def poe(q,x,g,p=0,o=None):
     q=Q(q) if o is None else q; o=fx if o is None else o; i=int(q/30*SR); x=np.asarray(x); x=x[:max(0,L-i)]; o[i:i+len(x),0]+=x*g*min(1,1-p); o[i:i+len(x),1]+=x*g*min(1,1+p)
