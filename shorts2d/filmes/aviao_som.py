@@ -23,5 +23,5 @@ poe(40,r("creak2",.5,120,3000,vel=.7),.25); poe(100,r("creak1",.8,90,3000,vel=.6
 for f0,g in ((130.8,.5),(196,.4),(261.6,.4),(329.6,.35),(392,.25)):
     x=sum(np.sin(2*np.pi*f0*h*(1+d)*t)/h**1.6 for h in (1,2,3) for d in (-.002,.0025)); o+=(x*g*cv([(0,0),(204,0),(222,.045),(240,.05)]))[:,None]
 poe(212,r("bell-1",1,200,4000,vel=.8,fo=.5),.22,.2)
-o*=cv([(0,1),(228,1),(240,.25)])[:,None]; o=np.tanh(o/np.percentile(abs(o),99)*.9); o/=abs(o).max()/.88
+o*=cv([(0,1),(228,1),(240,.25)])[:,None]; o=np.tanh(o/np.percentile(abs(o),99)*.9); o/=abs(o).max()/.56
 w=wave.open(sys.argv[1],"wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o*32767).astype("<i2").tobytes()); w.close()
