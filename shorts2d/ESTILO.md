@@ -4,6 +4,10 @@ Palavras do dono: "Faça todas as melhorias que achar necessárias, e depois dei
 Exemplo antigo: `filmes/palco/provarod_p.js` (rodovia, 13,3 s). Todo filme novo copia o ACABAMENTO dele. Vale por cima dos padrões visuais antigos (cadeira, duelo, mosca, guarda-chuva); o método de história está em `ANALISE_rodovia.md`.
 O exemplo é um ESTUDO: a encenação veio do vídeo de outro canal, então NÃO se publica. "Igual" = mesmo estilo e nível, sempre com história, cena, personagem e objetos NOSSOS.
 
+## REGRA FIXA DO DONO (02/01/2027): MÃO DE BOLINHA SEM DEDOS, E MOVIMENTO MACIO
+"Não quero dedos nas mãos, isso é uma regra. Tem que continuar da mesma maneira, só que mais caprichado." Mão = bolinha preta, sem dedo e sem polegar, com brilho leve, ENCOSTADA no objeto e na FRENTE dele (nunca sumindo atrás do balde, do tubo ou da ferramenta). Braço e perna de palito em curva.
+Movimento: nada de pose que troca em 5 quadros e congela. Usar `palco/ator_macio.js`: `novoMacio` (ator), `suave` (poses com atraso por parte do corpo), `cv` (curva contínua por pontos-chave), `pega` (mão no cabo), `a.bf = 1` (braço na frente da mesa). Toda ação tem recuo, peso do corpo, ação e volta.
+
 ## REGRA FIXA DO DONO (01/01/2027): CABEÇA SEMPRE BRANCA
 "Sim, refaça a prévia com todos de cabeça branca. É a marca do canal e nao mude novamente, deixe como regra". Cabeça e orelhas brancas com contorno preto em TODO personagem de TODO filme, figurante também (`pele: BRANCA`, ver `elenco_vidro.js`). NUNCA usar os tons `PL.*` de `elenco_guerra.js` nem outra cor de pele. Cada pessoa se distingue por cabelo, barba, óculos, chapéu, sobrancelha e roupa. A luz da cena não pode tingir o rosto: banho de cor fraco na cabeça (.30) e cor do ator quase branca. Conferir o branco na folha de quadros. Vale por cima de qualquer texto antigo sobre `pele`.
 
