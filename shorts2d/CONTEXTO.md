@@ -815,6 +815,8 @@ Pedido do dono no chat 9: "Crie outro chat".
 - Chats antigos dos Shorts (1 a 8) foram ARQUIVADOS a pedido dele em 01/01/2027; os de documentários ficaram como estavam. O chat 9 não conseguiu abrir o 10 (limite do app): foi o dono que abriu à mão.
 
 ## FILME `vidro` (01/01/2027, chat 10): texto APROVADO; prévia SEM VOZ produzida (0 crédito); AGUARDA o ok do dono
+- **2ª prévia (pedido do dono: "pode ficar muito mais bonito, a lava, as animações, tudo"; a bolha do sopro deve ENCHER, ficar meio transparente e ainda um pouco vermelha).** Matéria nova em `palco/vidro_quente.js`: `mel` (correnteza por ruído 3D com veio aceso, casca escura e relevo), `chamaM`, `derreteM`, `borbulha`, `soprado(...).forma(l, r)` + `vidroQ` (translúcido com REFRAÇÃO), `cacoQ` (caco que refrata), `torneia` (gota/fio), `facho`. `refrata(S, objeto)` é obrigatório para quem usa `vidroQ`/`cacoQ`: fotografa a cena sem o vidro antes do quadro.
+- Lições: velocidade do ruído nunca pode variar no espaço (F × algo que muda de lugar vira listra); relevo em peça escalada pede `rel` minúsculo; luz do forno em laranja-claro (vermelho + tijolo = tudo vermelho); sopro em pulsos (`SOPROS`) igual no som.
 - Pedido: "Aprovado, pode fazer a prévia sem voz. Quero bem caprichado, um visual lindo de se ver". Voz ainda NÃO autorizada (~937 créditos; medir o saldo antes de pedir).
 - Arquivos: `palco/vidro_p.js` (N 1572, 52,4 s, 31 cenas), `pecas_vidro.js` (cenários e vidro quente), `elenco_vidro.js` (10 inéditos), `ficha_vidro.js`, `vidro_voz.js` (VOZ null), `vidro_som.py`, `vidro_trilha.py` -> `audio/metodo/vidro_mus.mp3`.
 - Lição: arcos do túnel a cada 1,25 m com a câmera a 1 m por quadro piscavam; espaçar 4 m (menos de .4 do espaço por quadro).
